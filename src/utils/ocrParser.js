@@ -1,5 +1,46 @@
 import { createWorker } from 'tesseract.js';
 
+export async function compressImageFile(file, maxDimension = 1750, quality = 0.85) {
+  if (!file || !file.type?.startsWith('image/')) return file;
+  // Small images under 650 KB don't need re-encoding
+  if (file.size <= 650 * 1024) return file;
+
+  const bitmapUrl = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+      img.src = bitmapUrl;
+    });
+
+    let targetW = img.naturalWidth;
+    let targetH = img.naturalHeight;
+    if (targetW > maxDimension || targetH > maxDimension) {
+      const ratio = Math.min(maxDimension / targetW, maxDimension / targetH);
+      targetW = Math.round(targetW * ratio);
+      targetH = Math.round(targetH * ratio);
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob((b) => resolve(b), 'image/jpeg', quality)
+    );
+    if (!blob) return file;
+    const baseName = (file.name || 'scan').replace(/\.[^.]+$/, '');
+    return new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
+  } catch {
+    return file;
+  } finally {
+    URL.revokeObjectURL(bitmapUrl);
+  }
+}
+
 export function parseRawExamText(rawText) {
   const lines = String(rawText || '')
     .replace(/\r/g, '')
@@ -32,7 +73,6 @@ export function parseRawExamText(rawText) {
       continue;
     }
 
-    // Inline options on one line e.g. "a. Satu   b. Dua   c. Tiga   d. Empat"
     const inlineOpts = line.split(/\s+(?=[A-Ea-e][\.\)]\s+)/);
     if (current && inlineOpts.length >= 2 && optRegex.test(inlineOpts[0])) {
       for (const part of inlineOpts) {
@@ -104,11 +144,14 @@ export async function cropImageToBlob(imageElement, normRect) {
   const sw = Math.max(16, Math.min(natW - sx, Math.round(normRect.w * natW)));
   const sh = Math.max(16, Math.min(natH - sy, Math.round(normRect.h * natH)));
 
+  const maxCropW = 1100;
+  const scale = sw > maxCropW ? maxCropW / sw : 1;
+
   const canvas = document.createElement('canvas');
-  canvas.width = sw;
-  canvas.height = sh;
+  canvas.width = Math.round(sw * scale);
+  canvas.height = Math.round(sh * scale);
   const ctx = canvas.getContext('2d');
-  ctx.drawImage(imageElement, sx, sy, sw, sh, 0, 0, sw, sh);
+  ctx.drawImage(imageElement, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -116,8 +159,8 @@ export async function cropImageToBlob(imageElement, normRect) {
         if (blob) resolve(blob);
         else reject(new Error('Gagal memotong area gambar.'));
       },
-      'image/png',
-      0.95
+      'image/jpeg',
+      0.88
     );
   });
 }
@@ -149,7 +192,7 @@ export async function rotateImageUrlToBlob(imageUrl, degrees = 90) {
         else reject(new Error('Gagal menyimpan rotasi gambar.'));
       },
       'image/jpeg',
-      0.92
+      0.88
     );
   });
 }

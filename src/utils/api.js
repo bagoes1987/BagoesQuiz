@@ -1,10 +1,93 @@
 import { useEffect, useState, useCallback } from 'react';
 
+const GEMINI_LOCAL_KEY = 'bq_teacher_gemini_key';
+const QUIZ_BACKUP_KEY = 'bq_quizzes_backup_v1';
+
+export function setLocalGeminiKey(key) {
+  try {
+    if (!key) localStorage.removeItem(GEMINI_LOCAL_KEY);
+    else localStorage.setItem(GEMINI_LOCAL_KEY, key.trim());
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getLocalGeminiKey() {
+  try {
+    return localStorage.getItem(GEMINI_LOCAL_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function getLocalQuizBackups() {
+  try {
+    const raw = localStorage.getItem(QUIZ_BACKUP_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveQuizBackupLocally(quiz) {
+  if (!quiz || !quiz.id) return;
+  try {
+    const list = getLocalQuizBackups().filter((q) => q.id !== quiz.id);
+    // Only keep lightweight data URLs or URLs in localStorage backup
+    const compact = {
+      id: quiz.id,
+      title: quiz.title,
+      subject: quiz.subject,
+      grade: quiz.grade,
+      description: quiz.description,
+      createdAt: quiz.createdAt,
+      updatedAt: quiz.updatedAt,
+      questions: (quiz.questions || []).map((q) => ({
+        id: q.id,
+        type: q.type,
+        stem: q.stem,
+        imageUrl: q.imageUrl && q.imageUrl.length < 300000 ? q.imageUrl : '',
+        options: q.options || [],
+        correctAnswer: q.correctAnswer,
+        explanation: q.explanation,
+        points: q.points,
+        timeLimit: q.timeLimit
+      }))
+    };
+    list.unshift(compact);
+    localStorage.setItem(QUIZ_BACKUP_KEY, JSON.stringify(list.slice(0, 30)));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export function removeQuizBackupLocally(quizId) {
+  try {
+    const next = getLocalQuizBackups().filter((q) => q.id !== quizId);
+    localStorage.setItem(QUIZ_BACKUP_KEY, JSON.stringify(next));
+  } catch {
+    // ignore
+  }
+}
+
 export async function apiRequest(path, options = {}) {
   const isFormData = options.body instanceof FormData;
+  const extraHeaders = { ...(options.headers || {}) };
+
+  // Attach teacher's local Gemini key fallback on teacher AI routes for serverless resilience
+  if (
+    path.startsWith('/api/scans/') ||
+    path.startsWith('/api/settings') ||
+    path.startsWith('/api/system-info')
+  ) {
+    const localKey = getLocalGeminiKey();
+    if (localKey) extraHeaders['x-gemini-key'] = localKey;
+  }
+
   const headers = isFormData
-    ? { ...(options.headers || {}) }
-    : { 'Content-Type': 'application/json', ...(options.headers || {}) };
+    ? extraHeaders
+    : { 'Content-Type': 'application/json', ...extraHeaders };
 
   const res = await fetch(path, {
     ...options,
@@ -60,34 +143,49 @@ export function useSessionSocket(code, onMessage) {
     const cleanCode = String(code || '').replace(/\s+/g, '');
     if (!cleanCode) return undefined;
 
-    const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${proto}//${window.location.host}/ws?code=${encodeURIComponent(cleanCode)}`;
+    const isServerlessHost =
+      window.location.hostname.endsWith('.vercel.app') ||
+      window.location.protocol === 'https:';
+
     let ws;
-    let reconnectTimer;
+    let pollTimer;
     let closedByUnmount = false;
 
-    const connect = () => {
-      ws = new WebSocket(wsUrl);
-      ws.onmessage = (ev) => {
-        try {
-          const data = JSON.parse(ev.data);
-          onMessage?.(data);
-        } catch {
-          // ignore malformed payload
+    const startPolling = () => {
+      if (pollTimer || closedByUnmount) return;
+      pollTimer = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          onMessage?.({ type: 'session_status', code: cleanCode });
         }
-      };
-      ws.onclose = () => {
-        if (!closedByUnmount) {
-          reconnectTimer = setTimeout(connect, 2500);
-        }
-      };
+      }, 2500);
     };
 
-    connect();
+    if (isServerlessHost) {
+      startPolling();
+    } else {
+      try {
+        const wsUrl = `ws://${window.location.host}/ws?code=${encodeURIComponent(cleanCode)}`;
+        ws = new WebSocket(wsUrl);
+        ws.onmessage = (ev) => {
+          try {
+            const data = JSON.parse(ev.data);
+            onMessage?.(data);
+          } catch {
+            // ignore
+          }
+        };
+        ws.onerror = () => startPolling();
+        ws.onclose = () => {
+          if (!closedByUnmount) startPolling();
+        };
+      } catch {
+        startPolling();
+      }
+    }
 
     return () => {
       closedByUnmount = true;
-      clearTimeout(reconnectTimer);
+      clearInterval(pollTimer);
       if (ws && ws.readyState <= 1) {
         ws.close();
       }

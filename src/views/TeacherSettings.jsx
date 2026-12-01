@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, KeyRound, Loader2, Save, ShieldCheck, Trash2 } from 'lucide-react';
-import { apiRequest, navigate } from '../utils/api.js';
+import { apiRequest, navigate, setLocalGeminiKey } from '../utils/api.js';
 
 export function TeacherSettings() {
   const [loading, setLoading] = useState(true);
@@ -48,12 +48,15 @@ export function TeacherSettings() {
           publicBaseUrl
         }
       });
-      setHasSavedKey(Boolean(updated.hasGeminiKey));
+      if (apiKeyInput.trim()) {
+        setLocalGeminiKey(apiKeyInput.trim());
+      }
+      setHasSavedKey(Boolean(updated.hasGeminiKey || apiKeyInput.trim()));
       setMaskedKey(updated.maskedGeminiKey || '');
       setApiKeyInput('');
       setStatusMsg({
         type: 'success',
-        text: 'Pengaturan berhasil disimpan ke server lokal.'
+        text: 'Pengaturan berhasil disimpan.'
       });
     } catch (err) {
       setStatusMsg({ type: 'error', text: err.message });
@@ -65,6 +68,7 @@ export function TeacherSettings() {
   const handleClearKey = async () => {
     setSaving(true);
     try {
+      setLocalGeminiKey('');
       const updated = await apiRequest('/api/settings', {
         method: 'PUT',
         body: { clearKey: true }

@@ -1,133 +1,109 @@
-import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const DATA_DIR = path.join(__dirname, '..', 'data');
-export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
+export const IS_VERCEL = Boolean(process.env.VERCEL);
 
-fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+export const DATA_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), 'bagoesquiz-data')
+  : path.join(__dirname, '..', 'data');
 
-const dbPath = path.join(DATA_DIR, 'ruangkuis.sqlite');
-export const db = new DatabaseSync(dbPath);
+fs.mkdirSync(DATA_DIR, { recursive: true });
 
-db.exec(`
-  PRAGMA journal_mode = WAL;
-  PRAGMA foreign_keys = ON;
+const STORE_FILE = path.join(DATA_DIR, 'bagoesquiz-store.json');
 
-  CREATE TABLE IF NOT EXISTS settings (
-    key TEXT PRIMARY KEY,
-    value TEXT NOT NULL
-  );
+const DEFAULT_STORE = {
+  settings: {
+    gemini_model: 'gemini-2.5-flash',
+    teacher_name: 'Guru'
+  },
+  quizzes: [],
+  quizScans: [],
+  questions: [],
+  sessions: [],
+  participants: [],
+  responses: [],
+  media: {},
+  seeded: false
+};
 
-  CREATE TABLE IF NOT EXISTS quizzes (
-    id TEXT PRIMARY KEY,
-    title TEXT NOT NULL,
-    subject TEXT NOT NULL DEFAULT 'Umum',
-    grade TEXT NOT NULL DEFAULT 'Semua Kelas',
-    description TEXT NOT NULL DEFAULT '',
-    deleted_at TEXT DEFAULT NULL,
-    created_at TEXT NOT NULL,
-    updated_at TEXT NOT NULL
-  );
+function loadStoreFromDisk() {
+  try {
+    if (fs.existsSync(STORE_FILE)) {
+      const raw = fs.readFileSync(STORE_FILE, 'utf8');
+      const parsed = JSON.parse(raw);
+      return {
+        ...DEFAULT_STORE,
+        ...parsed,
+        settings: { ...DEFAULT_STORE.settings, ...(parsed.settings || {}) },
+        media: parsed.media || {}
+      };
+    }
+  } catch {
+    // fallback to fresh store if corrupted
+  }
+  return structuredClone(DEFAULT_STORE);
+}
 
-  CREATE TABLE IF NOT EXISTS quiz_scans (
-    id TEXT PRIMARY KEY,
-    quiz_id TEXT NOT NULL,
-    filename TEXT NOT NULL,
-    url TEXT NOT NULL,
-    original_name TEXT NOT NULL,
-    created_at TEXT NOT NULL,
-    FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE
-  );
+export const store = loadStoreFromDisk();
 
-  CREATE TABLE IF NOT EXISTS questions (
-    id TEXT PRIMARY KEY,
-    quiz_id TEXT NOT NULL,
-    sort_order INTEGER NOT NULL DEFAULT 0,
-    type TEXT NOT NULL DEFAULT 'mcq',
-    stem TEXT NOT NULL DEFAULT '',
-    image_url TEXT NOT NULL DEFAULT '',
-    options_json TEXT NOT NULL DEFAULT '[]',
-    correct_answer TEXT NOT NULL DEFAULT '0',
-    explanation TEXT NOT NULL DEFAULT '',
-    points INTEGER NOT NULL DEFAULT 10,
-    time_limit INTEGER NOT NULL DEFAULT 45,
-    diagram_hint TEXT NOT NULL DEFAULT '',
-    FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE
-  );
-
-  CREATE TABLE IF NOT EXISTS sessions (
-    id TEXT PRIMARY KEY,
-    code TEXT NOT NULL UNIQUE,
-    quiz_id TEXT NOT NULL,
-    title_snapshot TEXT NOT NULL,
-    mode TEXT NOT NULL DEFAULT 'live',
-    status TEXT NOT NULL DEFAULT 'waiting',
-    shuffle_questions INTEGER NOT NULL DEFAULT 0,
-    shuffle_options INTEGER NOT NULL DEFAULT 0,
-    show_review INTEGER NOT NULL DEFAULT 1,
-    created_at TEXT NOT NULL,
-    started_at TEXT DEFAULT NULL,
-    ended_at TEXT DEFAULT NULL,
-    FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE
-  );
-
-  CREATE TABLE IF NOT EXISTS participants (
-    id TEXT PRIMARY KEY,
-    session_id TEXT NOT NULL,
-    token TEXT NOT NULL UNIQUE,
-    student_name TEXT NOT NULL,
-    student_class TEXT NOT NULL DEFAULT '',
-    score INTEGER NOT NULL DEFAULT 0,
-    max_score INTEGER NOT NULL DEFAULT 0,
-    correct_count INTEGER NOT NULL DEFAULT 0,
-    answered_count INTEGER NOT NULL DEFAULT 0,
-    status TEXT NOT NULL DEFAULT 'joined',
-    question_order_json TEXT NOT NULL DEFAULT '[]',
-    joined_at TEXT NOT NULL,
-    finished_at TEXT DEFAULT NULL,
-    FOREIGN KEY (session_id) REFERENCES sessions(id) ON DELETE CASCADE
-  );
-
-  CREATE TABLE IF NOT EXISTS responses (
-    id TEXT PRIMARY KEY,
-    participant_id TEXT NOT NULL,
-    question_id TEXT NOT NULL,
-    answer TEXT NOT NULL DEFAULT '',
-    is_correct INTEGER NOT NULL DEFAULT 0,
-    points_awarded INTEGER NOT NULL DEFAULT 0,
-    needs_manual_grade INTEGER NOT NULL DEFAULT 0,
-    answered_at TEXT NOT NULL,
-    UNIQUE(participant_id, question_id),
-    FOREIGN KEY (participant_id) REFERENCES participants(id) ON DELETE CASCADE
-  );
-`);
+export function saveStore() {
+  try {
+    const tmpFile = `${STORE_FILE}.tmp`;
+    fs.writeFileSync(tmpFile, JSON.stringify(store), 'utf8');
+    fs.renameSync(tmpFile, STORE_FILE);
+  } catch {
+    try {
+      fs.writeFileSync(STORE_FILE, JSON.stringify(store), 'utf8');
+    } catch {
+      // ignore write errors on ephemeral edge environments
+    }
+  }
+}
 
 export function uid(prefix = 'id') {
   return `${prefix}_${crypto.randomBytes(6).toString('hex')}`;
 }
 
 export function getSetting(key, fallback = '') {
-  const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
-  return row ? row.value : fallback;
+  const val = store.settings[key];
+  return val !== undefined && val !== '' ? val : fallback;
 }
 
 export function setSetting(key, value) {
-  db.prepare(`
-    INSERT INTO settings (key, value) VALUES (?, ?)
-    ON CONFLICT(key) DO UPDATE SET value = excluded.value
-  `).run(key, String(value ?? ''));
+  store.settings[key] = String(value ?? '');
+  saveStore();
+}
+
+export function saveMediaBuffer(buffer, mimeType = 'image/jpeg', originalName = 'image.jpg') {
+  const id = uid('med');
+  store.media[id] = {
+    id,
+    mimeType: mimeType || 'image/jpeg',
+    base64: buffer.toString('base64'),
+    originalName,
+    createdAt: new Date().toISOString()
+  };
+  saveStore();
+  return {
+    id,
+    url: `/api/media/${id}`,
+    mimeType: mimeType || 'image/jpeg',
+    originalName
+  };
+}
+
+export function getMediaById(id) {
+  return store.media[id] || null;
 }
 
 export function generateJoinCode() {
-  for (let i = 0; i < 30; i++) {
-    const num = Math.floor(100000 + Math.random() * 900000);
-    const code = String(num);
-    const exists = db.prepare('SELECT id FROM sessions WHERE code = ?').get(code);
-    if (!exists) return code;
+  for (let i = 0; i < 40; i++) {
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    if (!store.sessions.some((s) => s.code === code)) return code;
   }
   return String(Date.now()).slice(-6);
 }
@@ -144,149 +120,131 @@ export function evaluateAnswer(question, rawAnswer) {
   const points = Number(question.points) || 10;
 
   if (!answer) {
-    return { isCorrect: 0, pointsAwarded: 0, needsManualGrade: 0 };
+    return { isCorrect: false, pointsAwarded: 0, needsManualGrade: false };
   }
 
   if (question.type === 'mcq') {
-    const isCorrect = answer === String(question.correct_answer).trim() ? 1 : 0;
-    return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: 0 };
+    const isCorrect = answer === String(question.correctAnswer).trim();
+    return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: false };
   }
 
   if (question.type === 'tf') {
-    const isCorrect = normalizeText(answer) === normalizeText(question.correct_answer) ? 1 : 0;
-    return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: 0 };
+    const isCorrect = normalizeText(answer) === normalizeText(question.correctAnswer);
+    return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: false };
   }
 
   if (question.type === 'short') {
-    const accepted = String(question.correct_answer ?? '')
+    const accepted = String(question.correctAnswer ?? '')
       .split(/[|,;/]/)
       .map((s) => normalizeText(s))
       .filter(Boolean);
-    const isCorrect = accepted.includes(normalizeText(answer)) ? 1 : 0;
-    return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: 0 };
+    const isCorrect = accepted.includes(normalizeText(answer));
+    return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: false };
   }
 
   if (question.type === 'essay') {
-    return { isCorrect: 0, pointsAwarded: 0, needsManualGrade: 1 };
+    return { isCorrect: false, pointsAwarded: 0, needsManualGrade: true };
   }
 
-  return { isCorrect: 0, pointsAwarded: 0, needsManualGrade: 0 };
+  return { isCorrect: false, pointsAwarded: 0, needsManualGrade: false };
 }
 
 export function recalculateParticipantTotals(participantId) {
-  const participant = db.prepare('SELECT * FROM participants WHERE id = ?').get(participantId);
+  const participant = store.participants.find((p) => p.id === participantId);
   if (!participant) return null;
 
-  const session = db.prepare('SELECT * FROM sessions WHERE id = ?').get(participant.session_id);
-  const questions = db
-    .prepare('SELECT id, points FROM questions WHERE quiz_id = ?')
-    .all(session.quiz_id);
+  const session = store.sessions.find((s) => s.id === participant.sessionId);
+  if (!session) return participant;
 
-  const maxScore = questions.reduce((acc, q) => acc + (Number(q.points) || 10), 0);
+  const quizQuestions = store.questions.filter((q) => q.quizId === session.quizId);
+  const maxScore = quizQuestions.reduce((acc, q) => acc + (Number(q.points) || 10), 0);
 
-  const agg = db
-    .prepare(`
-      SELECT
-        COUNT(*) AS answered_count,
-        COALESCE(SUM(is_correct), 0) AS correct_count,
-        COALESCE(SUM(points_awarded), 0) AS total_points
-      FROM responses
-      WHERE participant_id = ? AND TRIM(answer) != ''
-    `)
-    .get(participantId);
-
-  db.prepare(`
-    UPDATE participants
-    SET score = ?, max_score = ?, correct_count = ?, answered_count = ?
-    WHERE id = ?
-  `).run(
-    Number(agg.total_points) || 0,
-    maxScore,
-    Number(agg.correct_count) || 0,
-    Number(agg.answered_count) || 0,
-    participantId
+  const pResponses = store.responses.filter(
+    (r) => r.participantId === participantId && String(r.answer || '').trim() !== ''
   );
 
-  return db.prepare('SELECT * FROM participants WHERE id = ?').get(participantId);
+  participant.answeredCount = pResponses.length;
+  participant.correctCount = pResponses.filter((r) => r.isCorrect).length;
+  participant.score = pResponses.reduce((sum, r) => sum + (Number(r.pointsAwarded) || 0), 0);
+  participant.maxScore = maxScore;
+
+  saveStore();
+  return participant;
 }
 
-// Seed one clearly labeled sample quiz on first boot so teacher can inspect all 4 question types right away
-const seededFlag = getSetting('sample_seeded', '');
-if (!seededFlag) {
+if (!store.seeded) {
   const now = new Date().toISOString();
   const quizId = uid('quiz');
-  db.prepare(`
-    INSERT INTO quizzes (id, title, subject, grade, description, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-  `).run(
-    quizId,
-    'Latihan Dasar IPA & Matematika (Contoh)',
-    'IPA & Matematika',
-    'Kelas 7',
-    'Paket soal contoh dengan 4 jenis pertanyaan. Anda dapat mengedit, menambah foto scan, atau menghapus paket ini.',
-    now,
-    now
-  );
+  store.quizzes.push({
+    id: quizId,
+    title: 'Latihan Dasar IPA & Matematika (Contoh)',
+    subject: 'IPA & Matematika',
+    grade: 'Kelas 7',
+    description:
+      'Paket soal contoh dengan 4 jenis pertanyaan. Anda dapat mengedit, menambah foto scan, atau menghapus paket ini.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
 
   const sampleQuestions = [
     {
       type: 'mcq',
       stem: 'Organel sel tumbuhan yang berfungsi sebagai tempat berlangsungnya proses fotosintesis adalah...',
       options: ['Mitokondria', 'Kloroplas', 'Ribosom', 'Lisosom'],
-      correct_answer: '1',
-      explanation: 'Kloroplas mengandung klorofil yang menangkap energi cahaya matahari untuk fotosintesis.',
+      correctAnswer: '1',
+      explanation:
+        'Kloroplas mengandung klorofil yang menangkap energi cahaya matahari untuk fotosintesis.',
       points: 25,
-      time_limit: 45
+      timeLimit: 45
     },
     {
       type: 'tf',
       stem: 'Hasil dari operasi hitung 3x + 5 = 20 memiliki nilai x = 5.',
       options: ['Benar', 'Salah'],
-      correct_answer: 'Benar',
+      correctAnswer: 'Benar',
       explanation: '3(5) + 5 = 15 + 5 = 20, sehingga pernyataan tersebut benar.',
       points: 25,
-      time_limit: 30
+      timeLimit: 30
     },
     {
       type: 'short',
       stem: 'Berapakah jumlah kromosom tubuh (autosom + gonosom) pada sel manusia normal?',
       options: [],
-      correct_answer: '46 | empat puluh enam',
+      correctAnswer: '46 | empat puluh enam',
       explanation: 'Sel tubuh manusia normal memiliki 46 kromosom (23 pasang).',
       points: 25,
-      time_limit: 45
+      timeLimit: 45
     },
     {
       type: 'essay',
       stem: 'Jelaskan secara singkat mengapa air yang dipanaskan di pegunungan tinggi mendidih pada suhu di bawah 100 derajat Celsius.',
       options: [],
-      correct_answer: 'Tekanan udara di dataran tinggi lebih rendah daripada tekanan udara pada permukaan laut (1 atm), sehingga titik didih air ikut menurun.',
+      correctAnswer:
+        'Tekanan udara di dataran tinggi lebih rendah daripada tekanan udara pada permukaan laut (1 atm), sehingga titik didih air ikut menurun.',
       explanation: 'Titik didih zat cair bergantung pada tekanan udara luar di sekitarnya.',
       points: 25,
-      time_limit: 90
+      timeLimit: 90
     }
   ];
 
-  const insertQ = db.prepare(`
-    INSERT INTO questions (id, quiz_id, sort_order, type, stem, image_url, options_json, correct_answer, explanation, points, time_limit, diagram_hint)
-    VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, '')
-  `);
-
   sampleQuestions.forEach((q, idx) => {
-    insertQ.run(
-      uid('q'),
+    store.questions.push({
+      id: uid('q'),
       quizId,
-      idx,
-      q.type,
-      q.stem,
-      JSON.stringify(q.options),
-      q.correct_answer,
-      q.explanation,
-      q.points,
-      q.time_limit
-    );
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.timeLimit,
+      diagramHint: ''
+    });
   });
 
-  setSetting('sample_seeded', '1');
-  setSetting('gemini_model', 'gemini-2.5-flash');
+  store.seeded = true;
+  saveStore();
 }

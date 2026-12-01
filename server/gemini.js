@@ -25,13 +25,26 @@ Aturan penting:
 4. Jika soal isian titik-titik pendek, gunakan type "short". Jika soal uraian/jelaskan, gunakan type "essay".
 5. Kembalikan HANYA objek JSON valid tanpa markdown backticks.`;
 
-export async function extractQuestionsWithGemini({ imagePath, mimeType, apiKey, model = 'gemini-2.5-flash', extraInstruction = '' }) {
+export async function extractQuestionsWithGemini({
+  base64Data,
+  imagePath,
+  mimeType,
+  apiKey,
+  model = 'gemini-2.5-flash',
+  extraInstruction = ''
+}) {
   if (!apiKey || !apiKey.trim()) {
-    throw new Error('API Key Gemini belum diisi. Buka menu Pengaturan Guru untuk memasukkan API Key, atau gunakan tombol Baca Teks Lokal (OCR).');
+    throw new Error(
+      'API Key Gemini belum diisi. Buka menu Pengaturan AI untuk memasukkan API Key, atau gunakan tombol OCR Lokal.'
+    );
   }
 
-  const fileBuffer = fs.readFileSync(imagePath);
-  const base64Data = fileBuffer.toString('base64');
+  const encodedImage =
+    base64Data || (imagePath ? fs.readFileSync(imagePath).toString('base64') : '');
+  if (!encodedImage) {
+    throw new Error('Data gambar tidak ditemukan pada server.');
+  }
+
   const resolvedMime = mimeType || 'image/jpeg';
   const targetModel = (model || 'gemini-2.5-flash').trim();
 
@@ -39,7 +52,9 @@ export async function extractQuestionsWithGemini({ imagePath, mimeType, apiKey, 
     ? `${EXTRACTION_PROMPT}\n\nCatatan khusus dari Guru: ${extraInstruction}`
     : EXTRACTION_PROMPT;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    targetModel
+  )}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
 
   const response = await fetch(endpoint, {
     method: 'POST',
@@ -52,7 +67,7 @@ export async function extractQuestionsWithGemini({ imagePath, mimeType, apiKey, 
             {
               inline_data: {
                 mime_type: resolvedMime,
-                data: base64Data
+                data: encodedImage
               }
             }
           ]
@@ -68,29 +83,44 @@ export async function extractQuestionsWithGemini({ imagePath, mimeType, apiKey, 
   const payload = await response.json().catch(() => null);
 
   if (!response.ok) {
-    const errMsg = payload?.error?.message || ` Permintaan ke Gemini gagal dengan status ${response.status}.`;
+    const errMsg =
+      payload?.error?.message || `Permintaan ke Gemini gagal dengan status ${response.status}.`;
     throw new Error(`Gagal memproses gambar dengan Gemini: ${errMsg}`);
   }
 
-  const rawText = payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+  const rawText =
+    payload?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
   if (!rawText.trim()) {
-    throw new Error('Gemini tidak mengembalikan teks hasil pembacaan. Pastikan foto soal cukup terang dan terbaca.');
+    throw new Error(
+      'Gemini tidak mengembalikan teks hasil pembacaan. Pastikan foto soal cukup terang dan terbaca.'
+    );
   }
 
   let parsed;
   try {
-    const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+    const cleaned = rawText
+      .replace(/^```json\s*/i, '')
+      .replace(/```\s*$/i, '')
+      .trim();
     parsed = JSON.parse(cleaned);
   } catch {
     throw new Error('Format hasil pembacaan AI tidak valid. Coba ulangi ekstraksi pada halaman ini.');
   }
 
-  const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.questions) ? parsed.questions : [];
+  const list = Array.isArray(parsed)
+    ? parsed
+    : Array.isArray(parsed?.questions)
+    ? parsed.questions
+    : [];
+
   return list.map((item) => {
     const type = ['mcq', 'tf', 'short', 'essay'].includes(item.type) ? item.type : 'mcq';
     let options = Array.isArray(item.options)
-      ? item.options.map((o) => String(o ?? '').replace(/^[A-Ea-e][\.\)\-]\s*/, '').trim()).filter(Boolean)
+      ? item.options
+          .map((o) => String(o ?? '').replace(/^[A-Ea-e][\.\)\-]\s*/, '').trim())
+          .filter(Boolean)
       : [];
+
     if (type === 'tf') {
       options = ['Benar', 'Salah'];
     } else if (type === 'mcq' && options.length < 2) {
@@ -105,7 +135,8 @@ export async function extractQuestionsWithGemini({ imagePath, mimeType, apiKey, 
       const up = correctAnswer.trim().toUpperCase();
       if (letterMap[up] !== undefined) correctAnswer = letterMap[up];
       const idx = Number.parseInt(correctAnswer, 10);
-      correctAnswer = Number.isFinite(idx) && idx >= 0 && idx < options.length ? String(idx) : '0';
+      correctAnswer =
+        Number.isFinite(idx) && idx >= 0 && idx < options.length ? String(idx) : '0';
     } else if (type === 'tf') {
       correctAnswer = /salah|false/i.test(correctAnswer) ? 'Salah' : 'Benar';
     }
@@ -114,11 +145,11 @@ export async function extractQuestionsWithGemini({ imagePath, mimeType, apiKey, 
       type,
       stem: String(item.stem ?? '').replace(/^\d+[\.\)]\s*/, '').trim(),
       options,
-      correct_answer: correctAnswer,
+      correctAnswer,
       explanation: String(item.explanation ?? '').trim(),
       points: Number(item.points) > 0 ? Number(item.points) : 10,
-      time_limit: type === 'essay' ? 90 : 45,
-      diagram_hint: item.hasDiagram && item.diagramHint ? String(item.diagramHint).trim() : ''
+      timeLimit: type === 'essay' ? 90 : 45,
+      diagramHint: item.hasDiagram && item.diagramHint ? String(item.diagramHint).trim() : ''
     };
   });
 }
@@ -128,7 +159,9 @@ export async function testGeminiConnection(apiKey, model = 'gemini-2.5-flash') {
     throw new Error('Masukkan API Key terlebih dahulu sebelum melakukan pengetesan.');
   }
   const targetModel = (model || 'gemini-2.5-flash').trim();
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(targetModel)}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    targetModel
+  )}:generateContent?key=${encodeURIComponent(apiKey.trim())}`;
 
   const response = await fetch(endpoint, {
     method: 'POST',

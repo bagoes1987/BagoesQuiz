@@ -15,7 +15,15 @@ import {
   Trash2,
   Users
 } from 'lucide-react';
-import { apiRequest, formatJoinCode, navigate, useUndoAction } from '../utils/api.js';
+import {
+  apiRequest,
+  formatJoinCode,
+  getLocalQuizBackups,
+  navigate,
+  removeQuizBackupLocally,
+  saveQuizBackupLocally,
+  useUndoAction
+} from '../utils/api.js';
 
 export function TeacherDashboard({ search }) {
   const params = new URLSearchParams(search || '');
@@ -46,6 +54,14 @@ export function TeacherDashboard({ search }) {
     setLoading(true);
     setError('');
     try {
+      const localBackups = getLocalQuizBackups();
+      if (localBackups.length > 0) {
+        await apiRequest('/api/quizzes/sync', {
+          method: 'POST',
+          body: { quizzes: localBackups }
+        }).catch(() => null);
+      }
+
       const [qList, sList, info] = await Promise.all([
         apiRequest('/api/quizzes'),
         apiRequest('/api/sessions'),
@@ -124,9 +140,11 @@ export function TeacherDashboard({ search }) {
   const handleDelete = async (quiz) => {
     try {
       await apiRequest(`/api/quizzes/${quiz.id}`, { method: 'DELETE' });
+      removeQuizBackupLocally(quiz.id);
       setQuizzes((prev) => prev.filter((q) => q.id !== quiz.id));
       triggerUndoable(`Paket "${quiz.title}" dihapus.`, async () => {
-        await apiRequest(`/api/quizzes/${quiz.id}/restore`, { method: 'POST' });
+        const restored = await apiRequest(`/api/quizzes/${quiz.id}/restore`, { method: 'POST' });
+        saveQuizBackupLocally(restored);
         await loadAll();
         clearUndo();
       });
@@ -150,10 +168,12 @@ export function TeacherDashboard({ search }) {
     setLaunching(true);
     setLaunchError('');
     try {
+      const snapshot = getLocalQuizBackups().find((b) => b.id === launchQuiz.id) || null;
       const created = await apiRequest('/api/sessions', {
         method: 'POST',
         body: {
           quizId: launchQuiz.id,
+          quizSnapshot: snapshot,
           mode: launchMode,
           shuffleQuestions,
           showReview

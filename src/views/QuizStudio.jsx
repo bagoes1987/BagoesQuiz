@@ -20,8 +20,14 @@ import {
   Upload,
   X
 } from 'lucide-react';
-import { apiRequest, navigate, useUndoAction } from '../utils/api.js';
 import {
+  apiRequest,
+  navigate,
+  saveQuizBackupLocally,
+  useUndoAction
+} from '../utils/api.js';
+import {
+  compressImageFile,
   cropImageToBlob,
   rotateImageUrlToBlob,
   runLocalOcrOnImage
@@ -174,6 +180,7 @@ export function QuizStudio({ quizId }) {
         }
       });
       setQuestions(saved.questions || []);
+      saveQuizBackupLocally(saved);
       setDirty(false);
       if (!silent) {
         setSaveBanner({
@@ -198,8 +205,9 @@ export function QuizStudio({ quizId }) {
     setUploadingScan(true);
     setScanMsg({ type: '', text: '' });
     try {
+      const compressed = await Promise.all(fileList.map((f) => compressImageFile(f)));
       const fd = new FormData();
-      fileList.forEach((f) => fd.append('scans', f));
+      compressed.forEach((f) => fd.append('scans', f));
       const res = await apiRequest(`/api/quizzes/${quizId}/scans`, {
         method: 'POST',
         body: fd
@@ -519,8 +527,9 @@ export function QuizStudio({ quizId }) {
     e.target.value = '';
     if (!file) return;
     try {
+      const compressed = await compressImageFile(file, 1300, 0.85);
       const fd = new FormData();
-      fd.append('image', file);
+      fd.append('image', compressed);
       const res = await apiRequest('/api/uploads/image', {
         method: 'POST',
         body: fd
@@ -550,6 +559,14 @@ export function QuizStudio({ quizId }) {
         method: 'POST',
         body: {
           quizId,
+          quizSnapshot: {
+            id: quizId,
+            title,
+            subject,
+            grade,
+            description,
+            questions
+          },
           mode: launchMode,
           shuffleQuestions,
           showReview

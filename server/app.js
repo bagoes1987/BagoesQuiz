@@ -1,0 +1,1024 @@
+import os from 'node:os';
+import express from 'express';
+import multer from 'multer';
+import QRCode from 'qrcode';
+import {
+  IS_VERCEL,
+  store,
+  saveStore,
+  uid,
+  getSetting,
+  setSetting,
+  saveMediaBuffer,
+  getMediaById,
+  generateJoinCode,
+  evaluateAnswer,
+  recalculateParticipantTotals
+} from './db.js';
+import { extractQuestionsWithGemini, testGeminiConnection } from './gemini.js';
+
+export const app = express();
+app.use(express.json({ limit: '10mb' }));
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 12 * 1024 * 1024 }
+});
+
+let notifier = () => {};
+export function setSessionNotifier(fn) {
+  notifier = fn;
+}
+
+function notifySession(code, eventType, payload = {}) {
+  notifier(code, eventType, payload);
+}
+
+export function getLanUrls(port = 3000) {
+  if (IS_VERCEL) return [];
+  const nets = os.networkInterfaces();
+  const urls = [];
+  for (const name of Object.keys(nets)) {
+    for (const net of nets[name] || []) {
+      if (net.family === 'IPv4' && !net.internal) {
+        urls.push(`http://${net.address}:${port}`);
+      }
+    }
+  }
+  return urls;
+}
+
+function resolveRequestOrigin(req, fallbackPort = 3000) {
+  const customPublic = getSetting('public_base_url', '');
+  if (customPublic) return customPublic;
+
+  const fwdHost = req.headers['x-forwarded-host'];
+  const host = fwdHost || req.headers.host || '';
+  const proto = req.headers['x-forwarded-proto'] || (IS_VERCEL ? 'https' : 'http');
+
+  if (host && !host.startsWith('localhost') && !host.startsWith('127.0.0.1')) {
+    return `${proto}://${host.split(',')[0].trim()}`;
+  }
+
+  const lans = getLanUrls(fallbackPort);
+  return lans[0] || `http://localhost:${fallbackPort}`;
+}
+
+function maskKey(key) {
+  if (!key || key.length < 8) return '';
+  return `${key.slice(0, 4)}••••••••${key.slice(-4)}`;
+}
+
+function resolveEffectiveGeminiKey(req) {
+  const headerKey = String(req?.headers?.['x-gemini-key'] || '').trim();
+  if (headerKey) return headerKey;
+  return getSetting('gemini_api_key', process.env.GEMINI_API_KEY || '');
+}
+
+function buildQuizPayload(quiz) {
+  if (!quiz) return null;
+  const questions = store.questions
+    .filter((q) => q.quizId === quiz.id)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((q) => ({
+      id: q.id,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: q.imageUrl || '',
+      options: Array.isArray(q.options) ? q.options : [],
+      correctAnswer: q.correctAnswer ?? '0',
+      explanation: q.explanation || '',
+      points: q.points || 10,
+      timeLimit: q.timeLimit || 45,
+      diagramHint: q.diagramHint || ''
+    }));
+
+  const scans = store.quizScans
+    .filter((s) => s.quizId === quiz.id)
+    .map((s) => ({
+      id: s.id,
+      mediaId: s.mediaId,
+      url: s.url,
+      originalName: s.originalName,
+      createdAt: s.createdAt
+    }));
+
+  return {
+    id: quiz.id,
+    title: quiz.title,
+    subject: quiz.subject,
+    grade: quiz.grade,
+    description: quiz.description,
+    createdAt: quiz.createdAt,
+    updatedAt: quiz.updatedAt,
+    questions,
+    scans
+  };
+}
+
+// --- Media Serving Endpoint (Serverless & Local Compatible) ---
+app.get('/api/media/:id', (req, res) => {
+  const item = getMediaById(req.params.id);
+  if (!item) return res.status(404).send('Gambar tidak ditemukan');
+  const buf = Buffer.from(item.base64, 'base64');
+  res.setHeader('Content-Type', item.mimeType || 'image/jpeg');
+  res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+  res.send(buf);
+});
+
+// --- System & Settings Endpoints ---
+app.get('/api/system-info', (req, res) => {
+  const port = Number(process.env.PORT) || 3000;
+  const apiKey = resolveEffectiveGeminiKey(req);
+  const lanUrls = getLanUrls(port);
+  res.json({
+    port,
+    isVercel: IS_VERCEL,
+    lanUrls,
+    recommendedJoinBase: resolveRequestOrigin(req, port),
+    hasGeminiKey: Boolean(apiKey && apiKey.trim()),
+    maskedGeminiKey: maskKey(apiKey),
+    geminiModel: getSetting('gemini_model', 'gemini-2.5-flash'),
+    teacherName: getSetting('teacher_name', 'Guru')
+  });
+});
+
+app.get('/api/qr', async (req, res) => {
+  try {
+    const text = String(req.query.text || '').trim() || `${resolveRequestOrigin(req)}/join`;
+    const dataUrl = await QRCode.toDataURL(text, {
+      margin: 1,
+      width: 260,
+      color: { dark: '#3b142a', light: '#fcf8d8' }
+    });
+    res.json({ dataUrl, text });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/settings', (req, res) => {
+  const apiKey = resolveEffectiveGeminiKey(req);
+  res.json({
+    hasGeminiKey: Boolean(apiKey && apiKey.trim()),
+    maskedGeminiKey: maskKey(apiKey),
+    geminiModel: getSetting('gemini_model', 'gemini-2.5-flash'),
+    teacherName: getSetting('teacher_name', 'Guru'),
+    publicBaseUrl: getSetting('public_base_url', '')
+  });
+});
+
+app.put('/api/settings', (req, res) => {
+  const { geminiApiKey, clearKey, geminiModel, teacherName, publicBaseUrl } = req.body || {};
+  if (clearKey) {
+    setSetting('gemini_api_key', '');
+  } else if (typeof geminiApiKey === 'string' && geminiApiKey.trim()) {
+    setSetting('gemini_api_key', geminiApiKey.trim());
+  }
+  if (typeof geminiModel === 'string' && geminiModel.trim()) {
+    setSetting('gemini_model', geminiModel.trim());
+  }
+  if (typeof teacherName === 'string') {
+    setSetting('teacher_name', teacherName.trim() || 'Guru');
+  }
+  if (typeof publicBaseUrl === 'string') {
+    setSetting('public_base_url', publicBaseUrl.trim().replace(/\/+$/, ''));
+  }
+  const savedKey = getSetting('gemini_api_key', process.env.GEMINI_API_KEY || '');
+  res.json({
+    ok: true,
+    hasGeminiKey: Boolean(savedKey && savedKey.trim()),
+    maskedGeminiKey: maskKey(savedKey),
+    geminiModel: getSetting('gemini_model', 'gemini-2.5-flash'),
+    teacherName: getSetting('teacher_name', 'Guru'),
+    publicBaseUrl: getSetting('public_base_url', '')
+  });
+});
+
+app.post('/api/settings/test-gemini', async (req, res) => {
+  try {
+    const candidateKey =
+      (req.body?.geminiApiKey && req.body.geminiApiKey.trim()) ||
+      resolveEffectiveGeminiKey(req);
+    const model = req.body?.geminiModel || getSetting('gemini_model', 'gemini-2.5-flash');
+    const result = await testGeminiConnection(candidateKey, model);
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// --- Quizzes & Scan Studio Endpoints ---
+app.get('/api/quizzes', (_req, res) => {
+  const active = store.quizzes
+    .filter((q) => !q.deletedAt)
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+
+  res.json(
+    active.map((q) => ({
+      id: q.id,
+      title: q.title,
+      subject: q.subject,
+      grade: q.grade,
+      description: q.description,
+      questionCount: store.questions.filter((item) => item.quizId === q.id).length,
+      scanCount: store.quizScans.filter((sc) => sc.quizId === q.id).length,
+      sessionCount: store.sessions.filter((ses) => ses.quizId === q.id).length,
+      createdAt: q.createdAt,
+      updatedAt: q.updatedAt
+    }))
+  );
+});
+
+// Sync backup quizzes from teacher's browser if Vercel cold-started
+app.post('/api/quizzes/sync', (req, res) => {
+  const backups = Array.isArray(req.body?.quizzes) ? req.body.quizzes : [];
+  let restored = 0;
+
+  for (const b of backups) {
+    if (!b || !b.id) continue;
+    const exists = store.quizzes.find((q) => q.id === b.id);
+    if (!exists) {
+      store.quizzes.push({
+        id: b.id,
+        title: String(b.title || 'Paket Soal'),
+        subject: String(b.subject || 'Umum'),
+        grade: String(b.grade || 'Semua Kelas'),
+        description: String(b.description || ''),
+        deletedAt: null,
+        createdAt: b.createdAt || new Date().toISOString(),
+        updatedAt: b.updatedAt || new Date().toISOString()
+      });
+
+      if (Array.isArray(b.questions)) {
+        b.questions.forEach((q, idx) => {
+          store.questions.push({
+            id: q.id || uid('q'),
+            quizId: b.id,
+            sortOrder: idx,
+            type: ['mcq', 'tf', 'short', 'essay'].includes(q.type) ? q.type : 'mcq',
+            stem: String(q.stem ?? ''),
+            imageUrl: String(q.imageUrl ?? ''),
+            options: Array.isArray(q.options) ? q.options : [],
+            correctAnswer: String(q.correctAnswer ?? '0'),
+            explanation: String(q.explanation ?? ''),
+            points: Number(q.points) || 10,
+            timeLimit: Number(q.timeLimit) || 45,
+            diagramHint: String(q.diagramHint ?? '')
+          });
+        });
+      }
+      restored++;
+    }
+  }
+
+  if (restored > 0) saveStore();
+  res.json({ ok: true, restored });
+});
+
+app.post('/api/quizzes', (req, res) => {
+  const now = new Date().toISOString();
+  const quiz = {
+    id: uid('quiz'),
+    title: String(req.body?.title || 'Paket Soal Baru').trim() || 'Paket Soal Baru',
+    subject: String(req.body?.subject || 'Umum').trim() || 'Umum',
+    grade: String(req.body?.grade || 'Semua Kelas').trim() || 'Semua Kelas',
+    description: String(req.body?.description || '').trim(),
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  };
+  store.quizzes.push(quiz);
+  saveStore();
+  res.status(201).json(buildQuizPayload(quiz));
+});
+
+app.get('/api/quizzes/:id', (req, res) => {
+  const quiz = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
+  if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+  res.json(buildQuizPayload(quiz));
+});
+
+app.put('/api/quizzes/:id', (req, res) => {
+  const quiz = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
+  if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+
+  quiz.title = String(req.body?.title ?? quiz.title).trim() || 'Paket Soal Tanpa Judul';
+  quiz.subject = String(req.body?.subject ?? quiz.subject).trim() || 'Umum';
+  quiz.grade = String(req.body?.grade ?? quiz.grade).trim() || 'Semua Kelas';
+  quiz.description = String(req.body?.description ?? quiz.description).trim();
+  quiz.updatedAt = new Date().toISOString();
+
+  if (Array.isArray(req.body?.questions)) {
+    store.questions = store.questions.filter((q) => q.quizId !== quiz.id);
+    req.body.questions.forEach((q, idx) => {
+      const qId = q.id && String(q.id).startsWith('q_') ? String(q.id) : uid('q');
+      const type = ['mcq', 'tf', 'short', 'essay'].includes(q.type) ? q.type : 'mcq';
+      store.questions.push({
+        id: qId,
+        quizId: quiz.id,
+        sortOrder: idx,
+        type,
+        stem: String(q.stem ?? ''),
+        imageUrl: String(q.imageUrl ?? ''),
+        options: Array.isArray(q.options) ? q.options.map((o) => String(o ?? '')) : [],
+        correctAnswer: String(q.correctAnswer ?? '0'),
+        explanation: String(q.explanation ?? ''),
+        points: Math.max(1, Number(q.points) || 10),
+        timeLimit: Math.max(5, Number(q.timeLimit) || 45),
+        diagramHint: String(q.diagramHint ?? '')
+      });
+    });
+  }
+
+  saveStore();
+  res.json(buildQuizPayload(quiz));
+});
+
+app.delete('/api/quizzes/:id', (req, res) => {
+  const quiz = store.quizzes.find((q) => q.id === req.params.id);
+  if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+  quiz.deletedAt = new Date().toISOString();
+  saveStore();
+  res.json({ ok: true, id: quiz.id });
+});
+
+app.post('/api/quizzes/:id/restore', (req, res) => {
+  const quiz = store.quizzes.find((q) => q.id === req.params.id);
+  if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+  quiz.deletedAt = null;
+  saveStore();
+  res.json(buildQuizPayload(quiz));
+});
+
+app.post('/api/quizzes/:id/duplicate', (req, res) => {
+  const orig = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
+  if (!orig) return res.status(404).json({ error: 'Paket soal asal tidak ditemukan.' });
+
+  const now = new Date().toISOString();
+  const copy = {
+    id: uid('quiz'),
+    title: `${orig.title} (Salinan)`,
+    subject: orig.subject,
+    grade: orig.grade,
+    description: orig.description,
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  };
+  store.quizzes.push(copy);
+
+  const origQuestions = store.questions
+    .filter((q) => q.quizId === orig.id)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+
+  for (const q of origQuestions) {
+    store.questions.push({
+      ...structuredClone(q),
+      id: uid('q'),
+      quizId: copy.id
+    });
+  }
+
+  saveStore();
+  res.status(201).json(buildQuizPayload(copy));
+});
+
+// Upload scan pages for a quiz (stored in media store for serverless compatibility)
+app.post('/api/quizzes/:id/scans', upload.array('scans', 12), (req, res) => {
+  const quiz = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
+  if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+
+  const files = req.files || [];
+  if (files.length === 0) {
+    return res.status(400).json({ error: 'Pilih minimal satu file gambar foto atau scan soal.' });
+  }
+
+  const now = new Date().toISOString();
+  const added = files.map((file) => {
+    const media = saveMediaBuffer(
+      file.buffer,
+      file.mimetype || 'image/jpeg',
+      file.originalname || 'scan.jpg'
+    );
+    const scanEntry = {
+      id: uid('scan'),
+      quizId: quiz.id,
+      mediaId: media.id,
+      url: media.url,
+      originalName: file.originalname || 'scan.jpg',
+      createdAt: now
+    };
+    store.quizScans.push(scanEntry);
+    return scanEntry;
+  });
+
+  quiz.updatedAt = now;
+  saveStore();
+  res.status(201).json({ scans: added });
+});
+
+app.delete('/api/scans/:scanId', (req, res) => {
+  const idx = store.quizScans.findIndex((s) => s.id === req.params.scanId);
+  if (idx === -1) return res.status(404).json({ error: 'Halaman scan tidak ditemukan.' });
+  const [removed] = store.quizScans.splice(idx, 1);
+  if (removed?.mediaId && store.media[removed.mediaId]) {
+    delete store.media[removed.mediaId];
+  }
+  saveStore();
+  res.json({ ok: true });
+});
+
+// Upload standalone image or Smart Crop canvas blob (also returns inline dataUrl option or /api/media/:id)
+app.post('/api/uploads/image', upload.single('image'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'Tidak ada gambar yang dikirim.' });
+  }
+  const mime = req.file.mimetype || 'image/png';
+  // If under 220 KB (typical Smart Crop diagram), return a self-contained data URL so it survives cold starts anywhere!
+  if (req.file.buffer.length <= 220 * 1024) {
+    const dataUrl = `data:${mime};base64,${req.file.buffer.toString('base64')}`;
+    return res.status(201).json({ url: dataUrl, filename: req.file.originalname || 'crop.png' });
+  }
+  const saved = saveMediaBuffer(req.file.buffer, mime, req.file.originalname || 'image.png');
+  res.status(201).json({ url: saved.url, filename: saved.originalName });
+});
+
+// Extract questions from a scan image via Gemini Vision AI
+app.post('/api/scans/:scanId/extract-ai', async (req, res) => {
+  try {
+    const scan = store.quizScans.find((s) => s.id === req.params.scanId);
+    if (!scan) return res.status(404).json({ error: 'File gambar scan tidak ditemukan.' });
+
+    const media = getMediaById(scan.mediaId);
+    if (!media) {
+      return res
+        .status(404)
+        .json({ error: 'Data gambar pada server sudah kedaluwarsa. Unggah ulang foto halaman ini.' });
+    }
+
+    const apiKey = resolveEffectiveGeminiKey(req);
+    const model = getSetting('gemini_model', 'gemini-2.5-flash');
+    const extraInstruction = String(req.body?.extraInstruction || '').trim();
+
+    const extracted = await extractQuestionsWithGemini({
+      base64Data: media.base64,
+      mimeType: media.mimeType || 'image/jpeg',
+      apiKey,
+      model,
+      extraInstruction
+    });
+
+    const formatted = extracted.map((q) => ({
+      id: uid('q'),
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.timeLimit,
+      diagramHint: q.diagramHint
+    }));
+
+    res.json({ questions: formatted });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// --- Sessions & Live Teacher Host Endpoints ---
+function buildSessionHostSummary(session) {
+  const quiz = store.quizzes.find((q) => q.id === session.quizId);
+  const questions = store.questions
+    .filter((q) => q.quizId === session.quizId)
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((q) => ({
+      id: q.id,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: q.imageUrl,
+      options: q.options || [],
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points
+    }));
+
+  const participants = store.participants
+    .filter((p) => p.sessionId === session.id)
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return String(a.joinedAt).localeCompare(String(b.joinedAt));
+    });
+
+  return {
+    id: session.id,
+    code: session.code,
+    quizId: session.quizId,
+    title: quiz?.title || session.titleSnapshot,
+    subject: quiz?.subject || '',
+    grade: quiz?.grade || '',
+    mode: session.mode,
+    status: session.status,
+    shuffleQuestions: Boolean(session.shuffleQuestions),
+    shuffleOptions: Boolean(session.shuffleOptions),
+    showReview: Boolean(session.showReview),
+    createdAt: session.createdAt,
+    startedAt: session.startedAt,
+    endedAt: session.endedAt,
+    questions,
+    participants: participants.map((p) => ({
+      id: p.id,
+      studentName: p.studentName,
+      studentClass: p.studentClass,
+      score: p.score,
+      maxScore: p.maxScore,
+      correctCount: p.correctCount,
+      answeredCount: p.answeredCount,
+      status: p.status,
+      joinedAt: p.joinedAt,
+      finishedAt: p.finishedAt,
+      responses: store.responses
+        .filter((r) => r.participantId === p.id)
+        .map((r) => ({
+          id: r.id,
+          questionId: r.questionId,
+          answer: r.answer,
+          isCorrect: Boolean(r.isCorrect),
+          pointsAwarded: r.pointsAwarded,
+          needsManualGrade: Boolean(r.needsManualGrade),
+          answeredAt: r.answeredAt
+        }))
+    }))
+  };
+}
+
+app.get('/api/sessions', (_req, res) => {
+  const sorted = [...store.sessions]
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    .slice(0, 50);
+
+  res.json(
+    sorted.map((s) => ({
+      id: s.id,
+      code: s.code,
+      quizId: s.quizId,
+      title: s.titleSnapshot,
+      mode: s.mode,
+      status: s.status,
+      participantCount: store.participants.filter((p) => p.sessionId === s.id).length,
+      questionCount: store.questions.filter((q) => q.quizId === s.quizId).length,
+      createdAt: s.createdAt,
+      startedAt: s.startedAt,
+      endedAt: s.endedAt
+    }))
+  );
+});
+
+app.post('/api/sessions', (req, res) => {
+  const {
+    quizId,
+    quizSnapshot,
+    mode = 'live',
+    shuffleQuestions = false,
+    shuffleOptions = false,
+    showReview = true
+  } = req.body || {};
+
+  let quiz = store.quizzes.find((q) => q.id === quizId && !q.deletedAt);
+
+  // Self-heal if Vercel cold-started right before teacher clicked Mulai Kuis
+  if (!quiz && quizSnapshot && quizSnapshot.id) {
+    quiz = {
+      id: quizSnapshot.id,
+      title: quizSnapshot.title || 'Paket Soal',
+      subject: quizSnapshot.subject || 'Umum',
+      grade: quizSnapshot.grade || 'Semua Kelas',
+      description: quizSnapshot.description || '',
+      deletedAt: null,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    store.quizzes.push(quiz);
+    if (Array.isArray(quizSnapshot.questions)) {
+      quizSnapshot.questions.forEach((q, idx) => {
+        store.questions.push({
+          id: q.id || uid('q'),
+          quizId: quiz.id,
+          sortOrder: idx,
+          type: q.type || 'mcq',
+          stem: q.stem || '',
+          imageUrl: q.imageUrl || '',
+          options: q.options || [],
+          correctAnswer: q.correctAnswer ?? '0',
+          explanation: q.explanation || '',
+          points: Number(q.points) || 10,
+          timeLimit: Number(q.timeLimit) || 45,
+          diagramHint: ''
+        });
+      });
+    }
+  }
+
+  if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+
+  const qCount = store.questions.filter((q) => q.quizId === quiz.id).length;
+  if (qCount === 0) {
+    return res.status(400).json({
+      error: 'Paket soal ini masih kosong. Tambahkan minimal 1 butir soal sebelum membagikan kode ke siswa.'
+    });
+  }
+
+  const now = new Date().toISOString();
+  const cleanMode = mode === 'homework' ? 'homework' : 'live';
+  const session = {
+    id: uid('ses'),
+    code: generateJoinCode(),
+    quizId: quiz.id,
+    titleSnapshot: quiz.title,
+    mode: cleanMode,
+    status: cleanMode === 'homework' ? 'active' : 'waiting',
+    shuffleQuestions: Boolean(shuffleQuestions),
+    shuffleOptions: Boolean(shuffleOptions),
+    showReview: Boolean(showReview),
+    createdAt: now,
+    startedAt: cleanMode === 'homework' ? now : null,
+    endedAt: null
+  };
+
+  store.sessions.push(session);
+  saveStore();
+  res.status(201).json(buildSessionHostSummary(session));
+});
+
+app.get('/api/sessions/by-code/:code', (req, res) => {
+  const cleanCode = String(req.params.code || '').replace(/\s+/g, '');
+  const session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) return res.status(404).json({ error: 'Sesi dengan kode tersebut tidak ditemukan.' });
+  res.json(buildSessionHostSummary(session));
+});
+
+app.patch('/api/sessions/:code/status', (req, res) => {
+  const cleanCode = String(req.params.code || '').replace(/\s+/g, '');
+  const session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) return res.status(404).json({ error: 'Sesi tidak ditemukan.' });
+
+  const action = req.body?.action;
+  const now = new Date().toISOString();
+
+  if (action === 'start') {
+    session.status = 'active';
+    session.startedAt = session.startedAt || now;
+    session.endedAt = null;
+  } else if (action === 'end') {
+    session.status = 'ended';
+    session.endedAt = now;
+  } else if (action === 'reopen') {
+    session.status = 'active';
+    session.endedAt = null;
+  } else {
+    return res.status(400).json({ error: 'Aksi perubahan status sesi tidak dikenali.' });
+  }
+
+  saveStore();
+  notifySession(cleanCode, 'session_status', { status: session.status });
+  res.json(buildSessionHostSummary(session));
+});
+
+app.post('/api/responses/:responseId/grade', (req, res) => {
+  const resp = store.responses.find((r) => r.id === req.params.responseId);
+  if (!resp) return res.status(404).json({ error: 'Data jawaban siswa tidak ditemukan.' });
+
+  const question = store.questions.find((q) => q.id === resp.questionId);
+  const maxPts = Number(question?.points) || 10;
+  const awarded = Math.max(0, Math.min(maxPts, Number(req.body?.pointsAwarded) || 0));
+
+  resp.pointsAwarded = awarded;
+  resp.isCorrect = awarded >= maxPts;
+  resp.needsManualGrade = false;
+
+  const participant = recalculateParticipantTotals(resp.participantId);
+  const session = store.sessions.find((s) => s.id === participant.sessionId);
+  notifySession(session.code, 'grade_updated', { participantId: participant.id });
+
+  res.json(buildSessionHostSummary(session));
+});
+
+app.get('/api/sessions/:code/export.csv', (req, res) => {
+  const cleanCode = String(req.params.code || '').replace(/\s+/g, '');
+  const session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) return res.status(404).send('Sesi tidak ditemukan');
+
+  const summary = buildSessionHostSummary(session);
+  const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+  const headers = [
+    'Peringkat',
+    'Nama Siswa',
+    'Kelas / Absen',
+    'Status',
+    'Skor Perolehan',
+    'Skor Maksimal',
+    'Nilai Akhir (0-100)',
+    'Jawaban Benar',
+    'Soal Terjawab',
+    ...summary.questions.map((_, i) => `Soal ${i + 1}`)
+  ];
+
+  const lines = [headers.map(escapeCsv).join(',')];
+
+  summary.participants.forEach((p, idx) => {
+    const pct = p.maxScore > 0 ? Math.round((p.score / p.maxScore) * 100) : 0;
+    const respMap = new Map(p.responses.map((r) => [r.questionId, r]));
+    const perQ = summary.questions.map((q) => {
+      const r = respMap.get(q.id);
+      if (!r || !r.answer) return '-';
+      if (q.type === 'mcq') {
+        const optIdx = Number.parseInt(r.answer, 10);
+        const letter = ['A', 'B', 'C', 'D', 'E'][optIdx] || r.answer;
+        return `${letter} (${r.pointsAwarded} poin)`;
+      }
+      return `${r.answer} (${r.pointsAwarded} poin)`;
+    });
+
+    lines.push(
+      [
+        idx + 1,
+        p.studentName,
+        p.studentClass || '-',
+        p.status === 'finished' ? 'Selesai' : 'Mengerjakan',
+        p.score,
+        p.maxScore,
+        pct,
+        p.correctCount,
+        `${p.answeredCount}/${summary.questions.length}`,
+        ...perQ
+      ]
+        .map(escapeCsv)
+        .join(',')
+    );
+  });
+
+  const csvContent = '\uFEFF' + lines.join('\r\n');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="nilai-kuis-${cleanCode}.csv"`);
+  res.send(csvContent);
+});
+
+// --- Student Join & Play Endpoints ---
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildStudentSessionPayload(participant) {
+  const session = store.sessions.find((s) => s.id === participant.sessionId);
+  const quiz = store.quizzes.find((q) => q.id === session.quizId);
+  const rawQuestions = store.questions
+    .filter((q) => q.quizId === session.quizId)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+
+  const qMap = new Map(rawQuestions.map((q) => [q.id, q]));
+  const orderedIds = (participant.questionOrder || []).filter((id) => qMap.has(id));
+  for (const q of rawQuestions) {
+    if (!orderedIds.includes(q.id)) orderedIds.push(q.id);
+  }
+
+  const pResponses = store.responses.filter((r) => r.participantId === participant.id);
+  const answerMap = {};
+  const reviewMap = {};
+  for (const r of pResponses) {
+    answerMap[r.questionId] = r.answer;
+    reviewMap[r.questionId] = {
+      isCorrect: Boolean(r.isCorrect),
+      pointsAwarded: r.pointsAwarded,
+      needsManualGrade: Boolean(r.needsManualGrade)
+    };
+  }
+
+  const canRevealAnswers =
+    (participant.status === 'finished' || session.status === 'ended') &&
+    Boolean(session.showReview);
+
+  const questions = orderedIds.map((id) => {
+    const q = qMap.get(id);
+    const base = {
+      id: q.id,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: q.imageUrl,
+      options: q.options || [],
+      points: q.points,
+      timeLimit: q.timeLimit
+    };
+    if (canRevealAnswers) {
+      return {
+        ...base,
+        correctAnswer: q.correctAnswer,
+        explanation: q.explanation,
+        result: reviewMap[q.id] || { isCorrect: false, pointsAwarded: 0, needsManualGrade: false }
+      };
+    }
+    return base;
+  });
+
+  return {
+    token: participant.token,
+    participant: {
+      id: participant.id,
+      studentName: participant.studentName,
+      studentClass: participant.studentClass,
+      status: participant.status,
+      score: participant.score,
+      maxScore: participant.maxScore,
+      correctCount: participant.correctCount,
+      answeredCount: participant.answeredCount
+    },
+    session: {
+      code: session.code,
+      title: quiz?.title || session.titleSnapshot,
+      subject: quiz?.subject || '',
+      mode: session.mode,
+      status: session.status,
+      showReview: Boolean(session.showReview)
+    },
+    questions,
+    answers: answerMap
+  };
+}
+
+app.post('/api/student/join', (req, res) => {
+  const cleanCode = String(req.body?.code || '').replace(/\s+/g, '');
+  const studentName = String(req.body?.studentName || '').trim();
+  const studentClass = String(req.body?.studentClass || '').trim();
+  const existingToken = String(req.body?.existingToken || '').trim();
+
+  if (!cleanCode || cleanCode.length < 4) {
+    return res.status(400).json({ error: 'Masukkan kode kuis 6 digit yang diberikan oleh Guru.' });
+  }
+
+  const session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) {
+    return res.status(404).json({
+      error: `Kode kuis ${cleanCode} tidak ditemukan. Periksa kembali angka kode di layar Guru.`
+    });
+  }
+
+  if (existingToken) {
+    const resumed = store.participants.find(
+      (p) => p.token === existingToken && p.sessionId === session.id
+    );
+    if (resumed) {
+      return res.json(buildStudentSessionPayload(resumed));
+    }
+  }
+
+  if (session.status === 'ended') {
+    return res.status(400).json({ error: 'Sesi kuis ini sudah ditutup oleh Guru.' });
+  }
+
+  if (!studentName) {
+    return res.status(400).json({ error: 'Tuliskan nama lengkap Anda sebelum bergabung.' });
+  }
+
+  const sameStudent = store.participants.find(
+    (p) =>
+      p.sessionId === session.id &&
+      p.studentName.toLowerCase() === studentName.toLowerCase() &&
+      p.studentClass.toLowerCase() === studentClass.toLowerCase()
+  );
+  if (sameStudent) {
+    return res.json(buildStudentSessionPayload(sameStudent));
+  }
+
+  const questions = store.questions
+    .filter((q) => q.quizId === session.quizId)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const qIds = questions.map((q) => q.id);
+  const orderedIds = session.shuffleQuestions ? shuffleArray(qIds) : qIds;
+  const maxScore = questions.reduce((sum, q) => sum + (Number(q.points) || 10), 0);
+
+  const participant = {
+    id: uid('stu'),
+    sessionId: session.id,
+    token: uid('tok'),
+    studentName,
+    studentClass,
+    score: 0,
+    maxScore,
+    correctCount: 0,
+    answeredCount: 0,
+    status: 'joined',
+    questionOrder: orderedIds,
+    joinedAt: new Date().toISOString(),
+    finishedAt: null
+  };
+
+  store.participants.push(participant);
+  saveStore();
+
+  notifySession(session.code, 'participant_joined', {
+    participantId: participant.id,
+    studentName,
+    studentClass
+  });
+
+  res.status(201).json(buildStudentSessionPayload(participant));
+});
+
+app.get('/api/student/session/:token', (req, res) => {
+  const participant = store.participants.find((p) => p.token === req.params.token);
+  if (!participant) {
+    return res.status(404).json({
+      error: 'Sesi pengerjaan siswa tidak ditemukan. Silakan masuk ulang menggunakan kode kuis.'
+    });
+  }
+  res.json(buildStudentSessionPayload(participant));
+});
+
+app.post('/api/student/session/:token/answer', (req, res) => {
+  const participant = store.participants.find((p) => p.token === req.params.token);
+  if (!participant) return res.status(404).json({ error: 'Sesi siswa tidak ditemukan.' });
+
+  const session = store.sessions.find((s) => s.id === participant.sessionId);
+  if (session.status !== 'active') {
+    return res.status(400).json({
+      error:
+        session.status === 'waiting'
+          ? 'Tunggu Guru memulai sesi kuis.'
+          : 'Waktu pengerjaan sesi ini telah berakhir.'
+    });
+  }
+  if (participant.status === 'finished') {
+    return res.status(400).json({ error: 'Jawaban Anda sudah dikumpulkan sebelumnya.' });
+  }
+
+  const { questionId, answer } = req.body || {};
+  const question = store.questions.find(
+    (q) => q.id === questionId && q.quizId === session.quizId
+  );
+  if (!question) return res.status(404).json({ error: 'Butir soal tidak ditemukan.' });
+
+  const evalResult = evaluateAnswer(question, answer);
+  const now = new Date().toISOString();
+
+  const existingResp = store.responses.find(
+    (r) => r.participantId === participant.id && r.questionId === question.id
+  );
+
+  if (existingResp) {
+    existingResp.answer = String(answer ?? '');
+    existingResp.isCorrect = evalResult.isCorrect;
+    existingResp.pointsAwarded = evalResult.pointsAwarded;
+    existingResp.needsManualGrade = evalResult.needsManualGrade;
+    existingResp.answeredAt = now;
+  } else {
+    store.responses.push({
+      id: uid('ans'),
+      participantId: participant.id,
+      questionId: question.id,
+      answer: String(answer ?? ''),
+      isCorrect: evalResult.isCorrect,
+      pointsAwarded: evalResult.pointsAwarded,
+      needsManualGrade: evalResult.needsManualGrade,
+      answeredAt: now
+    });
+  }
+
+  if (participant.status === 'joined') {
+    participant.status = 'working';
+  }
+
+  const updated = recalculateParticipantTotals(participant.id);
+  notifySession(session.code, 'answer_progress', {
+    participantId: updated.id,
+    answeredCount: updated.answeredCount,
+    score: updated.score
+  });
+
+  res.json({ ok: true, answeredCount: updated.answeredCount });
+});
+
+app.post('/api/student/session/:token/finish', (req, res) => {
+  const participant = store.participants.find((p) => p.token === req.params.token);
+  if (!participant) return res.status(404).json({ error: 'Sesi siswa tidak ditemukan.' });
+
+  participant.status = 'finished';
+  participant.finishedAt = participant.finishedAt || new Date().toISOString();
+
+  const updated = recalculateParticipantTotals(participant.id);
+  const session = store.sessions.find((s) => s.id === updated.sessionId);
+
+  notifySession(session.code, 'participant_finished', {
+    participantId: updated.id,
+    studentName: updated.studentName,
+    score: updated.score
+  });
+
+  res.json(buildStudentSessionPayload(updated));
+});
