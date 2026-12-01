@@ -1,0 +1,98 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.38rem;
+  --text-2xl: 1.66rem;
+  --text-3xl: 2rem;
+  --text-display-s: 1.44rem;
+  --text-display: 1.8rem;
+  --text-section: 1.25rem;
+  --text-title: 1.05rem;
+  --text-lead: 1rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --container: 1380px;
+  --gutter: 32px;
+  --gap-columns: 24px;
+  --section-gap-s: 64px;
+  --section-gap: 96px;
+  --section-gap-l: 120px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Wayground brand-spec OKLCH palette */
+  --color-paper: oklch(95.5% 0.02 95);
+  --color-surface: oklch(98.4% 0.011 95);
+  --color-paper-2: oklch(91.8% 0.024 92);
+  --color-paper-3: oklch(87.8% 0.028 90);
+
+  --color-plum: oklch(23.5% 0.074 342);
+  --color-plum-2: oklch(29% 0.078 342);
+  --color-on-plum: oklch(96.2% 0.016 95);
+  --color-on-plum-muted: oklch(82% 0.024 342);
+  --color-plum-rule: oklch(35% 0.065 342);
+
+  --color-ink: oklch(22% 0.07 342);
+  --color-ink-2: oklch(34% 0.056 342);
+  --color-muted: oklch(45.5% 0.038 342);
+  --color-rule: oklch(82.5% 0.024 90);
+
+  --color-accent: oklch(48.5% 0.205 348);
+  --color-accent-hover: oklch(43.5% 0.195 348);
+  --color-accent-soft: oklch(92.5% 0.042 348);
+  --color-accent-ink: oklch(98.5% 0.008 95);
+  --color-focus: oklch(48.5% 0.205 348);
+
+  --color-error: oklch(45% 0.175 26);
+  --color-error-bg: oklch(93.5% 0.032 25);
+  --color-success: oklch(42% 0.125 148);
+  --color-success-bg: oklch(93.5% 0.042 148);
+  --color-warn: oklch(43% 0.105 85);
+  --color-warn-bg: oklch(94% 0.052 94);
+  --color-backdrop: oklch(18% 0.04 342 / 0.58);
+
+  /* Option palette for Wayground-style answer tiles (tinted subtle wells, high contrast ink) */
+  --color-opt-a: oklch(93.5% 0.038 250);
+  --color-opt-b: oklch(93.5% 0.038 175);
+  --color-opt-c: oklch(94.2% 0.045 88);
+  --color-opt-d: oklch(93.5% 0.038 335);
+  --color-opt-e: oklch(93.5% 0.035 295);
+
+  --font-display: "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-card: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.022em;
+}

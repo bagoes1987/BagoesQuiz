@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-01",
+  "findings": {
+    "fonts": "none (empty workspace, brand-spec specifies DM Sans)",
+    "palette": "Wayground brand-spec (#3b142a ink, #f3efda warm cream surface, #e3028d primary magenta)",
+    "motion": "none",
+    "spacing": "Hallmark 4pt/scale tokens",
+    "framework": "Node.js + Express + Vite + React (to be initialized)"
+  },
+  "preserve": ["brand-spec palette and DM Sans font family"],
+  "introduce": ["app screen scope", "tokens.css", "base.css", "eight-state controls", "four-state data regions"]
+}

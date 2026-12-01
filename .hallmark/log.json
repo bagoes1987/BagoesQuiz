@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-12-01",
+    "scope": "app",
+    "shape": "app screen",
+    "theme": "brand",
+    "brand": "Wayground",
+    "axes": "light/geometric-sans/chromatic-magenta",
+    "nav": "top plum bar",
+    "signature": "dual-pane scan-to-quiz studio with smart crop",
+    "waived": [],
+    "prompt": "Wayground-inspired scan-to-quiz web app for teachers and students"
+  }
+]
