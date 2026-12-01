@@ -719,22 +719,37 @@ export function QuizStudio({ quizId }) {
               </p>
             </div>
 
-            <label className="btn btn-secondary" style={{ cursor: 'pointer' }}>
-              {uploadingScan ? (
-                <Loader2 size={15} className="spin" aria-hidden="true" />
-              ) : (
-                <Upload size={15} aria-hidden="true" />
-              )}
-              <span>Tambah Foto</span>
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                className="visually-hidden"
-                disabled={uploadingScan}
-                onChange={handleScanFilesSelected}
-              />
-            </label>
+            <div className="row-tight">
+              <label className="btn btn-subtle" style={{ cursor: 'pointer' }}>
+                <Camera size={15} aria-hidden="true" />
+                <span>Kamera</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  className="visually-hidden"
+                  disabled={uploadingScan}
+                  onChange={handleScanFilesSelected}
+                />
+              </label>
+
+              <label className="btn btn-secondary" style={{ cursor: 'pointer' }}>
+                {uploadingScan ? (
+                  <Loader2 size={15} className="spin" aria-hidden="true" />
+                ) : (
+                  <Upload size={15} aria-hidden="true" />
+                )}
+                <span>Pilih Foto</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="visually-hidden"
+                  disabled={uploadingScan}
+                  onChange={handleScanFilesSelected}
+                />
+              </label>
+            </div>
           </div>
 
           {scanMsg.text && (
@@ -823,7 +838,7 @@ export function QuizStudio({ quizId }) {
                 <div className="scan-stage">
                   <div
                     ref={cropWrapRef}
-                    className="crop-wrapper"
+                    className={`crop-wrapper ${cropMode ? 'is-cropping' : ''}`}
                     style={{ cursor: cropMode ? 'crosshair' : 'default' }}
                     onPointerDown={onPointerDownCrop}
                     onPointerMove={onPointerMoveCrop}
@@ -863,7 +878,7 @@ export function QuizStudio({ quizId }) {
                     }}
                   >
                     <Crop size={15} aria-hidden="true" />
-                    <span>{cropMode ? 'Tutup Mode Potong' : 'Potong Gambar / Rumus'}</span>
+                    <span>{cropMode ? 'Tutup Potong' : 'Potong Gambar'}</span>
                   </button>
                 </div>
 
@@ -898,7 +913,7 @@ export function QuizStudio({ quizId }) {
                         ) : (
                           <Check size={15} aria-hidden="true" />
                         )}
-                        <span>Tempel Potongan ke Soal</span>
+                        <span>Tempel Potongan</span>
                       </button>
                     </div>
                   </div>
@@ -931,9 +946,7 @@ export function QuizStudio({ quizId }) {
                           <Sparkles size={15} aria-hidden="true" />
                         )}
                         <span>
-                          {extractingAi
-                            ? 'Membaca foto dengan Gemini...'
-                            : 'Ekstrak Soal Otomatis (Gemini AI)'}
+                          {extractingAi ? 'Membaca foto...' : 'Ekstrak Gemini AI'}
                         </span>
                       </button>
 
@@ -949,9 +962,7 @@ export function QuizStudio({ quizId }) {
                           <FileText size={15} aria-hidden="true" />
                         )}
                         <span>
-                          {ocrProgress !== null
-                            ? `OCR Lokal (${ocrProgress}%)`
-                            : 'Baca Teks Lokal (Tanpa API Key)'}
+                          {ocrProgress !== null ? `OCR (${ocrProgress}%)` : 'OCR Lokal'}
                         </span>
                       </button>
                     </div>

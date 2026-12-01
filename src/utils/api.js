@@ -34,6 +34,7 @@ export function navigate(to, { replace = false } = {}) {
     window.history.replaceState({}, '', to);
   } else {
     window.history.pushState({}, '', to);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }
   window.dispatchEvent(new PopStateEvent('popstate'));
 }

@@ -302,19 +302,19 @@ export function TeacherSessionHost({ code }) {
                   const hasUngradedEssay = p.responses.some((r) => r.needsManualGrade);
                   return (
                     <tr key={p.id}>
-                      <td className="num font-bold">#{index + 1}</td>
-                      <td className="font-bold">{p.studentName}</td>
-                      <td>{p.studentClass || '-'}</td>
-                      <td className="num">
+                      <td data-label="Peringkat" className="num font-bold">#{index + 1}</td>
+                      <td data-label="Nama siswa" className="font-bold">{p.studentName}</td>
+                      <td data-label="Kelas / absen">{p.studentClass || '-'}</td>
+                      <td data-label="Progres" className="num">
                         {p.answeredCount} / {session.questions.length} soal
                       </td>
-                      <td className="num">
+                      <td data-label="Nilai akhir" className="num">
                         <strong>{pct}</strong>{' '}
                         <span className="text-xs text-muted">
                           ({p.score}/{p.maxScore} poin)
                         </span>
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <div className="row-tight">
                           {p.status === 'finished' ? (
                             <span className="badge badge-success">Selesai</span>
@@ -328,7 +328,7 @@ export function TeacherSessionHost({ code }) {
                           )}
                         </div>
                       </td>
-                      <td>
+                      <td data-label="Koreksi">
                         <button
                           type="button"
                           className="btn btn-subtle"

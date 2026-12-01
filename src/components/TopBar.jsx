@@ -1,10 +1,17 @@
-import React from 'react';
-import { BookOpen, KeyRound, Play, Settings } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { BookOpen, Menu, Play, Settings, X } from 'lucide-react';
 import { navigate } from '../utils/api.js';
 
 export function TopBar({ pathname }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   const go = (e, path) => {
     e.preventDefault();
+    setMenuOpen(false);
     navigate(path);
   };
 
@@ -36,7 +43,23 @@ export function TopBar({ pathname }) {
           <span>BagoesQuiz</span>
         </a>
 
-        <nav className="top-nav" aria-label="Navigasi utama">
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          aria-label={menuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          <span>Menu</span>
+        </button>
+
+        <nav
+          id="primary-navigation"
+          className={`top-nav ${menuOpen ? 'is-open' : ''}`}
+          aria-label="Navigasi utama"
+        >
           <a
             href="/join"
             onClick={(e) => go(e, '/join')}

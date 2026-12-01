@@ -319,7 +319,7 @@ export function TeacherDashboard({ search }) {
               </div>
 
               {activeTab === 'soal' && (
-                <div className="field" style={{ minWidth: '280px' }}>
+                <div className="field search-field">
                   <label htmlFor="quiz-search" className="visually-hidden">
                     Cari paket soal
                   </label>
@@ -369,7 +369,7 @@ export function TeacherDashboard({ search }) {
                     <tbody>
                       {filteredQuizzes.map((quiz) => (
                         <tr key={quiz.id}>
-                          <td>
+                          <td data-label="Judul paket">
                             <div className="stack-xs">
                               <span className="font-bold">{quiz.title}</span>
                               {quiz.description && (
@@ -377,13 +377,13 @@ export function TeacherDashboard({ search }) {
                               )}
                             </div>
                           </td>
-                          <td>
+                          <td data-label="Mapel & kelas">
                             <span className="badge">{quiz.subject}</span>{' '}
                             <span className="text-xs text-muted">{quiz.grade}</span>
                           </td>
-                          <td className="num">{quiz.questionCount} soal</td>
-                          <td className="num">{quiz.scanCount} foto</td>
-                          <td>
+                          <td data-label="Jumlah soal" className="num">{quiz.questionCount} soal</td>
+                          <td data-label="Halaman scan" className="num">{quiz.scanCount} foto</td>
+                          <td data-label="Aksi">
                             <div className="row-tight">
                               <button
                                 type="button"
@@ -455,14 +455,14 @@ export function TeacherDashboard({ search }) {
                   <tbody>
                     {sessions.map((ses) => (
                       <tr key={ses.id}>
-                        <td className="num font-bold">{formatJoinCode(ses.code)}</td>
-                        <td>{ses.title}</td>
-                        <td>
+                        <td data-label="Kode kuis" className="num font-bold">{formatJoinCode(ses.code)}</td>
+                        <td data-label="Paket soal">{ses.title}</td>
+                        <td data-label="Mode">
                           <span className="badge">
                             {ses.mode === 'homework' ? 'Tugas Mandiri' : 'Live Kelas'}
                           </span>
                         </td>
-                        <td>
+                        <td data-label="Status">
                           {ses.status === 'active' && (
                             <span className="badge badge-success">Berlangsung</span>
                           )}
@@ -471,13 +471,13 @@ export function TeacherDashboard({ search }) {
                           )}
                           {ses.status === 'ended' && <span className="badge">Selesai</span>}
                         </td>
-                        <td className="num">
+                        <td data-label="Peserta" className="num">
                           <span className="row-tight">
                             <Users size={14} aria-hidden="true" />
                             <span>{ses.participantCount} siswa</span>
                           </span>
                         </td>
-                        <td>
+                        <td data-label="Aksi">
                           <div className="row-tight">
                             <button
                               type="button"
@@ -485,7 +485,7 @@ export function TeacherDashboard({ search }) {
                               onClick={() => navigate(`/guru/sesi/${ses.code}`)}
                             >
                               <ExternalLink size={15} aria-hidden="true" />
-                              <span>Buka Kontrol & Nilai</span>
+                              <span>Kontrol & Nilai</span>
                             </button>
                           </div>
                         </td>

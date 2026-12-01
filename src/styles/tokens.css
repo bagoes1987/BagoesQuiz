@@ -17,11 +17,11 @@
   --text-xl: 1.38rem;
   --text-2xl: 1.66rem;
   --text-3xl: 2rem;
-  --text-display-s: 1.44rem;
-  --text-display: 1.8rem;
-  --text-section: 1.25rem;
+  --text-display-s: clamp(1.25rem, 2.2vw, 1.5rem);
+  --text-display: clamp(1.48rem, 2.8vw, 2.05rem);
+  --text-section: clamp(1.15rem, 1.8vw, 1.32rem);
   --text-title: 1.05rem;
-  --text-lead: 1rem;
+  --text-lead: clamp(0.98rem, 1.3vw, 1.08rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
