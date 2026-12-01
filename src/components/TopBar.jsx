@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Menu, Play, Settings, X } from 'lucide-react';
-import { navigate } from '../utils/api.js';
+import { BookOpen, Lock, LogOut, Menu, Play, Settings, X } from 'lucide-react';
+import { clearTeacherSession, navigate, useTeacherAuth } from '../utils/api.js';
 
 export function TopBar({ pathname }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isAuthenticated } = useTeacherAuth();
 
   useEffect(() => {
     setMenuOpen(false);
@@ -15,8 +16,15 @@ export function TopBar({ pathname }) {
     navigate(path);
   };
 
+  const handleLogout = () => {
+    clearTeacherSession();
+    setMenuOpen(false);
+    navigate('/login-guru');
+  };
+
   const isGuru = pathname.startsWith('/guru') && !pathname.startsWith('/guru/pengaturan');
   const isSettings = pathname.startsWith('/guru/pengaturan');
+  const isLogin = pathname.startsWith('/login-guru');
   const isJoin = pathname === '/' || pathname.startsWith('/join') || pathname.startsWith('/main');
 
   return (
@@ -70,25 +78,48 @@ export function TopBar({ pathname }) {
             <span>Masuk Kode Siswa</span>
           </a>
 
-          <a
-            href="/guru"
-            onClick={(e) => go(e, '/guru')}
-            className={`top-nav-link ${isGuru ? 'is-active' : ''}`}
-            aria-current={isGuru ? 'page' : undefined}
-          >
-            <BookOpen size={16} aria-hidden="true" />
-            <span>Dashboard Guru</span>
-          </a>
+          {isAuthenticated ? (
+            <>
+              <a
+                href="/guru"
+                onClick={(e) => go(e, '/guru')}
+                className={`top-nav-link ${isGuru ? 'is-active' : ''}`}
+                aria-current={isGuru ? 'page' : undefined}
+              >
+                <BookOpen size={16} aria-hidden="true" />
+                <span>Dashboard Guru</span>
+              </a>
 
-          <a
-            href="/guru/pengaturan"
-            onClick={(e) => go(e, '/guru/pengaturan')}
-            className={`top-nav-link ${isSettings ? 'is-active' : ''}`}
-            aria-current={isSettings ? 'page' : undefined}
-          >
-            <Settings size={16} aria-hidden="true" />
-            <span>Pengaturan AI</span>
-          </a>
+              <a
+                href="/guru/pengaturan"
+                onClick={(e) => go(e, '/guru/pengaturan')}
+                className={`top-nav-link ${isSettings ? 'is-active' : ''}`}
+                aria-current={isSettings ? 'page' : undefined}
+              >
+                <Settings size={16} aria-hidden="true" />
+                <span>Pengaturan</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="top-nav-link"
+              >
+                <LogOut size={16} aria-hidden="true" />
+                <span>Keluar</span>
+              </button>
+            </>
+          ) : (
+            <a
+              href="/login-guru"
+              onClick={(e) => go(e, '/login-guru')}
+              className={`top-nav-link ${isLogin || isGuru || isSettings ? 'is-active' : ''}`}
+              aria-current={isLogin ? 'page' : undefined}
+            >
+              <Lock size={16} aria-hidden="true" />
+              <span>Login Guru</span>
+            </a>
+          )}
         </nav>
       </div>
     </header>

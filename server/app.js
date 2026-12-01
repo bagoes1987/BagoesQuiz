@@ -16,9 +16,71 @@ import {
   recalculateParticipantTotals
 } from './db.js';
 import { extractQuestionsWithGemini, testGeminiConnection } from './gemini.js';
+import {
+  checkTeacherCredentials,
+  createTeacherToken,
+  getActiveUsername,
+  requireTeacherAuth,
+  updateTeacherCredentials
+} from './auth.js';
 
 export const app = express();
 app.use(express.json({ limit: '10mb' }));
+
+// --- Teacher Authentication Endpoints & Centralized Route Guard ---
+app.post('/api/auth/login', (req, res) => {
+  const { username, password } = req.body || {};
+  if (!username || !password) {
+    return res.status(400).json({ error: 'Masukkan username dan kata sandi Guru.' });
+  }
+  if (!checkTeacherCredentials(username, password)) {
+    return res.status(401).json({ error: 'Username atau kata sandi Guru tidak sesuai.' });
+  }
+  const activeUser = getActiveUsername();
+  const token = createTeacherToken(activeUser);
+  return res.json({
+    ok: true,
+    token,
+    username: activeUser,
+    teacherName: getSetting('teacher_name', 'Guru')
+  });
+});
+
+app.use('/api', (req, res, next) => {
+  if (
+    req.path === '/auth/login' ||
+    req.path === '/qr' ||
+    req.path.startsWith('/media/') ||
+    req.path.startsWith('/student/')
+  ) {
+    return next();
+  }
+  return requireTeacherAuth(req, res, next);
+});
+
+app.get('/api/auth/me', (req, res) => {
+  res.json({
+    ok: true,
+    username: getActiveUsername(),
+    teacherName: getSetting('teacher_name', 'Guru')
+  });
+});
+
+app.put('/api/auth/password', (req, res) => {
+  const { currentPassword, newUsername, newPassword } = req.body || {};
+  const activeUser = getActiveUsername();
+  if (!checkTeacherCredentials(activeUser, currentPassword)) {
+    return res.status(400).json({ error: 'Kata sandi saat ini salah.' });
+  }
+  try {
+    updateTeacherCredentials(newUsername || activeUser, newPassword);
+    const nextUser = getActiveUsername();
+    const token = createTeacherToken(nextUser);
+    return res.json({ ok: true, username: nextUser, token });
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+});
 
 const upload = multer({
   storage: multer.memoryStorage(),

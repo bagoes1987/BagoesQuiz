@@ -104,6 +104,23 @@ export function TeacherSessionHost({ code }) {
     }
   };
 
+  const handleDownloadCsv = async () => {
+    try {
+      const csvText = await apiRequest(`/api/sessions/${session.code}/export.csv`);
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `nilai-kuis-${session.code}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
   const selectedStudent =
     session?.participants?.find((p) => p.id === selectedParticipantId) || null;
 
@@ -170,13 +187,14 @@ export function TeacherSessionHost({ code }) {
         </div>
 
         <div className="row-wrap">
-          <a
-            href={`/api/sessions/${session.code}/export.csv`}
+          <button
+            type="button"
             className="btn btn-secondary"
+            onClick={handleDownloadCsv}
           >
             <Download size={16} aria-hidden="true" />
             <span>Unduh CSV Nilai</span>
-          </a>
+          </button>
 
           {session.status === 'waiting' && (
             <button

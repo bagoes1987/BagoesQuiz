@@ -2,6 +2,45 @@ import { useEffect, useState, useCallback } from 'react';
 
 const GEMINI_LOCAL_KEY = 'bq_teacher_gemini_key';
 const QUIZ_BACKUP_KEY = 'bq_quizzes_backup_v1';
+const TEACHER_TOKEN_KEY = 'bq_teacher_auth_token';
+
+export function getTeacherToken() {
+  try {
+    return localStorage.getItem(TEACHER_TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setTeacherToken(token) {
+  try {
+    if (!token) localStorage.removeItem(TEACHER_TOKEN_KEY);
+    else localStorage.setItem(TEACHER_TOKEN_KEY, token);
+    window.dispatchEvent(new Event('bq-auth-change'));
+  } catch {
+    // ignore
+  }
+}
+
+export function clearTeacherSession() {
+  setTeacherToken('');
+}
+
+export function useTeacherAuth() {
+  const [token, setToken] = useState(getTeacherToken);
+
+  useEffect(() => {
+    const sync = () => setToken(getTeacherToken());
+    window.addEventListener('bq-auth-change', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('bq-auth-change', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+
+  return { isAuthenticated: Boolean(token), token };
+}
 
 export function setLocalGeminiKey(key) {
   try {
@@ -75,6 +114,11 @@ export async function apiRequest(path, options = {}) {
   const isFormData = options.body instanceof FormData;
   const extraHeaders = { ...(options.headers || {}) };
 
+  const teacherToken = getTeacherToken();
+  if (teacherToken && !path.startsWith('/api/student/')) {
+    extraHeaders.Authorization = `Bearer ${teacherToken}`;
+  }
+
   // Attach teacher's local Gemini key fallback on teacher AI routes for serverless resilience
   if (
     path.startsWith('/api/scans/') ||
@@ -97,6 +141,10 @@ export async function apiRequest(path, options = {}) {
         ? JSON.stringify(options.body)
         : options.body
   });
+
+  if (res.status === 401 && !path.startsWith('/api/auth/login') && !path.startsWith('/api/student/')) {
+    clearTeacherSession();
+  }
 
   const contentType = res.headers.get('content-type') || '';
   const payload = contentType.includes('application/json')
