@@ -956,10 +956,52 @@ dialog.modal-dialog::backdrop {
   line-height: 1.65;
 }
 
+.rich-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rich-line {
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--color-ink);
+  max-width: 65ch;
+}
+
+.arabic-callout {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 2.15;
+  color: var(--color-ink);
+  background: var(--color-paper-2);
+  padding-block: var(--space-md);
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-sm);
+  text-align: right;
+}
+
+.arabic-inline {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 2.05;
+  padding-inline: var(--space-2xs);
+  vertical-align: middle;
+}
+
 /* Large font accommodation toggle for students */
-.arena-large-text .question-stem {
+.arena-large-text .question-stem,
+.arena-large-text .rich-line {
   font-size: var(--text-xl);
   line-height: 1.75;
+}
+
+.arena-large-text .arabic-callout {
+  font-size: clamp(2.1rem, 4.2vw, 2.75rem);
+  line-height: 2.25;
 }
 
 .arena-large-text .option-tile {

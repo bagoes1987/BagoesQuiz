@@ -32,6 +32,7 @@ import {
   rotateImageUrlToBlob,
   runLocalOcrOnImage
 } from '../utils/ocrParser.js';
+import { containsArabic, RichQuestionText } from '../components/RichQuestionText.jsx';
 
 function createBlankQuestion(type = 'mcq') {
   const id = `q_${Math.random().toString(36).slice(2, 10)}`;
@@ -113,8 +114,23 @@ export function QuizStudio({ quizId }) {
   const [aiNote, setAiNote] = useState('');
   const [scanMsg, setScanMsg] = useState({ type: '', text: '' });
 
+  const initialFocus = new URLSearchParams(window.location.search).get('fokus');
+  const [scanTab, setScanTab] = useState(
+    initialFocus === 'scan' ? 'extract' : 'notes'
+  );
+
+  // Mode: Buat Soal dari Foto Catatan Materi
+  const [notesScope, setNotesScope] = useState('all');
+  const [genCount, setGenCount] = useState(10);
+  const [genGrade, setGenGrade] = useState('SD Kelas 2');
+  const [genMix, setGenMix] = useState('auto_mix');
+  const [genOptCount, setGenOptCount] = useState(4);
+  const [genNote, setGenNote] = useState('');
+  const [generatingNotes, setGeneratingNotes] = useState(false);
+
   // Smart Crop state
-  const [cropMode, setCropMode] = useState(false);
+  const cropMode = scanTab === 'crop';
+  const setCropMode = (val) => setScanTab(val ? 'crop' : 'notes');
   const [cropTargetId, setCropTargetId] = useState('new');
   const [dragStart, setDragStart] = useState(null);
   const [cropRect, setCropRect] = useState(null);
@@ -297,6 +313,74 @@ export function QuizStudio({ quizId }) {
       setScanMsg({ type: 'error', text: err.message });
     } finally {
       setExtractingAi(false);
+    }
+  };
+
+  const handleGenerateFromNotes = async () => {
+    if (scans.length === 0) return;
+    setGeneratingNotes(true);
+    setScanMsg({ type: '', text: '' });
+    try {
+      const targetIds =
+        notesScope === 'active' && activeScan
+          ? [activeScan.id]
+          : scans.map((s) => s.id);
+
+      const res = await apiRequest(`/api/quizzes/${quizId}/generate-from-notes`, {
+        method: 'POST',
+        body: {
+          scanIds: targetIds,
+          questionCount: genCount,
+          gradeLevel: genGrade,
+          questionMix: genMix,
+          optionCount: genOptCount,
+          extraInstruction: genNote
+        }
+      });
+
+      const incoming = res.questions || [];
+      if (incoming.length === 0) {
+        setScanMsg({
+          type: 'error',
+          text: 'AI belum berhasil menyusun soal dari foto ini. Pastikan tulisan pada catatan terbaca jelas.'
+        });
+        return;
+      }
+
+      const nextTitle =
+        res.detectedTopic &&
+        (title === 'Kuis dari Foto Catatan Materi' || title === 'Paket Soal Baru')
+          ? `Latihan: ${res.detectedTopic}`
+          : title;
+
+      setTitle(nextTitle);
+      setGrade(genGrade);
+
+      const merged = [...questions, ...incoming];
+      setQuestions(merged);
+
+      const saved = await apiRequest(`/api/quizzes/${quizId}`, {
+        method: 'PUT',
+        body: {
+          title: nextTitle,
+          subject,
+          grade: genGrade,
+          description,
+          questions: merged
+        }
+      });
+      setQuestions(saved.questions || []);
+      saveQuizBackupLocally(saved);
+      setDirty(false);
+
+      setScanMsg({
+        type: 'success',
+        text: `${incoming.length} butir soal otomatis berhasil dibuat dari foto catatan materi!`
+      });
+    } catch (err) {
+      setScanMsg({ type: 'error', text: err.message });
+    } finally {
+      setGeneratingNotes(false);
     }
   };
 
@@ -882,24 +966,202 @@ export function QuizStudio({ quizId }) {
                 </div>
               )}
 
-              {/* Mode Switch: Extract Text vs Smart Crop Image */}
+              {/* 3-Mode Switch: Buat Soal dari Catatan | Salin Lembar Soal | Potong Gambar */}
               <div className="well stack-sm">
-                <div className="row-between">
-                  <span className="text-sm font-bold">Pilih cara ambil soal dari halaman ini:</span>
+                <div className="tab-strip" role="tablist" aria-label="Mode pengolahan foto">
                   <button
                     type="button"
-                    className={`btn ${cropMode ? 'btn-secondary' : 'btn-subtle'}`}
+                    role="tab"
+                    aria-selected={scanTab === 'notes'}
+                    className={`tab-btn ${scanTab === 'notes' ? 'is-active' : ''}`}
                     onClick={() => {
-                      setCropMode((v) => !v);
+                      setScanTab('notes');
                       setCropRect(null);
                     }}
                   >
-                    <Crop size={15} aria-hidden="true" />
-                    <span>{cropMode ? 'Tutup Potong' : 'Potong Gambar'}</span>
+                    <Sparkles size={14} aria-hidden="true" />
+                    <span>Buat dari Catatan</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={scanTab === 'extract'}
+                    className={`tab-btn ${scanTab === 'extract' ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setScanTab('extract');
+                      setCropRect(null);
+                    }}
+                  >
+                    <FileText size={14} aria-hidden="true" />
+                    <span>Salin Soal</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={scanTab === 'crop'}
+                    className={`tab-btn ${scanTab === 'crop' ? 'is-active' : ''}`}
+                    onClick={() => {
+                      setScanTab('crop');
+                      setCropRect(null);
+                    }}
+                  >
+                    <Crop size={14} aria-hidden="true" />
+                    <span>Potong Gambar</span>
                   </button>
                 </div>
 
-                {cropMode ? (
+                {scanTab === 'notes' && (
+                  <div className="stack-sm hairline-top">
+                    <p className="text-xs text-muted">
+                      AI membaca foto buku catatan tulisan tangan atau rangkuman materi (termasuk teks Arab berharakat), lalu membuatkan soal baru secara otomatis.
+                    </p>
+
+                    <div className="two-col-grid">
+                      <div className="field">
+                        <label htmlFor="gen-count" className="field-label">
+                          Jumlah soal dibuat
+                        </label>
+                        <select
+                          id="gen-count"
+                          className="select"
+                          value={genCount}
+                          onChange={(e) => setGenCount(Number(e.target.value))}
+                        >
+                          <option value={5}>5 soal</option>
+                          <option value={10}>10 soal</option>
+                          <option value={15}>15 soal</option>
+                          <option value={20}>20 soal</option>
+                          <option value={25}>25 soal</option>
+                        </select>
+                      </div>
+
+                      <div className="field">
+                        <label htmlFor="gen-grade" className="field-label">
+                          Jenjang siswa
+                        </label>
+                        <select
+                          id="gen-grade"
+                          className="select"
+                          value={genGrade}
+                          onChange={(e) => setGenGrade(e.target.value)}
+                        >
+                          <option value="SD Kelas 1">SD Kelas 1</option>
+                          <option value="SD Kelas 2">SD Kelas 2</option>
+                          <option value="SD Kelas 3-4">SD Kelas 3-4</option>
+                          <option value="SD Kelas 5-6">SD Kelas 5-6</option>
+                          <option value="SMP">SMP / MTs</option>
+                          <option value="SMA">SMA / MA / SMK</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="two-col-grid">
+                      <div className="field">
+                        <label htmlFor="gen-mix" className="field-label">
+                          Komposisi jenis soal
+                        </label>
+                        <select
+                          id="gen-mix"
+                          className="select"
+                          value={genMix}
+                          onChange={(e) => setGenMix(e.target.value)}
+                        >
+                          <option value="auto_mix">PG + Benar/Salah + Isian</option>
+                          <option value="mcq_only">Pilihan Ganda Semua</option>
+                          <option value="with_essay">PG + Isian + Esai</option>
+                          <option value="short_tf">Benar/Salah + Isian</option>
+                        </select>
+                      </div>
+
+                      <div className="field">
+                        <label htmlFor="gen-opts" className="field-label">
+                          Opsi Pilihan Ganda
+                        </label>
+                        <select
+                          id="gen-opts"
+                          className="select"
+                          value={genOptCount}
+                          onChange={(e) => setGenOptCount(Number(e.target.value))}
+                        >
+                          <option value={4}>Sampai D (A, B, C, D)</option>
+                          <option value={3}>Sampai C (A, B, C)</option>
+                          <option value={5}>Sampai E (A, B, C, D, E)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    {scans.length > 1 && (
+                      <div className="field">
+                        <label htmlFor="gen-scope" className="field-label">
+                          Halaman catatan yang dibaca
+                        </label>
+                        <select
+                          id="gen-scope"
+                          className="select"
+                          value={notesScope}
+                          onChange={(e) => setNotesScope(e.target.value)}
+                        >
+                          <option value="all">
+                            Gabungkan semua foto catatan ({scans.length} foto)
+                          </option>
+                          <option value="active">Hanya foto halaman yang sedang tampil</option>
+                        </select>
+                      </div>
+                    )}
+
+                    <div className="field">
+                      <label htmlFor="gen-note" className="field-label">
+                        Catatan khusus Guru (opsional)
+                      </label>
+                      <input
+                        id="gen-note"
+                        type="text"
+                        className="input"
+                        placeholder="Contoh: Fokus pada arti hadis dan nama perawi"
+                        value={genNote}
+                        onChange={(e) => setGenNote(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="row-wrap">
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        disabled={generatingNotes}
+                        onClick={handleGenerateFromNotes}
+                      >
+                        {generatingNotes ? (
+                          <Loader2 size={15} className="spin" aria-hidden="true" />
+                        ) : (
+                          <Sparkles size={15} aria-hidden="true" />
+                        )}
+                        <span>
+                          {generatingNotes ? 'Menyusun Soal AI...' : 'Buat Soal AI'}
+                        </span>
+                      </button>
+                    </div>
+
+                    {!hasGeminiKey && (
+                      <p className="text-xs text-muted">
+                        Fitur pembuat soal otomatis dari foto catatan memerlukan{' '}
+                        <a
+                          href="/guru/pengaturan"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            navigate('/guru/pengaturan');
+                          }}
+                        >
+                          API Key Gemini gratis di menu Pengaturan
+                        </a>
+                        .
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {scanTab === 'crop' && (
                   <div className="stack-sm hairline-top">
                     <p className="text-xs text-muted">
                       Tarik kotak langsung pada gambar/grafik/rumus di atas, pilih soal tujuan, lalu klik Tempel Potongan.
@@ -934,8 +1196,13 @@ export function QuizStudio({ quizId }) {
                       </button>
                     </div>
                   </div>
-                ) : (
+                )}
+
+                {scanTab === 'extract' && (
                   <div className="stack-sm hairline-top">
+                    <p className="text-xs text-muted">
+                      Gunakan mode ini jika foto yang diunggah sudah berbentuk daftar soal ujian atau LKS.
+                    </p>
                     <div className="field">
                       <label htmlFor="ai-extra-note" className="field-label">
                         Instruksi khusus untuk AI (opsional)
@@ -1169,6 +1436,15 @@ export function QuizStudio({ quizId }) {
                     onChange={(e) => updateQuestion(q.id, { stem: e.target.value })}
                   />
                 </div>
+
+                {containsArabic(q.stem) && (
+                  <div className="stack-xs">
+                    <span className="text-xs text-muted">
+                      Pratinjau tampilan huruf Arab besar di layar siswa:
+                    </span>
+                    <RichQuestionText text={q.stem} />
+                  </div>
+                )}
 
                 {/* Attached Question Image (from Smart Crop or direct upload) */}
                 {q.imageUrl ? (

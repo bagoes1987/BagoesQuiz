@@ -101,19 +101,31 @@ export function TeacherDashboard({ search }) {
     window.history.replaceState({}, '', `/guru?${next.toString()}`);
   };
 
-  const handleCreateQuiz = async (openScanFocus = false) => {
+  const handleCreateQuiz = async (modeType = 'manual') => {
     setCreating(true);
     setError('');
     try {
+      const defaultTitle =
+        modeType === 'notes'
+          ? 'Kuis dari Foto Catatan Materi'
+          : modeType === 'scan'
+          ? 'Soal Hasil Scan Baru'
+          : 'Paket Soal Baru';
       const created = await apiRequest('/api/quizzes', {
         method: 'POST',
         body: {
-          title: openScanFocus ? 'Soal Hasil Scan Baru' : 'Paket Soal Baru',
+          title: defaultTitle,
           subject: 'Umum',
-          grade: 'Semua Kelas'
+          grade: 'SD Kelas 2'
         }
       });
-      navigate(`/guru/kuis/${created.id}${openScanFocus ? '?fokus=scan' : ''}`);
+      const suffix =
+        modeType === 'notes'
+          ? '?fokus=catatan'
+          : modeType === 'scan'
+          ? '?fokus=scan'
+          : '';
+      navigate(`/guru/kuis/${created.id}${suffix}`);
     } catch (err) {
       setError(err.message);
       setCreating(false);
@@ -213,26 +225,36 @@ export function TeacherDashboard({ search }) {
         <div className="row-wrap">
           <button
             type="button"
-            className="btn btn-secondary"
+            className="btn btn-subtle"
             disabled={creating}
-            onClick={() => handleCreateQuiz(false)}
+            onClick={() => handleCreateQuiz('manual')}
           >
             <FilePlus2 size={16} aria-hidden="true" />
-            <span>Ketik Soal Manual</span>
+            <span>Ketik Manual</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-secondary"
+            disabled={creating}
+            onClick={() => handleCreateQuiz('scan')}
+          >
+            <Camera size={16} aria-hidden="true" />
+            <span>Salin Lembar Soal</span>
           </button>
 
           <button
             type="button"
             className="btn btn-primary"
             disabled={creating}
-            onClick={() => handleCreateQuiz(true)}
+            onClick={() => handleCreateQuiz('notes')}
           >
             {creating ? (
               <Loader2 size={16} className="spin" aria-hidden="true" />
             ) : (
               <Camera size={16} aria-hidden="true" />
             )}
-            <span>Buat dari Foto</span>
+            <span>Buat dari Catatan</span>
           </button>
         </div>
       </section>

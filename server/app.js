@@ -15,7 +15,11 @@ import {
   evaluateAnswer,
   recalculateParticipantTotals
 } from './db.js';
-import { extractQuestionsWithGemini, testGeminiConnection } from './gemini.js';
+import {
+  extractQuestionsWithGemini,
+  generateQuestionsFromNotesWithGemini,
+  testGeminiConnection
+} from './gemini.js';
 import {
   checkTeacherCredentials,
   createTeacherToken,
@@ -545,6 +549,86 @@ app.post('/api/scans/:scanId/extract-ai', async (req, res) => {
     }));
 
     res.json({ questions: formatted });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// Generate brand-new quiz questions from 1 or multiple notebook/material photos
+app.post('/api/quizzes/:id/generate-from-notes', async (req, res) => {
+  try {
+    const quiz = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
+    if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+
+    const {
+      scanIds,
+      questionCount = 10,
+      gradeLevel = 'SD Kelas 2',
+      questionMix = 'auto_mix',
+      optionCount = 4,
+      extraInstruction = ''
+    } = req.body || {};
+
+    const quizScans = store.quizScans.filter((s) => s.quizId === quiz.id);
+    const targetScans =
+      Array.isArray(scanIds) && scanIds.length > 0
+        ? quizScans.filter((s) => scanIds.includes(s.id))
+        : quizScans;
+
+    if (targetScans.length === 0) {
+      return res.status(400).json({
+        error: 'Unggah minimal satu foto buku catatan atau materi terlebih dahulu.'
+      });
+    }
+
+    const images = [];
+    for (const sc of targetScans) {
+      const media = getMediaById(sc.mediaId);
+      if (media) {
+        images.push({
+          base64Data: media.base64,
+          mimeType: media.mimeType || 'image/jpeg'
+        });
+      }
+    }
+
+    if (images.length === 0) {
+      return res.status(404).json({
+        error: 'Data foto pada server tidak ditemukan. Silakan unggah ulang foto catatan Anda.'
+      });
+    }
+
+    const apiKey = resolveEffectiveGeminiKey(req);
+    const model = getSetting('gemini_model', 'gemini-2.5-flash');
+
+    const result = await generateQuestionsFromNotesWithGemini({
+      images,
+      apiKey,
+      model,
+      questionCount,
+      gradeLevel,
+      questionMix,
+      optionCount,
+      extraInstruction
+    });
+
+    const formatted = (result.questions || []).map((q) => ({
+      id: uid('q'),
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.timeLimit,
+      diagramHint: ''
+    }));
+
+    res.json({
+      detectedTopic: result.detectedTopic || '',
+      questions: formatted
+    });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }

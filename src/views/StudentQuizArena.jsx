@@ -17,6 +17,7 @@ import {
   navigate,
   useSessionSocket
 } from '../utils/api.js';
+import { RichQuestionText } from '../components/RichQuestionText.jsx';
 
 export function StudentQuizArena({ token }) {
   const [loading, setLoading] = useState(true);
@@ -277,7 +278,7 @@ export function StudentQuizArena({ token }) {
                     )}
                   </div>
 
-                  <p>{q.stem}</p>
+                  <RichQuestionText text={q.stem} />
 
                   {q.imageUrl && (
                     <img
@@ -289,10 +290,16 @@ export function StudentQuizArena({ token }) {
 
                   <div className="well stack-xs">
                     <span className="text-sm">
-                      Jawaban kamu: <strong>{displayMine}</strong>
+                      Jawaban kamu:{' '}
+                      <strong>
+                        <RichQuestionText text={displayMine} inlineOnly />
+                      </strong>
                     </span>
                     <span className="text-sm">
-                      Kunci / pedoman: <strong>{displayKey}</strong>
+                      Kunci / pedoman:{' '}
+                      <strong>
+                        <RichQuestionText text={displayKey} inlineOnly />
+                      </strong>
                     </span>
                     {q.explanation && (
                       <p className="text-xs text-muted">Pembahasan: {q.explanation}</p>
@@ -404,9 +411,11 @@ export function StudentQuizArena({ token }) {
           </span>
         </div>
 
-        <h1 className="question-stem" style={{ maxWidth: '65ch', fontSize: 'var(--text-xl)' }}>
-          {activeQuestion.stem || 'Perhatikan lampiran gambar soal di bawah ini.'}
-        </h1>
+        <div className="question-stem">
+          <RichQuestionText
+            text={activeQuestion.stem || 'Perhatikan lampiran gambar soal di bawah ini.'}
+          />
+        </div>
 
         {activeQuestion.imageUrl && (
           <div className="well stack-xs">
@@ -453,7 +462,9 @@ export function StudentQuizArena({ token }) {
                   onClick={() => handleSelectImmediate(activeQuestion.id, String(idx))}
                 >
                   <span className="option-letter">{letter}</span>
-                  <span>{opt}</span>
+                  <span>
+                    <RichQuestionText text={opt} inlineOnly />
+                  </span>
                 </button>
               );
             })}

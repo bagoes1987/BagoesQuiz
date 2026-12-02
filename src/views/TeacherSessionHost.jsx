@@ -17,6 +17,7 @@ import {
   navigate,
   useSessionSocket
 } from '../utils/api.js';
+import { RichQuestionText } from '../components/RichQuestionText.jsx';
 
 export function TeacherSessionHost({ code }) {
   const [loading, setLoading] = useState(true);
@@ -427,7 +428,7 @@ export function TeacherSessionHost({ code }) {
                       )}
                     </div>
 
-                    <p className="text-sm">{q.stem}</p>
+                    <RichQuestionText text={q.stem} />
 
                     <div className="well stack-xs">
                       <span className="text-xs text-muted">Jawaban siswa:</span>
