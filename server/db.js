@@ -50,17 +50,85 @@ function loadStoreFromDisk() {
 
 export const store = loadStoreFromDisk();
 
+const REDIS_URL = (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL || '').replace(/\/+$/, '');
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN || '';
+const REDIS_STORE_KEY = 'bagoesquiz:store:v1';
+
+let redisHydrated = false;
+let lastSyncPromise = Promise.resolve();
+
+export async function ensureRemoteHydrated() {
+  if (!REDIS_URL || !REDIS_TOKEN || redisHydrated) return;
+  redisHydrated = true;
+  try {
+    const res = await fetch(`${REDIS_URL}/get/${encodeURIComponent(REDIS_STORE_KEY)}`, {
+      headers: { Authorization: `Bearer ${REDIS_TOKEN}` }
+    });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (!json?.result) return;
+    const remote = JSON.parse(json.result);
+    if (remote && typeof remote === 'object') {
+      const builtinQuizzes = store.quizzes.filter((q) =>
+        ['quiz_hadis_sd2', 'quiz_sas_hadist_sd2', 'quiz_informatika_bab2_sd2'].includes(q.id)
+      );
+      const builtinQuestions = store.questions.filter((q) =>
+        ['quiz_hadis_sd2', 'quiz_sas_hadist_sd2', 'quiz_informatika_bab2_sd2'].includes(q.quizId)
+      );
+
+      store.settings = { ...store.settings, ...(remote.settings || {}) };
+      store.quizzes = Array.isArray(remote.quizzes) ? remote.quizzes : store.quizzes;
+      store.quizScans = Array.isArray(remote.quizScans) ? remote.quizScans : store.quizScans;
+      store.questions = Array.isArray(remote.questions) ? remote.questions : store.questions;
+      store.sessions = Array.isArray(remote.sessions) ? remote.sessions : store.sessions;
+      store.participants = Array.isArray(remote.participants) ? remote.participants : store.participants;
+      store.responses = Array.isArray(remote.responses) ? remote.responses : store.responses;
+      store.media = remote.media || store.media;
+
+      // Keep newly deployed built-in quizzes even if remote store was created earlier
+      for (const bq of builtinQuizzes) {
+        if (!store.quizzes.some((q) => q.id === bq.id)) store.quizzes.unshift(bq);
+      }
+      for (const bques of builtinQuestions) {
+        if (!store.questions.some((q) => q.id === bques.id)) store.questions.push(bques);
+      }
+    }
+  } catch {
+    // ignore remote hydration failure and continue with local store
+  }
+}
+
+export async function flushRemoteStore() {
+  try {
+    await lastSyncPromise;
+  } catch {
+    // ignore
+  }
+}
+
 export function saveStore() {
+  const serialized = JSON.stringify(store);
   try {
     const tmpFile = `${STORE_FILE}.tmp`;
-    fs.writeFileSync(tmpFile, JSON.stringify(store), 'utf8');
+    fs.writeFileSync(tmpFile, serialized, 'utf8');
     fs.renameSync(tmpFile, STORE_FILE);
   } catch {
     try {
-      fs.writeFileSync(STORE_FILE, JSON.stringify(store), 'utf8');
+      fs.writeFileSync(STORE_FILE, serialized, 'utf8');
     } catch {
       // ignore write errors on ephemeral edge environments
     }
+  }
+
+  if (REDIS_URL && REDIS_TOKEN) {
+    lastSyncPromise = fetch(`${REDIS_URL}/set/${encodeURIComponent(REDIS_STORE_KEY)}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${REDIS_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(serialized)
+    }).catch(() => {});
   }
 }
 

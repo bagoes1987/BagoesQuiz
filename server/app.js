@@ -6,6 +6,8 @@ import {
   IS_VERCEL,
   store,
   saveStore,
+  ensureRemoteHydrated,
+  flushRemoteStore,
   uid,
   getSetting,
   setSetting,
@@ -50,7 +52,8 @@ app.post('/api/auth/login', (req, res) => {
   });
 });
 
-app.use('/api', (req, res, next) => {
+app.use('/api', async (req, res, next) => {
+  await ensureRemoteHydrated();
   if (
     req.path === '/auth/login' ||
     req.path === '/qr' ||
@@ -987,6 +990,7 @@ function buildStudentSessionPayload(participant) {
     },
     session: {
       code: session.code,
+      quizId: session.quizId,
       title: quiz?.title || session.titleSnapshot,
       subject: quiz?.subject || '',
       mode: session.mode,
@@ -996,6 +1000,128 @@ function buildStudentSessionPayload(participant) {
     questions,
     answers: answerMap
   };
+}
+
+function recoverParticipantAndSession(token, fallback) {
+  let participant = store.participants.find((p) => p.token === token);
+  if (participant) return participant;
+  if (!fallback || !fallback.session?.code || !fallback.participant?.studentName) {
+    return null;
+  }
+
+  const fbSession = fallback.session;
+  const fbParticipant = fallback.participant;
+  const cleanCode = String(fbSession.code).replace(/\s+/g, '');
+
+  // Ensure quiz questions exist on this instance if fallback carries them (e.g. custom quiz before redeploy)
+  let quizId = fbSession.quizId || '';
+  if (quizId && !store.quizzes.some((q) => q.id === quizId) && Array.isArray(fallback.questions)) {
+    const now = new Date().toISOString();
+    store.quizzes.push({
+      id: quizId,
+      title: fbSession.title || 'Paket Soal',
+      subject: fbSession.subject || 'Umum',
+      grade: 'Semua Kelas',
+      description: '',
+      deletedAt: null,
+      createdAt: now,
+      updatedAt: now
+    });
+    fallback.questions.forEach((q, idx) => {
+      if (!store.questions.some((ex) => ex.id === q.id && ex.quizId === quizId)) {
+        store.questions.push({
+          id: q.id || uid('q'),
+          quizId,
+          sortOrder: idx,
+          type: q.type || 'mcq',
+          stem: q.stem || '',
+          imageUrl: q.imageUrl || '',
+          options: q.options || [],
+          correctAnswer: q.correctAnswer ?? '0',
+          explanation: q.explanation || '',
+          points: Number(q.points) || 10,
+          timeLimit: Number(q.timeLimit) || 45,
+          diagramHint: ''
+        });
+      }
+    });
+  }
+
+  // Fallback match by title if quizId was absent from older client session
+  if (!quizId && fbSession.title) {
+    const byTitle = store.quizzes.find(
+      (q) => !q.deletedAt && q.title.toLowerCase() === String(fbSession.title).toLowerCase()
+    );
+    if (byTitle) quizId = byTitle.id;
+  }
+
+  if (!quizId) return null;
+
+  let session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) {
+    const now = new Date().toISOString();
+    session = {
+      id: uid('ses'),
+      code: cleanCode,
+      quizId,
+      titleSnapshot: fbSession.title || 'Kuis Kelas',
+      mode: fbSession.mode || 'homework',
+      status: 'active',
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      showReview: fbSession.showReview !== false,
+      createdAt: now,
+      startedAt: now,
+      endedAt: null
+    };
+    store.sessions.push(session);
+  }
+
+  const quizQuestions = store.questions
+    .filter((q) => q.quizId === session.quizId)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const qIds = Array.isArray(fallback.questionOrder) && fallback.questionOrder.length > 0
+    ? fallback.questionOrder
+    : quizQuestions.map((q) => q.id);
+
+  participant = {
+    id: fbParticipant.id || uid('stu'),
+    sessionId: session.id,
+    token,
+    studentName: fbParticipant.studentName,
+    studentClass: fbParticipant.studentClass || '',
+    score: 0,
+    maxScore: quizQuestions.reduce((sum, q) => sum + (Number(q.points) || 10), 0),
+    correctCount: 0,
+    answeredCount: 0,
+    status: 'working',
+    questionOrder: qIds,
+    joinedAt: new Date().toISOString(),
+    finishedAt: null
+  };
+  store.participants.push(participant);
+
+  if (fallback.answers && typeof fallback.answers === 'object') {
+    const now = new Date().toISOString();
+    for (const [qId, ansVal] of Object.entries(fallback.answers)) {
+      const q = quizQuestions.find((item) => item.id === qId);
+      if (!q) continue;
+      const evalRes = evaluateAnswer(q, ansVal);
+      store.responses.push({
+        id: uid('ans'),
+        participantId: participant.id,
+        questionId: q.id,
+        answer: String(ansVal ?? ''),
+        isCorrect: evalRes.isCorrect,
+        pointsAwarded: evalRes.pointsAwarded,
+        needsManualGrade: evalRes.needsManualGrade,
+        answeredAt: now
+      });
+    }
+  }
+
+  recalculateParticipantTotals(participant.id);
+  return participant;
 }
 
 app.post('/api/student/join', (req, res) => {
@@ -1087,8 +1213,9 @@ app.get('/api/student/session/:token', (req, res) => {
   res.json(buildStudentSessionPayload(participant));
 });
 
-app.post('/api/student/session/:token/answer', (req, res) => {
-  const participant = store.participants.find((p) => p.token === req.params.token);
+app.post('/api/student/session/:token/answer', async (req, res) => {
+  const { questionId, answer, fallback } = req.body || {};
+  const participant = recoverParticipantAndSession(req.params.token, fallback);
   if (!participant) return res.status(404).json({ error: 'Sesi siswa tidak ditemukan.' });
 
   const session = store.sessions.find((s) => s.id === participant.sessionId);
@@ -1104,7 +1231,6 @@ app.post('/api/student/session/:token/answer', (req, res) => {
     return res.status(400).json({ error: 'Jawaban Anda sudah dikumpulkan sebelumnya.' });
   }
 
-  const { questionId, answer } = req.body || {};
   const question = store.questions.find(
     (q) => q.id === questionId && q.quizId === session.quizId
   );
@@ -1141,6 +1267,7 @@ app.post('/api/student/session/:token/answer', (req, res) => {
   }
 
   const updated = recalculateParticipantTotals(participant.id);
+  await flushRemoteStore();
   notifySession(session.code, 'answer_progress', {
     participantId: updated.id,
     answeredCount: updated.answeredCount,
@@ -1150,15 +1277,61 @@ app.post('/api/student/session/:token/answer', (req, res) => {
   res.json({ ok: true, answeredCount: updated.answeredCount });
 });
 
-app.post('/api/student/session/:token/finish', (req, res) => {
-  const participant = store.participants.find((p) => p.token === req.params.token);
-  if (!participant) return res.status(404).json({ error: 'Sesi siswa tidak ditemukan.' });
+app.post('/api/student/session/:token/finish', async (req, res) => {
+  const { answers: submittedAnswers, fallback } = req.body || {};
+  const participant = recoverParticipantAndSession(req.params.token, fallback);
+  if (!participant) {
+    return res.status(404).json({
+      error: 'Sesi pengerjaan siswa tidak ditemukan. Silakan masuk ulang menggunakan kode kuis.'
+    });
+  }
+
+  const session = store.sessions.find((s) => s.id === participant.sessionId);
+
+  // Flush any final answers sent with the finish request so zero answers are lost
+  const finalAnswers =
+    submittedAnswers && typeof submittedAnswers === 'object'
+      ? submittedAnswers
+      : fallback?.answers && typeof fallback.answers === 'object'
+      ? fallback.answers
+      : null;
+
+  if (finalAnswers && participant.status !== 'finished') {
+    const now = new Date().toISOString();
+    const quizQuestions = store.questions.filter((q) => q.quizId === session.quizId);
+    for (const [qId, ansVal] of Object.entries(finalAnswers)) {
+      const q = quizQuestions.find((item) => item.id === qId);
+      if (!q) continue;
+      const evalRes = evaluateAnswer(q, ansVal);
+      const existing = store.responses.find(
+        (r) => r.participantId === participant.id && r.questionId === q.id
+      );
+      if (existing) {
+        existing.answer = String(ansVal ?? '');
+        existing.isCorrect = evalRes.isCorrect;
+        existing.pointsAwarded = evalRes.pointsAwarded;
+        existing.needsManualGrade = evalRes.needsManualGrade;
+        existing.answeredAt = now;
+      } else {
+        store.responses.push({
+          id: uid('ans'),
+          participantId: participant.id,
+          questionId: q.id,
+          answer: String(ansVal ?? ''),
+          isCorrect: evalRes.isCorrect,
+          pointsAwarded: evalRes.pointsAwarded,
+          needsManualGrade: evalRes.needsManualGrade,
+          answeredAt: now
+        });
+      }
+    }
+  }
 
   participant.status = 'finished';
   participant.finishedAt = participant.finishedAt || new Date().toISOString();
 
   const updated = recalculateParticipantTotals(participant.id);
-  const session = store.sessions.find((s) => s.id === updated.sessionId);
+  await flushRemoteStore();
 
   notifySession(session.code, 'participant_finished', {
     participantId: updated.id,

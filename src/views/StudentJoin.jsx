@@ -73,6 +73,11 @@ export function StudentJoin({ search }) {
       localStorage.setItem('wq_student_class', studentClass.trim());
       localStorage.setItem(`wq_tok_${cleanCode}`, payload.token);
       localStorage.setItem('wq_last_token', payload.token);
+      try {
+        localStorage.setItem(`bq_arena_${payload.token}`, JSON.stringify(payload));
+      } catch {
+        // ignore storage quota
+      }
 
       navigate(`/main/${payload.token}`);
     } catch (err) {

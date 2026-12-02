@@ -30,6 +30,7 @@ export function StudentQuizArena({ token }) {
   const [answers, setAnswers] = useState({});
   const [savingAnswer, setSavingAnswer] = useState(false);
   const [finishing, setFinishing] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [largeText, setLargeText] = useState(false);
   const [musicOn, setMusicOn] = useState(
     () => localStorage.getItem('bq_music_muted') !== '1'
@@ -39,15 +40,60 @@ export function StudentQuizArena({ token }) {
   const confirmDialogRef = useRef(null);
   const zoomDialogRef = useRef(null);
   const shortDebounceRef = useRef(null);
+  const dataRef = useRef(null);
+  const answersRef = useRef({});
+
+  useEffect(() => {
+    dataRef.current = data;
+    answersRef.current = answers;
+    if (data && token) {
+      try {
+        localStorage.setItem(
+          `bq_arena_${token}`,
+          JSON.stringify({ ...data, answers })
+        );
+      } catch {
+        // ignore quota errors
+      }
+    }
+  }, [data, answers, token]);
+
+  const buildFallbackPayload = useCallback(
+    (overrideAnswers = null) => {
+      const curData = dataRef.current;
+      if (!curData) return null;
+      return {
+        session: curData.session,
+        participant: curData.participant,
+        questionOrder: (curData.questions || []).map((q) => q.id),
+        answers: overrideAnswers || answersRef.current
+      };
+    },
+    []
+  );
 
   const loadSession = useCallback(async () => {
     try {
       const res = await apiRequest(`/api/student/session/${token}`);
       setData(res);
-      setAnswers(res.answers || {});
+      setAnswers((prev) => ({ ...(res.answers || {}), ...prev }));
       setError('');
     } catch (err) {
-      setError(err.message);
+      if (!dataRef.current) {
+        try {
+          const cached = localStorage.getItem(`bq_arena_${token}`);
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            setData(parsed);
+            setAnswers(parsed.answers || {});
+            setError('');
+            return;
+          }
+        } catch {
+          // ignore parse failure
+        }
+        setError(err.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -93,13 +139,18 @@ export function StudentQuizArena({ token }) {
     }
   });
 
-  const saveAnswerToServer = async (questionId, value) => {
+  const saveAnswerToServer = async (questionId, value, nextAnswersMap = null) => {
     setSavingAnswer(true);
     try {
       await apiRequest(`/api/student/session/${token}/answer`, {
         method: 'POST',
-        body: { questionId, answer: value }
+        body: {
+          questionId,
+          answer: value,
+          fallback: buildFallbackPayload(nextAnswersMap)
+        }
       });
+      setError('');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -109,8 +160,9 @@ export function StudentQuizArena({ token }) {
 
   const handleSelectImmediate = (questionId, val) => {
     soundEngine.playSelectPop();
-    setAnswers((prev) => ({ ...prev, [questionId]: val }));
-    saveAnswerToServer(questionId, val);
+    const nextMap = { ...answersRef.current, [questionId]: val };
+    setAnswers(nextMap);
+    saveAnswerToServer(questionId, val, nextMap);
   };
 
   const goToQuestionIndex = (nextIdx) => {
@@ -120,10 +172,11 @@ export function StudentQuizArena({ token }) {
   };
 
   const handleTextChange = (questionId, val) => {
-    setAnswers((prev) => ({ ...prev, [questionId]: val }));
+    const nextMap = { ...answersRef.current, [questionId]: val };
+    setAnswers(nextMap);
     clearTimeout(shortDebounceRef.current);
     shortDebounceRef.current = setTimeout(() => {
-      saveAnswerToServer(questionId, val);
+      saveAnswerToServer(questionId, val, nextMap);
     }, 550);
   };
 
@@ -148,12 +201,13 @@ export function StudentQuizArena({ token }) {
 
   const handleRequestSubmit = async () => {
     clearTimeout(shortDebounceRef.current);
+    setSubmitError('');
     // Flush current question text answer if any
     const currentQ = data?.questions?.[currentIndex];
     if (currentQ && (currentQ.type === 'short' || currentQ.type === 'essay')) {
-      const curVal = answers[currentQ.id];
+      const curVal = answersRef.current[currentQ.id];
       if (curVal !== undefined) {
-        await saveAnswerToServer(currentQ.id, curVal);
+        await saveAnswerToServer(currentQ.id, curVal, answersRef.current);
       }
     }
     confirmDialogRef.current?.showModal();
@@ -161,16 +215,24 @@ export function StudentQuizArena({ token }) {
 
   const handleConfirmFinish = async () => {
     setFinishing(true);
+    setSubmitError('');
     try {
+      const currentAnswers = answersRef.current;
       const finalData = await apiRequest(`/api/student/session/${token}/finish`, {
-        method: 'POST'
+        method: 'POST',
+        body: {
+          answers: currentAnswers,
+          fallback: buildFallbackPayload(currentAnswers)
+        }
       });
       soundEngine.stopMusic();
       soundEngine.playFinishFanfare();
       setData(finalData);
+      setAnswers(finalData.answers || currentAnswers);
+      setError('');
       confirmDialogRef.current?.close();
     } catch (err) {
-      setError(err.message);
+      setSubmitError(err.message);
     } finally {
       setFinishing(false);
     }
@@ -646,6 +708,11 @@ export function StudentQuizArena({ token }) {
               ? ` Masih ada ${totalQ - answeredCount} soal yang belum diisi.`
               : ' Pastikan seluruh jawaban sudah diperiksa kembali.'}
           </p>
+          {submitError && (
+            <div className="status-banner is-error" role="alert">
+              <span>{submitError}</span>
+            </div>
+          )}
           <div className="row-between">
             <button
               type="button"
