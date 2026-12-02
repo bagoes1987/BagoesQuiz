@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 
-const EXTRACTION_PROMPT = `Kamu adalah asisten guru ahli pembaca dokumen ujian, LKS, buku paket, dan tulisan tangan berbahasa Indonesia maupun Inggris.
-Tugasmu: Baca gambar lembar soal ini dengan teliti, lalu ekstrak SELURUH butir soal yang terlihat menjadi format JSON murni sesuai skema berikut:
+const EXTRACTION_PROMPT = `Kamu adalah asisten guru ahli pembaca dokumen ujian, catatan buku tulis, LKS, buku paket, dan tulisan tangan (termasuk Arab, Latin, dan Indonesia).
+Tugasmu:
+- Jika gambar berisi butir-butir soal, ekstrak SELURUH butir soal yang terlihat.
+- Jika gambar berisi CATATAN MATERI / RANGKUMAN PELAJARAN (belum berbentuk soal), buatkan butir-butir soal berkualitas secara otomatis berdasarkan materi pada gambar tersebut (ikuti instruksi khusus Guru jika ada jumlah/jenjang kelas yang diminta, atau buat 10 soal jika tidak disebutkan).
+Kembalikan format JSON murni sesuai skema berikut:
 
 {
   "questions": [

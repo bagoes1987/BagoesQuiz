@@ -951,10 +951,15 @@ dialog.modal-dialog::backdrop {
 .text-xs { font-size: var(--text-xs); }
 .font-bold { font-weight: 700; }
 
+.question-stem {
+  white-space: pre-line;
+  line-height: 1.65;
+}
+
 /* Large font accommodation toggle for students */
 .arena-large-text .question-stem {
   font-size: var(--text-xl);
-  line-height: 1.5;
+  line-height: 1.75;
 }
 
 .arena-large-text .option-tile {

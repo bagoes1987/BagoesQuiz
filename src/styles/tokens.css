@@ -84,8 +84,8 @@
   --color-opt-d: oklch(93.5% 0.038 335);
   --color-opt-e: oklch(93.5% 0.035 295);
 
-  --font-display: "DM Sans", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-display: "DM Sans", "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-body: "DM Sans", "Noto Naskh Arabic", system-ui, sans-serif;
   --font-outlier: "JetBrains Mono", ui-monospace, monospace;
 
   --radius-sm: 6px;

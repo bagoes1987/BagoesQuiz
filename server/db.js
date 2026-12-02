@@ -248,3 +248,211 @@ if (!store.seeded) {
   store.seeded = true;
   saveStore();
 }
+
+const HADIS_QUIZ_ID = 'quiz_hadis_sd2';
+if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
+  const now = new Date().toISOString();
+  store.quizzes.unshift({
+    id: HADIS_QUIZ_ID,
+    title: 'Latihan Hadis: Orang Paling Mulia & Silaturahim',
+    subject: 'Al-Quran Hadis / PAI',
+    grade: 'Kelas 2 SD',
+    description:
+      '20 soal latihan Hadis Orang Paling Mulia (HR. Bukhari) dan Hadis Silaturahim (HR. Ibnu Asakir) untuk siswa SD Kelas 2.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const hadisQuestions = [
+    {
+      type: 'mcq',
+      stem: 'Arti judul hadis "Orang paling mulia" berkaitan dengan sikap kita kepada Allah, yaitu menjadi orang yang paling...',
+      options: ['Kaya', 'Bertakwa', 'Kuat', 'Terkenal'],
+      correctAnswer: '1',
+      explanation: 'Orang yang paling mulia di sisi Allah adalah orang yang paling bertakwa.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafadz hadis berikut:\nأَكْرَمُ النَّاسِ أَتْقَاهُمْ\nBunyi bacaan hadis di atas adalah...',
+      options: [
+        'Akramun naasi atqahum',
+        'Ittaqullaha wa shilu',
+        'Alhamdulillahi rabbil alamin',
+        'Subhanallahi wa bihamdihi'
+      ],
+      correctAnswer: '0',
+      explanation: 'Lafadz أَكْرَمُ النَّاسِ أَتْقَاهُمْ dibaca Akramun naasi atqahum.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan dari bacaan hadis "Akramun naasi ..." adalah...',
+      options: ['Arhaamakum', 'Atqahum', 'Ittaqullaha', 'Wa shilu'],
+      correctAnswer: '1',
+      explanation: 'Bunyi lengkapnya adalah Akramun naasi atqahum.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari hadis "Akramun naasi atqahum" adalah: "Orang yang paling mulia adalah orang yang paling..."',
+      options: ['Banyak mainannya', 'Cepat larinya', 'Bertakwa', 'Bagus sepatunya'],
+      correctAnswer: '2',
+      explanation: 'Atqahum artinya orang yang paling bertakwa.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Hadis tentang orang paling mulia diriwayatkan oleh...',
+      options: ['HR. Bukhari', 'HR. Ibnu Asakir', 'HR. Muslim', 'HR. Abu Dawud'],
+      correctAnswer: '0',
+      explanation: 'Hadis Akramun naasi atqahum diriwayatkan oleh Imam Bukhari (HR. Bukhari).'
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh perbuatan anak kelas 2 SD yang bertakwa kepada Allah adalah...',
+      options: [
+        'Malas berdoa sebelum belajar',
+        'Rajin salat dan berkata jujur',
+        'Suka mengganggu teman di kelas',
+        'Membantah nasihat orang tua'
+      ],
+      correctAnswer: '1',
+      explanation: 'Anak yang bertakwa rajin menjalankan perintah Allah seperti salat dan berkata jujur.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafadz hadis berikut:\nاِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ\nHadis di atas mengajarkan kita tentang...',
+      options: ['Kebersihan kelas', 'Silaturahim', 'Adab berpakaian', 'Adab tidur'],
+      correctAnswer: '1',
+      explanation: 'Hadis tersebut memerintahkan kita bertakwa kepada Allah dan menyambung tali silaturahim.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Bunyi bacaan dari lafadz اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ adalah...',
+      options: [
+        'Akramun naasi atqahum',
+        'Ittaqullaha wa shilu arhaamakum',
+        'Bismillahi majreha wa mursaha',
+        'Rabbana zidna ilman'
+      ],
+      correctAnswer: '1',
+      explanation: 'Lafadz اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ dibaca Ittaqullaha wa shilu arhaamakum.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "Ittaqullaha" pada awal hadis silaturahim adalah...',
+      options: [
+        'Bertakwalah kepada Allah',
+        'Makanlah dengan tangan kanan',
+        'Tidurlah tepat waktu',
+        'Belajarlah dengan giat'
+      ],
+      correctAnswer: '0',
+      explanation: 'Ittaqullaha artinya bertakwalah kepada Allah.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti lengkap hadis "Ittaqullaha wa shilu arhaamakum" adalah...',
+      options: [
+        'Orang yang paling mulia adalah orang yang paling bertakwa',
+        'Bertakwalah kepada Allah dan sambunglah tali silaturahmi',
+        'Kebersihan itu sebagian dari iman',
+        'Senyum kepada saudaramu adalah sedekah'
+      ],
+      correctAnswer: '1',
+      explanation: 'Ittaqullaha wa shilu arhaamakum artinya Bertakwalah kepada Allah dan sambunglah tali silaturahmi.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Hadis tentang silaturahim diriwayatkan oleh...',
+      options: ['HR. Bukhari', 'HR. Tirmidzi', 'HR. Ibnu Asakir', 'HR. Nasai'],
+      correctAnswer: '2',
+      explanation: 'Hadis Ittaqullaha wa shilu arhaamakum diriwayatkan oleh HR. Ibnu Asakir.'
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh perbuatan menyambung tali silaturahmi yang baik adalah...',
+      options: [
+        'Mengunjungi kakek dan nenek dengan sopan',
+        'Bermusuhan dengan teman sebangku',
+        'Tidak mau menyapa saudara saat bertemu',
+        'Marah kepada adik di rumah'
+      ],
+      correctAnswer: '0',
+      explanation: 'Mengunjungi kerabat seperti kakek dan nenek dengan sopan termasuk menyambung silaturahmi.'
+    },
+    {
+      type: 'tf',
+      stem: 'Orang yang paling mulia di sisi Allah adalah orang yang paling bertakwa.',
+      options: ['Benar', 'Salah'],
+      correctAnswer: 'Benar',
+      explanation: 'Sesuai hadis riwayat Bukhari, kemuliaan seseorang dilihat dari ketakwaannya.'
+    },
+    {
+      type: 'tf',
+      stem: 'Hadis "Akramun naasi atqahum" diriwayatkan oleh HR. Ibnu Asakir.',
+      options: ['Benar', 'Salah'],
+      correctAnswer: 'Salah',
+      explanation: 'Pernyataan tersebut salah karena hadis Akramun naasi atqahum diriwayatkan oleh HR. Bukhari.'
+    },
+    {
+      type: 'tf',
+      stem: 'Kalimat "wa shilu arhaamakum" artinya "dan sambunglah tali silaturahmi".',
+      options: ['Benar', 'Salah'],
+      correctAnswer: 'Benar',
+      explanation: 'Wa shilu artinya dan sambunglah, sedangkan arhaamakum artinya tali silaturahmi atau kerabatmu.'
+    },
+    {
+      type: 'tf',
+      stem: 'Hidup rukun, suka menyapa, dan saling memaafkan dengan saudara dapat menjaga tali silaturahmi.',
+      options: ['Benar', 'Salah'],
+      correctAnswer: 'Benar',
+      explanation: 'Sikap rukun, ramah, dan pemaaf membuat hubungan persaudaraan tetap terjaga.'
+    },
+    {
+      type: 'short',
+      stem: 'Lengkapilah bunyi hadis berikut: Akramun naasi ...',
+      options: [],
+      correctAnswer: 'atqahum | at qahum',
+      explanation: 'Bunyi lengkapnya adalah Akramun naasi atqahum.'
+    },
+    {
+      type: 'short',
+      stem: 'Lengkapilah arti hadis ini: "Orang yang paling mulia adalah orang yang paling ..."',
+      options: [],
+      correctAnswer: 'bertakwa | takwa | bertaqwa | taqwa',
+      explanation: 'Orang yang paling mulia adalah orang yang paling bertakwa.'
+    },
+    {
+      type: 'short',
+      stem: 'Lengkapilah arti hadis ini: "Bertakwalah kepada Allah dan sambunglah tali ..."',
+      options: [],
+      correctAnswer: 'silaturahmi | silaturahim',
+      explanation: 'Bertakwalah kepada Allah dan sambunglah tali silaturahmi.'
+    },
+    {
+      type: 'short',
+      stem: 'Hadis tentang menyambung silaturahim diriwayatkan oleh HR. Ibnu ...',
+      options: [],
+      correctAnswer: 'asakir | ibnu asakir',
+      explanation: 'Perawi hadis silaturahim ini adalah HR. Ibnu Asakir.'
+    }
+  ];
+
+  hadisQuestions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_hadis_${idx + 1}`,
+      quizId: HADIS_QUIZ_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: 5,
+      timeLimit: 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
