@@ -1713,7 +1713,9 @@ export function QuizStudio({ quizId }) {
                 checked={showReview}
                 onChange={(e) => setShowReview(e.target.checked)}
               />
-              <span className="text-sm">Tampilkan pembahasan setelah siswa selesai</span>
+              <span className="text-sm">
+                Koreksi langsung benar/salah saat siswa menjawab &amp; tampilkan kunci pembahasan
+              </span>
             </label>
           </div>
 

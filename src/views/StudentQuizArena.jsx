@@ -81,7 +81,7 @@ export function StudentQuizArena({ token }) {
   const extractFeedbackFromQuestions = useCallback((qs) => {
     const map = {};
     for (const q of qs || []) {
-      if (q.type !== 'essay' && q.correctAnswer !== undefined && q.result) {
+      if (q.correctAnswer !== undefined && q.result) {
         map[q.id] = {
           questionId: q.id,
           type: q.type,
@@ -178,7 +178,13 @@ export function StudentQuizArena({ token }) {
     }
   });
 
-  const saveAnswerToServer = async (questionId, value, nextAnswersMap = null, playResultSound = false) => {
+  const saveAnswerToServer = async (
+    questionId,
+    value,
+    nextAnswersMap = null,
+    playResultSound = false,
+    checkNow = true
+  ) => {
     setSavingAnswer(true);
     try {
       const res = await apiRequest(`/api/student/session/${token}/answer`, {
@@ -186,6 +192,7 @@ export function StudentQuizArena({ token }) {
         body: {
           questionId,
           answer: value,
+          checkNow,
           fallback: buildFallbackPayload(nextAnswersMap)
         }
       });
@@ -209,14 +216,15 @@ export function StudentQuizArena({ token }) {
     soundEngine.playSelectPop();
     const nextMap = { ...answersRef.current, [questionId]: val };
     setAnswers(nextMap);
-    saveAnswerToServer(questionId, val, nextMap, true);
+    saveAnswerToServer(questionId, val, nextMap, true, true);
   };
 
-  const handleCheckShortAnswer = (questionId) => {
+  const handleCheckTextAnswer = (questionId) => {
     if (feedbackMap[questionId] || savingAnswer) return;
+    clearTimeout(shortDebounceRef.current);
     const val = String(answersRef.current[questionId] ?? '').trim();
     if (!val) return;
-    saveAnswerToServer(questionId, val, answersRef.current, true);
+    saveAnswerToServer(questionId, val, answersRef.current, true, true);
   };
 
   const goToQuestionIndex = (nextIdx) => {
@@ -226,12 +234,13 @@ export function StudentQuizArena({ token }) {
   };
 
   const handleTextChange = (questionId, val, isEssay = false) => {
+    if (feedbackMap[questionId]) return;
     const nextMap = { ...answersRef.current, [questionId]: val };
     setAnswers(nextMap);
     if (!isEssay) return;
     clearTimeout(shortDebounceRef.current);
     shortDebounceRef.current = setTimeout(() => {
-      saveAnswerToServer(questionId, val, nextMap, false);
+      saveAnswerToServer(questionId, val, nextMap, false, false);
     }, 550);
   };
 
@@ -261,8 +270,14 @@ export function StudentQuizArena({ token }) {
     const currentQ = data?.questions?.[currentIndex];
     if (currentQ && (currentQ.type === 'short' || currentQ.type === 'essay')) {
       const curVal = answersRef.current[currentQ.id];
-      if (curVal !== undefined) {
-        await saveAnswerToServer(currentQ.id, curVal, answersRef.current);
+      if (curVal !== undefined && !feedbackMap[currentQ.id]) {
+        await saveAnswerToServer(
+          currentQ.id,
+          curVal,
+          answersRef.current,
+          false,
+          currentQ.type !== 'essay'
+        );
       }
     }
     confirmDialogRef.current?.showModal();
@@ -756,7 +771,7 @@ export function StudentQuizArena({ token }) {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
-                      handleCheckShortAnswer(activeQuestion.id);
+                      handleCheckTextAnswer(activeQuestion.id);
                     }
                   }}
                 />
@@ -765,7 +780,7 @@ export function StudentQuizArena({ token }) {
                     type="button"
                     className="btn btn-secondary btn-lg"
                     disabled={!String(currentAnswer).trim() || savingAnswer}
-                    onClick={() => handleCheckShortAnswer(activeQuestion.id)}
+                    onClick={() => handleCheckTextAnswer(activeQuestion.id)}
                   >
                     <span>Cek Jawaban</span>
                   </button>
@@ -788,12 +803,27 @@ export function StudentQuizArena({ token }) {
             <textarea
               id={`ans-essay-${activeQuestion.id}`}
               className="textarea"
+              disabled={isObjectiveLocked}
               placeholder="Tuliskan penjelasan lengkap Anda di sini..."
               value={currentAnswer}
               onChange={(e) => handleTextChange(activeQuestion.id, e.target.value, true)}
             />
+            {!isObjectiveLocked && (
+              <div className="row-wrap">
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-lg"
+                  disabled={!String(currentAnswer).trim() || savingAnswer}
+                  onClick={() => handleCheckTextAnswer(activeQuestion.id)}
+                >
+                  <span>Cek Jawaban</span>
+                </button>
+              </div>
+            )}
             <span className="field-helper">
-              Jawaban esai tersimpan otomatis saat mengetik dan akan dinilai oleh Guru.
+              {isObjectiveLocked
+                ? 'Jawaban esai ini sudah dikoreksi.'
+                : 'Ketik jawaban Anda lalu tekan Cek Jawaban untuk langsung dikoreksi dan melihat kunci jawaban.'}
             </span>
           </div>
         )}
@@ -812,6 +842,11 @@ export function StudentQuizArena({ token }) {
                   <CheckCircle2 size={20} aria-hidden="true" />
                   <span>Benar! (+{activeFeedback.pointsAwarded} poin)</span>
                 </>
+              ) : activeFeedback.pointsAwarded > 0 ? (
+                <>
+                  <XCircle size={20} aria-hidden="true" />
+                  <span>Hampir tepat (+{activeFeedback.pointsAwarded} poin)</span>
+                </>
               ) : (
                 <>
                   <XCircle size={20} aria-hidden="true" />
@@ -820,9 +855,11 @@ export function StudentQuizArena({ token }) {
               )}
             </div>
 
-            {!activeFeedback.isCorrect && (
+            {(!activeFeedback.isCorrect || activeQuestion.type === 'essay') && (
               <div className="text-sm">
-                <span>Jawaban yang benar: </span>
+                <span>
+                  {activeFeedback.isCorrect ? 'Pedoman jawaban: ' : 'Jawaban yang benar: '}
+                </span>
                 <strong>
                   <RichQuestionText
                     text={formatCorrectAnswerDisplay(activeQuestion, activeFeedback)}

@@ -1049,7 +1049,8 @@ function buildStudentSessionPayload(participant) {
     reviewMap[r.questionId] = {
       isCorrect: Boolean(r.isCorrect),
       pointsAwarded: r.pointsAwarded,
-      needsManualGrade: Boolean(r.needsManualGrade)
+      needsManualGrade: Boolean(r.needsManualGrade),
+      checked: Boolean(r.checked)
     };
   }
 
@@ -1060,8 +1061,10 @@ function buildStudentSessionPayload(participant) {
   const questions = orderedIds.map((id) => {
     const q = qMap.get(id);
     const hasAnswered = Boolean(answerMap[id] && String(answerMap[id]).trim() !== '');
-    const revealObjectiveNow =
-      Boolean(session.showReview) && q.type !== 'essay' && hasAnswered;
+    const revealInstantNow =
+      Boolean(session.showReview) &&
+      hasAnswered &&
+      (q.type !== 'essay' || Boolean(reviewMap[id]?.checked));
 
     const base = {
       id: q.id,
@@ -1072,7 +1075,7 @@ function buildStudentSessionPayload(participant) {
       points: q.points,
       timeLimit: q.timeLimit
     };
-    if (canRevealAll || revealObjectiveNow) {
+    if (canRevealAll || revealInstantNow) {
       return {
         ...base,
         correctAnswer: q.correctAnswer,
@@ -1330,7 +1333,7 @@ app.get('/api/student/session/:token', async (req, res) => {
 });
 
 app.post('/api/student/session/:token/answer', async (req, res) => {
-  const { questionId, answer, fallback } = req.body || {};
+  const { questionId, answer, checkNow: rawCheckNow, fallback } = req.body || {};
   const participant = recoverParticipantAndSession(req.params.token, fallback);
   if (!participant) return res.status(404).json({ error: 'Sesi siswa tidak ditemukan.' });
 
@@ -1352,15 +1355,16 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
   );
   if (!question) return res.status(404).json({ error: 'Butir soal tidak ditemukan.' });
 
+  const checkNow = question.type !== 'essay' ? true : Boolean(rawCheckNow);
   const existingResp = store.responses.find(
     (r) => r.participantId === participant.id && r.questionId === question.id
   );
 
-  // Lock objective questions (mcq, tf, short) once answered so instant feedback cannot be gamed
+  // Lock questions once checked/answered so instant feedback cannot be gamed
   if (
     existingResp &&
-    question.type !== 'essay' &&
-    String(existingResp.answer || '').trim() !== ''
+    ((question.type !== 'essay' && String(existingResp.answer || '').trim() !== '') ||
+      existingResp.checked === true)
   ) {
     return res.json({
       ok: true,
@@ -1388,6 +1392,7 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
     existingResp.isCorrect = evalResult.isCorrect;
     existingResp.pointsAwarded = evalResult.pointsAwarded;
     existingResp.needsManualGrade = evalResult.needsManualGrade;
+    existingResp.checked = checkNow;
     existingResp.answeredAt = now;
   } else {
     store.responses.push({
@@ -1398,6 +1403,7 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
       isCorrect: evalResult.isCorrect,
       pointsAwarded: evalResult.pointsAwarded,
       needsManualGrade: evalResult.needsManualGrade,
+      checked: checkNow,
       answeredAt: now
     });
   }
@@ -1414,7 +1420,7 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
     score: updated.score
   });
 
-  const showInstant = Boolean(session.showReview) && question.type !== 'essay';
+  const showInstant = Boolean(session.showReview) && checkNow;
   res.json({
     ok: true,
     answeredCount: updated.answeredCount,

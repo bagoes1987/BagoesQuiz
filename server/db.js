@@ -218,6 +218,111 @@ export function normalizeText(str) {
     .replace(/\s+/g, ' ');
 }
 
+function normalizeForMatch(str) {
+  return String(str ?? '')
+    .normalize('NFKC')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+    .replace(/['"`’‘]/g, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const ESSAY_STOPWORDS = new Set([
+  'dan', 'atau', 'yang', 'untuk', 'adalah', 'yaitu', 'dengan', 'pada', 'dari', 'dalam',
+  'karena', 'jika', 'agar', 'supaya', 'dapat', 'bisa', 'seperti', 'secara', 'contoh',
+  'program', 'komputer', 'perangkat', 'tik', 'warna', 'buah', 'huruf', 'arti', 'artinya',
+  'bunyinya', 'bunyi', 'menurutmu', 'hani', 'membuat', 'karya', 'sebagai', 'lain', 'dll',
+  'tidak', 'lebih', 'kita', 'kamu', 'anda', 'di', 'ke', 'itu', 'ini', 'nya', 'saat',
+  'ketika', 'bahasa', 'arab', 'indonesia', 'latin', 'gambar', 'pada', 'oleh', 'juga',
+  'tetap', 'masih', 'akan', 'harus', 'secukupnya', 'masing'
+]);
+
+function extractEssayKeywords(text) {
+  const norm = normalizeForMatch(text);
+  if (!norm) return [];
+  const rawTokens = norm.split(' ').filter(Boolean);
+  const out = [];
+  for (const tok of rawTokens) {
+    if (ESSAY_STOPWORDS.has(tok)) continue;
+    if (/^\d+$/.test(tok)) continue;
+    // Allow single-letter Arabic characters or vocalized short tokens >= 2 chars
+    if (tok.length >= 2 || /[\u0600-\u06FF]/.test(tok)) {
+      if (!out.includes(tok)) out.push(tok);
+    }
+  }
+  return out;
+}
+
+function tokenMatchesAnswer(ansNorm, ansTokens, kw) {
+  if (ansTokens.includes(kw)) return true;
+  if (kw.length >= 4 && ansNorm.includes(kw)) return true;
+  if (kw.length >= 5) {
+    const stem = kw.slice(0, kw.length - 1);
+    if (ansTokens.some((t) => t.startsWith(stem) || (t.length >= 4 && kw.startsWith(t)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function evaluateEssayAnswer(question, answer) {
+  const points = Number(question.points) || 10;
+  const normAns = normalizeForMatch(answer);
+  const normKey = normalizeForMatch(question.correctAnswer);
+
+  if (!normAns || normAns.length < 2) {
+    return { isCorrect: false, pointsAwarded: 0, needsManualGrade: false };
+  }
+  if (!normKey) {
+    return { isCorrect: false, pointsAwarded: 0, needsManualGrade: true };
+  }
+
+  if (normAns === normKey || (normKey.length >= 4 && normAns.includes(normKey))) {
+    return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
+  }
+
+  // Handle "A atau B" concise keys (e.g. "Microsoft Word (atau WordPad)")
+  if (normKey.includes(' atau ') && normKey.split(' ').length <= 12) {
+    const parts = String(question.correctAnswer)
+      .split(/\batau\b|[,/()]/i)
+      .map((p) => extractEssayKeywords(p))
+      .filter((kws) => kws.length > 0);
+    const ansTokens = normAns.split(' ').filter(Boolean);
+    for (const partKws of parts) {
+      if (partKws.every((kw) => tokenMatchesAnswer(normAns, ansTokens, kw))) {
+        return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
+      }
+    }
+  }
+
+  const keywords = extractEssayKeywords(question.correctAnswer);
+  if (keywords.length === 0) {
+    return { isCorrect: normAns.includes(normKey), pointsAwarded: normAns.includes(normKey) ? points : 0, needsManualGrade: false };
+  }
+
+  const ansTokens = normAns.split(' ').filter(Boolean);
+  const hits = keywords.filter((kw) => tokenMatchesAnswer(normAns, ansTokens, kw)).length;
+  const ratio = hits / keywords.length;
+
+  const isExampleList = normKey.startsWith('contoh') || normKey.includes('contoh ');
+  if (
+    ratio >= 0.45 ||
+    (keywords.length >= 6 && hits >= 3) ||
+    (isExampleList && hits >= 2)
+  ) {
+    return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
+  }
+
+  if (hits >= 1) {
+    const partial = Math.max(1, Math.min(points - 1, Math.round(points * Math.max(0.35, ratio))));
+    return { isCorrect: false, pointsAwarded: partial, needsManualGrade: false };
+  }
+
+  return { isCorrect: false, pointsAwarded: 0, needsManualGrade: false };
+}
+
 export function evaluateAnswer(question, rawAnswer) {
   const answer = String(rawAnswer ?? '').trim();
   const points = Number(question.points) || 10;
@@ -237,16 +342,19 @@ export function evaluateAnswer(question, rawAnswer) {
   }
 
   if (question.type === 'short') {
+    const normAns = normalizeForMatch(answer);
     const accepted = String(question.correctAnswer ?? '')
       .split(/[|,;/]/)
-      .map((s) => normalizeText(s))
+      .map((s) => normalizeForMatch(s))
       .filter(Boolean);
-    const isCorrect = accepted.includes(normalizeText(answer));
+    const isCorrect =
+      accepted.includes(normAns) ||
+      accepted.some((acc) => acc.length >= 4 && normAns.includes(acc));
     return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: false };
   }
 
   if (question.type === 'essay') {
-    return { isCorrect: false, pointsAwarded: 0, needsManualGrade: true };
+    return evaluateEssayAnswer(question, answer);
   }
 
   return { isCorrect: false, pointsAwarded: 0, needsManualGrade: false };

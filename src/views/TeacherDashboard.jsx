@@ -608,7 +608,7 @@ export function TeacherDashboard({ search }) {
                 onChange={(e) => setShowReview(e.target.checked)}
               />
               <span className="text-sm">
-                Tampilkan kunci jawaban & pembahasan setelah siswa selesai mengumpulkan
+                Koreksi langsung benar/salah saat siswa menjawab &amp; tampilkan kunci pembahasan
               </span>
             </label>
           </div>
