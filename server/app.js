@@ -34,7 +34,8 @@ export const app = express();
 app.use(express.json({ limit: '10mb' }));
 
 // --- Teacher Authentication Endpoints & Centralized Route Guard ---
-app.post('/api/auth/login', (req, res) => {
+app.post('/api/auth/login', async (req, res) => {
+  await ensureRemoteHydrated();
   const { username, password } = req.body || {};
   if (!username || !password) {
     return res.status(400).json({ error: 'Masukkan username dan kata sandi Guru.' });
@@ -53,7 +54,13 @@ app.post('/api/auth/login', (req, res) => {
 });
 
 app.use('/api', async (req, res, next) => {
-  await ensureRemoteHydrated();
+  if (req.path !== '/qr' && req.path !== '/system-info') {
+    const forceFresh =
+      req.method !== 'GET' ||
+      req.path.startsWith('/sessions') ||
+      req.path.startsWith('/student/');
+    await ensureRemoteHydrated({ force: forceFresh });
+  }
   if (
     req.path === '/auth/login' ||
     req.path === '/qr' ||
@@ -73,7 +80,7 @@ app.get('/api/auth/me', (req, res) => {
   });
 });
 
-app.put('/api/auth/password', (req, res) => {
+app.put('/api/auth/password', async (req, res) => {
   const { currentPassword, newUsername, newPassword } = req.body || {};
   const activeUser = getActiveUsername();
   if (!checkTeacherCredentials(activeUser, currentPassword)) {
@@ -81,6 +88,7 @@ app.put('/api/auth/password', (req, res) => {
   }
   try {
     updateTeacherCredentials(newUsername || activeUser, newPassword);
+    await flushRemoteStore();
     const nextUser = getActiveUsername();
     const token = createTeacherToken(nextUser);
     return res.json({ ok: true, username: nextUser, token });
@@ -237,7 +245,7 @@ app.get('/api/settings', (req, res) => {
   });
 });
 
-app.put('/api/settings', (req, res) => {
+app.put('/api/settings', async (req, res) => {
   const { geminiApiKey, clearKey, geminiModel, teacherName, publicBaseUrl } = req.body || {};
   if (clearKey) {
     setSetting('gemini_api_key', '');
@@ -253,6 +261,7 @@ app.put('/api/settings', (req, res) => {
   if (typeof publicBaseUrl === 'string') {
     setSetting('public_base_url', publicBaseUrl.trim().replace(/\/+$/, ''));
   }
+  await flushRemoteStore();
   const savedKey = getSetting('gemini_api_key', process.env.GEMINI_API_KEY || '');
   res.json({
     ok: true,
@@ -300,7 +309,7 @@ app.get('/api/quizzes', (_req, res) => {
 });
 
 // Sync backup quizzes from teacher's browser if Vercel cold-started
-app.post('/api/quizzes/sync', (req, res) => {
+app.post('/api/quizzes/sync', async (req, res) => {
   const backups = Array.isArray(req.body?.quizzes) ? req.body.quizzes : [];
   let restored = 0;
 
@@ -341,11 +350,14 @@ app.post('/api/quizzes/sync', (req, res) => {
     }
   }
 
-  if (restored > 0) saveStore();
+  if (restored > 0) {
+    saveStore();
+    await flushRemoteStore();
+  }
   res.json({ ok: true, restored });
 });
 
-app.post('/api/quizzes', (req, res) => {
+app.post('/api/quizzes', async (req, res) => {
   const now = new Date().toISOString();
   const quiz = {
     id: uid('quiz'),
@@ -359,6 +371,7 @@ app.post('/api/quizzes', (req, res) => {
   };
   store.quizzes.push(quiz);
   saveStore();
+  await flushRemoteStore();
   res.status(201).json(buildQuizPayload(quiz));
 });
 
@@ -368,7 +381,7 @@ app.get('/api/quizzes/:id', (req, res) => {
   res.json(buildQuizPayload(quiz));
 });
 
-app.put('/api/quizzes/:id', (req, res) => {
+app.put('/api/quizzes/:id', async (req, res) => {
   const quiz = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
   if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
 
@@ -401,26 +414,29 @@ app.put('/api/quizzes/:id', (req, res) => {
   }
 
   saveStore();
+  await flushRemoteStore();
   res.json(buildQuizPayload(quiz));
 });
 
-app.delete('/api/quizzes/:id', (req, res) => {
+app.delete('/api/quizzes/:id', async (req, res) => {
   const quiz = store.quizzes.find((q) => q.id === req.params.id);
   if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
   quiz.deletedAt = new Date().toISOString();
   saveStore();
+  await flushRemoteStore();
   res.json({ ok: true, id: quiz.id });
 });
 
-app.post('/api/quizzes/:id/restore', (req, res) => {
+app.post('/api/quizzes/:id/restore', async (req, res) => {
   const quiz = store.quizzes.find((q) => q.id === req.params.id);
   if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
   quiz.deletedAt = null;
   saveStore();
+  await flushRemoteStore();
   res.json(buildQuizPayload(quiz));
 });
 
-app.post('/api/quizzes/:id/duplicate', (req, res) => {
+app.post('/api/quizzes/:id/duplicate', async (req, res) => {
   const orig = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
   if (!orig) return res.status(404).json({ error: 'Paket soal asal tidak ditemukan.' });
 
@@ -450,11 +466,12 @@ app.post('/api/quizzes/:id/duplicate', (req, res) => {
   }
 
   saveStore();
+  await flushRemoteStore();
   res.status(201).json(buildQuizPayload(copy));
 });
 
 // Upload scan pages for a quiz (stored in media store for serverless compatibility)
-app.post('/api/quizzes/:id/scans', upload.array('scans', 12), (req, res) => {
+app.post('/api/quizzes/:id/scans', upload.array('scans', 12), async (req, res) => {
   const quiz = store.quizzes.find((q) => q.id === req.params.id && !q.deletedAt);
   if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
 
@@ -484,10 +501,11 @@ app.post('/api/quizzes/:id/scans', upload.array('scans', 12), (req, res) => {
 
   quiz.updatedAt = now;
   saveStore();
+  await flushRemoteStore();
   res.status(201).json({ scans: added });
 });
 
-app.delete('/api/scans/:scanId', (req, res) => {
+app.delete('/api/scans/:scanId', async (req, res) => {
   const idx = store.quizScans.findIndex((s) => s.id === req.params.scanId);
   if (idx === -1) return res.status(404).json({ error: 'Halaman scan tidak ditemukan.' });
   const [removed] = store.quizScans.splice(idx, 1);
@@ -495,11 +513,12 @@ app.delete('/api/scans/:scanId', (req, res) => {
     delete store.media[removed.mediaId];
   }
   saveStore();
+  await flushRemoteStore();
   res.json({ ok: true });
 });
 
 // Upload standalone image or Smart Crop canvas blob (also returns inline dataUrl option or /api/media/:id)
-app.post('/api/uploads/image', upload.single('image'), (req, res) => {
+app.post('/api/uploads/image', upload.single('image'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'Tidak ada gambar yang dikirim.' });
   }
@@ -510,6 +529,7 @@ app.post('/api/uploads/image', upload.single('image'), (req, res) => {
     return res.status(201).json({ url: dataUrl, filename: req.file.originalname || 'crop.png' });
   }
   const saved = saveMediaBuffer(req.file.buffer, mime, req.file.originalname || 'image.png');
+  await flushRemoteStore();
   res.status(201).json({ url: saved.url, filename: saved.originalName });
 });
 
@@ -725,7 +745,7 @@ app.get('/api/sessions', (_req, res) => {
   );
 });
 
-app.post('/api/sessions', (req, res) => {
+app.post('/api/sessions', async (req, res) => {
   const {
     quizId,
     quizSnapshot,
@@ -798,19 +818,100 @@ app.post('/api/sessions', (req, res) => {
 
   store.sessions.push(session);
   saveStore();
+  await flushRemoteStore();
   res.status(201).json(buildSessionHostSummary(session));
 });
 
-app.get('/api/sessions/by-code/:code', (req, res) => {
+app.post('/api/sessions/recover', async (req, res) => {
+  const { session: savedSes, quizSnapshot } = req.body || {};
+  const cleanCode = String(savedSes?.code || '').replace(/\s+/g, '');
+  if (!cleanCode) return res.status(400).json({ error: 'Kode sesi tidak valid.' });
+
+  let existing = store.sessions.find((s) => s.code === cleanCode);
+  if (existing) {
+    return res.json(buildSessionHostSummary(existing));
+  }
+
+  let quiz = store.quizzes.find((q) => q.id === savedSes?.quizId && !q.deletedAt);
+  if (!quiz && quizSnapshot && quizSnapshot.id) {
+    quiz = {
+      id: quizSnapshot.id,
+      title: quizSnapshot.title || savedSes?.title || 'Paket Soal',
+      subject: quizSnapshot.subject || 'Umum',
+      grade: quizSnapshot.grade || 'Semua Kelas',
+      description: quizSnapshot.description || '',
+      deletedAt: null,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    store.quizzes.push(quiz);
+    if (Array.isArray(quizSnapshot.questions)) {
+      quizSnapshot.questions.forEach((q, idx) => {
+        store.questions.push({
+          id: q.id || uid('q'),
+          quizId: quiz.id,
+          sortOrder: idx,
+          type: q.type || 'mcq',
+          stem: q.stem || '',
+          imageUrl: q.imageUrl || '',
+          options: q.options || [],
+          correctAnswer: q.correctAnswer ?? '0',
+          explanation: q.explanation || '',
+          points: Number(q.points) || 10,
+          timeLimit: Number(q.timeLimit) || 45,
+          diagramHint: ''
+        });
+      });
+    }
+  }
+
+  if (!quiz) return res.status(404).json({ error: 'Paket soal tidak ditemukan.' });
+
+  const now = new Date().toISOString();
+  const cleanMode = savedSes?.mode === 'homework' ? 'homework' : 'live';
+  const session = {
+    id: savedSes?.id || uid('ses'),
+    code: cleanCode,
+    quizId: quiz.id,
+    titleSnapshot: quiz.title,
+    mode: cleanMode,
+    status: ['waiting', 'active', 'ended'].includes(savedSes?.status)
+      ? savedSes.status
+      : cleanMode === 'homework'
+      ? 'active'
+      : 'waiting',
+    shuffleQuestions: Boolean(savedSes?.shuffleQuestions),
+    shuffleOptions: Boolean(savedSes?.shuffleOptions),
+    showReview: savedSes?.showReview !== false,
+    createdAt: savedSes?.createdAt || now,
+    startedAt: savedSes?.startedAt || (cleanMode === 'homework' ? now : null),
+    endedAt: savedSes?.endedAt || null
+  };
+
+  store.sessions.push(session);
+  saveStore();
+  await flushRemoteStore();
+  res.json(buildSessionHostSummary(session));
+});
+
+app.get('/api/sessions/by-code/:code', async (req, res) => {
   const cleanCode = String(req.params.code || '').replace(/\s+/g, '');
-  const session = store.sessions.find((s) => s.code === cleanCode);
+  let session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) {
+    await ensureRemoteHydrated({ force: true });
+    session = store.sessions.find((s) => s.code === cleanCode);
+  }
   if (!session) return res.status(404).json({ error: 'Sesi dengan kode tersebut tidak ditemukan.' });
   res.json(buildSessionHostSummary(session));
 });
 
-app.patch('/api/sessions/:code/status', (req, res) => {
+app.patch('/api/sessions/:code/status', async (req, res) => {
   const cleanCode = String(req.params.code || '').replace(/\s+/g, '');
-  const session = store.sessions.find((s) => s.code === cleanCode);
+  let session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) {
+    await ensureRemoteHydrated({ force: true });
+    session = store.sessions.find((s) => s.code === cleanCode);
+  }
   if (!session) return res.status(404).json({ error: 'Sesi tidak ditemukan.' });
 
   const action = req.body?.action;
@@ -831,11 +932,12 @@ app.patch('/api/sessions/:code/status', (req, res) => {
   }
 
   saveStore();
+  await flushRemoteStore();
   notifySession(cleanCode, 'session_status', { status: session.status });
   res.json(buildSessionHostSummary(session));
 });
 
-app.post('/api/responses/:responseId/grade', (req, res) => {
+app.post('/api/responses/:responseId/grade', async (req, res) => {
   const resp = store.responses.find((r) => r.id === req.params.responseId);
   if (!resp) return res.status(404).json({ error: 'Data jawaban siswa tidak ditemukan.' });
 
@@ -848,6 +950,7 @@ app.post('/api/responses/:responseId/grade', (req, res) => {
   resp.needsManualGrade = false;
 
   const participant = recalculateParticipantTotals(resp.participantId);
+  await flushRemoteStore();
   const session = store.sessions.find((s) => s.id === participant.sessionId);
   notifySession(session.code, 'grade_updated', { participantId: participant.id });
 
@@ -1128,7 +1231,7 @@ function recoverParticipantAndSession(token, fallback) {
   return participant;
 }
 
-app.post('/api/student/join', (req, res) => {
+app.post('/api/student/join', async (req, res) => {
   const cleanCode = String(req.body?.code || '').replace(/\s+/g, '');
   const studentName = String(req.body?.studentName || '').trim();
   const studentClass = String(req.body?.studentClass || '').trim();
@@ -1138,7 +1241,11 @@ app.post('/api/student/join', (req, res) => {
     return res.status(400).json({ error: 'Masukkan kode kuis 6 digit yang diberikan oleh Guru.' });
   }
 
-  const session = store.sessions.find((s) => s.code === cleanCode);
+  let session = store.sessions.find((s) => s.code === cleanCode);
+  if (!session) {
+    await ensureRemoteHydrated({ force: true });
+    session = store.sessions.find((s) => s.code === cleanCode);
+  }
   if (!session) {
     return res.status(404).json({
       error: `Kode kuis ${cleanCode} tidak ditemukan. Periksa kembali angka kode di layar Guru.`
@@ -1197,6 +1304,7 @@ app.post('/api/student/join', (req, res) => {
 
   store.participants.push(participant);
   saveStore();
+  await flushRemoteStore();
 
   notifySession(session.code, 'participant_joined', {
     participantId: participant.id,
@@ -1207,8 +1315,12 @@ app.post('/api/student/join', (req, res) => {
   res.status(201).json(buildStudentSessionPayload(participant));
 });
 
-app.get('/api/student/session/:token', (req, res) => {
-  const participant = store.participants.find((p) => p.token === req.params.token);
+app.get('/api/student/session/:token', async (req, res) => {
+  let participant = store.participants.find((p) => p.token === req.params.token);
+  if (!participant) {
+    await ensureRemoteHydrated({ force: true });
+    participant = store.participants.find((p) => p.token === req.params.token);
+  }
   if (!participant) {
     return res.status(404).json({
       error: 'Sesi pengerjaan siswa tidak ditemukan. Silakan masuk ulang menggunakan kode kuis.'

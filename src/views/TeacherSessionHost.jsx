@@ -14,7 +14,10 @@ import {
 import {
   apiRequest,
   formatJoinCode,
+  getLocalQuizBackups,
+  getSessionBackupLocally,
   navigate,
+  saveSessionBackupLocally,
   useSessionSocket
 } from '../utils/api.js';
 import { RichQuestionText } from '../components/RichQuestionText.jsx';
@@ -36,9 +39,27 @@ export function TeacherSessionHost({ code }) {
   const fetchSession = useCallback(async () => {
     try {
       const data = await apiRequest(`/api/sessions/by-code/${code}`);
+      saveSessionBackupLocally(data);
       setSession(data);
       setError('');
     } catch (err) {
+      const backup = getSessionBackupLocally(code);
+      if (backup) {
+        try {
+          const quizSnapshot =
+            getLocalQuizBackups().find((q) => q.id === backup.quizId) || null;
+          const recovered = await apiRequest('/api/sessions/recover', {
+            method: 'POST',
+            body: { session: backup, quizSnapshot }
+          });
+          saveSessionBackupLocally(recovered);
+          setSession(recovered);
+          setError('');
+          return;
+        } catch {
+          // fall through to show original error
+        }
+      }
       setError(err.message);
     } finally {
       setLoading(false);
@@ -72,6 +93,7 @@ export function TeacherSessionHost({ code }) {
         method: 'PATCH',
         body: { action }
       });
+      saveSessionBackupLocally(updated);
       setSession(updated);
     } catch (err) {
       setError(err.message);

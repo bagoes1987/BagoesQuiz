@@ -24,6 +24,7 @@ import {
   apiRequest,
   navigate,
   saveQuizBackupLocally,
+  saveSessionBackupLocally,
   useUndoAction
 } from '../utils/api.js';
 import {
@@ -656,6 +657,7 @@ export function QuizStudio({ quizId }) {
           showReview
         }
       });
+      saveSessionBackupLocally(ses);
       launchDialogRef.current?.close();
       navigate(`/guru/sesi/${ses.code}`);
     } catch (err) {

@@ -22,6 +22,7 @@ import {
   navigate,
   removeQuizBackupLocally,
   saveQuizBackupLocally,
+  saveSessionBackupLocally,
   useUndoAction
 } from '../utils/api.js';
 
@@ -191,6 +192,7 @@ export function TeacherDashboard({ search }) {
           showReview
         }
       });
+      saveSessionBackupLocally(created);
       dialogRef.current?.close();
       navigate(`/guru/sesi/${created.code}`);
     } catch (err) {

@@ -110,6 +110,43 @@ export function removeQuizBackupLocally(quizId) {
   }
 }
 
+const SESSION_BACKUP_PREFIX = 'bq_session_backup_';
+
+export function saveSessionBackupLocally(sessionSummary) {
+  if (!sessionSummary || !sessionSummary.code) return;
+  try {
+    const cleanCode = String(sessionSummary.code).replace(/\s+/g, '');
+    const compact = {
+      id: sessionSummary.id,
+      code: cleanCode,
+      quizId: sessionSummary.quizId,
+      title: sessionSummary.title,
+      mode: sessionSummary.mode,
+      status: sessionSummary.status,
+      shuffleQuestions: Boolean(sessionSummary.shuffleQuestions),
+      shuffleOptions: Boolean(sessionSummary.shuffleOptions),
+      showReview: sessionSummary.showReview !== false,
+      createdAt: sessionSummary.createdAt,
+      startedAt: sessionSummary.startedAt,
+      endedAt: sessionSummary.endedAt
+    };
+    localStorage.setItem(`${SESSION_BACKUP_PREFIX}${cleanCode}`, JSON.stringify(compact));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+export function getSessionBackupLocally(code) {
+  try {
+    const cleanCode = String(code || '').replace(/\s+/g, '');
+    if (!cleanCode) return null;
+    const raw = localStorage.getItem(`${SESSION_BACKUP_PREFIX}${cleanCode}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function apiRequest(path, options = {}) {
   const isFormData = options.body instanceof FormData;
   const extraHeaders = { ...(options.headers || {}) };
