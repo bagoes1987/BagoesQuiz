@@ -74,7 +74,9 @@ export async function ensureRemoteHydrated() {
         'quiz_sas_hadist_sd2',
         'quiz_informatika_bab2_sd2',
         'quiz_ttq_part1_sd2',
-        'quiz_ttq_part2_sd2'
+        'quiz_ttq_part2_sd2',
+        'quiz_arab_buah_sd2',
+        'quiz_arab_warna_sd2'
       ];
       const builtinQuizzes = store.quizzes.filter((q) => builtinIds.includes(q.id));
       const builtinQuestions = store.questions.filter((q) => builtinIds.includes(q.quizId));
@@ -1796,6 +1798,493 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     store.questions.push({
       id: `q_ttq2_${idx + 1}`,
       quizId: TTQ_PART2_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
+
+const ARAB_BUAH_ID = 'quiz_arab_buah_sd2';
+if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
+  const now = new Date(Date.now() + 5000).toISOString();
+  store.quizzes.unshift({
+    id: ARAB_BUAH_ID,
+    title: 'Soal Bahasa Arab Nama Buah',
+    subject: 'Bahasa Arab',
+    grade: 'Kelas 2 SD',
+    description:
+      'SAS Ganjil Bahasa Arab Bab 1 (20 Pilihan Ganda & 5 Esai): 15 Kosakata Nama-nama Buah dalam Bahasa Arab.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const arabBuahQuestions = [
+    // --- 20 Pilihan Ganda (A-D) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari buah "Pisang"?',
+      options: ['Maujun (مَوْزٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Burtukolun (بُرْتُقَالٌ)', 'Tamrun (تَمْرٌ)'],
+      correctAnswer: '0',
+      explanation: 'Pisang dalam bahasa Arab adalah Maujun (مَوْزٌ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari buah "Apel"?',
+      options: ['Bittikhun (بِطِّيخٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Jawafatun (جَوَّافَةٌ)', 'Manja (مَنْجَا)'],
+      correctAnswer: '1',
+      explanation: 'Apel dalam bahasa Arab adalah Tufahatun (تُفَّاحَةٌ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari buah "Jeruk"?',
+      options: ['Laymun (لَيْمُونٌ)', 'Ananasun (أَنَانَاسٌ)', 'Burtukolun (بُرْتُقَالٌ)', 'Papaya (بَابَايَا)'],
+      correctAnswer: '2',
+      explanation: 'Jeruk dalam bahasa Arab adalah Burtukolun (بُرْتُقَالٌ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari buah "Semangka"?',
+      options: ['Bittikhun (بِطِّيخٌ)', 'Tutun (تُوتٌ)', 'Afukadu (أَفُوكَادُو)', 'Nginabun (عِنَبٌ)'],
+      correctAnswer: '0',
+      explanation: 'Semangka dalam bahasa Arab adalah Bittikhun (بِطِّيخٌ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari buah "Mangga"?',
+      options: ['Manggustin (مَانْغُوسْتِين)', 'Manja (مَنْجَا)', 'Maujun (مَوْزٌ)', 'Tamrun (تَمْرٌ)'],
+      correctAnswer: '1',
+      explanation: 'Mangga dalam bahasa Arab adalah Manja (مَنْجَا).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari buah "Jambu Biji"?',
+      options: ['Farowilatun (فَرَاوِلَةٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Jawafatun (جَوَّافَةٌ)', 'Papaya (بَابَايَا)'],
+      correctAnswer: '2',
+      explanation: 'Jambu Biji dalam bahasa Arab adalah Jawafatun (جَوَّافَةٌ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nتَمْرٌ\nKata "Tamrun" artinya buah...',
+      options: ['Pepaya', 'Apel', 'Kurma', 'Anggur'],
+      correctAnswer: '2',
+      explanation: 'Tamrun (تَمْرٌ) artinya Kurma.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nفَرَاوِلَةٌ\nKata "Farowilatun" artinya buah...',
+      options: ['Stroberi', 'Bluberi', 'Lemon', 'Nanas'],
+      correctAnswer: '0',
+      explanation: 'Farowilatun (فَرَاوِلَةٌ) artinya Stroberi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nأَنَانَاسٌ\nKata "Ananasun" artinya buah...',
+      options: ['Alpukat', 'Nanas', 'Manggis', 'Jeruk'],
+      correctAnswer: '1',
+      explanation: 'Ananasun (أَنَانَاسٌ) artinya Nanas.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nعِنَبٌ\nKata "Nginabun" (عِنَبٌ) artinya buah...',
+      options: ['Semangka', 'Mangga', 'Anggur', 'Pisang'],
+      correctAnswer: '2',
+      explanation: 'عِنَبٌ (Nginabun / Inabun) artinya Anggur.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nأَفُوكَادُو\nKata "Afukadu" artinya buah...',
+      options: ['Alpukat', 'Pepaya', 'Kurma', 'Lemon'],
+      correctAnswer: '0',
+      explanation: 'Afukadu (أَفُوكَادُو) artinya Alpukat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nمَانْغُوسْتِين\nKata "Manggustin" artinya buah...',
+      options: ['Mangga', 'Manggis', 'Jambu Biji', 'Bluberi'],
+      correctAnswer: '1',
+      explanation: 'Manggustin (مَانْغُوسْتِين) artinya Manggis.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nتُوتٌ\nKata "Tutun" artinya buah...',
+      options: ['Stroberi', 'Semangka', 'Jeruk', 'Bluberi'],
+      correctAnswer: '3',
+      explanation: 'Tutun (تُوتٌ) artinya Bluberi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nلَيْمُونٌ\nKata "Laymun" artinya buah...',
+      options: ['Apel', 'Lemon', 'Pisang', 'Kurma'],
+      correctAnswer: '1',
+      explanation: 'Laymun (لَيْمُونٌ) artinya Lemon.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kosakata berikut:\nبَابَايَا\nKata "Papaya" artinya buah...',
+      options: ['Pepaya', 'Nanas', 'Alpukat', 'Mangga'],
+      correctAnswer: '0',
+      explanation: 'Papaya (بَابَايَا) artinya Pepaya.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Manakah tulisan Arab yang benar untuk buah "Apel" (Tufahatun)?',
+      options: ['تُفَّاحَةٌ', 'مَوْزٌ', 'تَمْرٌ', 'عِنَبٌ'],
+      correctAnswer: '0',
+      explanation: 'Apel (Tufahatun) ditulis تُفَّاحَةٌ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Manakah tulisan Arab yang benar untuk buah "Pisang" (Maujun)?',
+      options: ['بُرْتُقَالٌ', 'مَوْزٌ', 'مَنْجَا', 'تُوتٌ'],
+      correctAnswer: '1',
+      explanation: 'Pisang (Maujun) ditulis مَوْزٌ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Manakah tulisan Arab yang benar untuk buah "Semangka" (Bittikhun)?',
+      options: ['جَوَّافَةٌ', 'فَرَاوِلَةٌ', 'بِطِّيخٌ', 'لَيْمُونٌ'],
+      correctAnswer: '2',
+      explanation: 'Semangka (Bittikhun) ditulis بِطِّيخٌ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Manakah tulisan Arab yang benar untuk buah "Kurma" (Tamrun)?',
+      options: ['أَنَانَاسٌ', 'بَابَايَا', 'مَوْزٌ', 'تَمْرٌ'],
+      correctAnswer: '3',
+      explanation: 'Kurma (Tamrun) ditulis تَمْرٌ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Buah kecil berwarna ungu gelap atau merah, kulitnya manis asam, dan bahasa Arabnya "Nginabun" (عِنَبٌ) adalah...',
+      options: ['Anggur', 'Stroberi', 'Jeruk', 'Pepaya'],
+      correctAnswer: '0',
+      explanation: 'Nginabun (عِنَبٌ) adalah buah Anggur.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Tuliskan arti dari nama-nama buah berikut:\n1. Maujun (مَوْزٌ)\n2. Tufahatun (تُفَّاحَةٌ)\n3. Bittikhun (بِطِّيخٌ)',
+      options: [],
+      correctAnswer: '1. Maujun = Pisang, 2. Tufahatun = Apel, 3. Bittikhun = Semangka.',
+      explanation: 'Maujun berarti pisang, Tufahatun berarti apel, dan Bittikhun berarti semangka.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bahasa Arab (huruf Latin) dari buah-buah berikut:\n1. Jeruk\n2. Kurma\n3. Stroberi',
+      options: [],
+      correctAnswer: '1. Jeruk = Burtukolun, 2. Kurma = Tamrun, 3. Stroberi = Farowilatun.',
+      explanation: 'Jeruk = Burtukolun, Kurma = Tamrun, dan Stroberi = Farowilatun.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa arti dari kosakata berikut?\n1. Jawafatun (جَوَّافَةٌ)\n2. Nginabun (عِنَبٌ)',
+      options: [],
+      correctAnswer: '1. Jawafatun = Jambu Biji, 2. Nginabun = Anggur.',
+      explanation: 'Jawafatun adalah Jambu Biji dan Nginabun (عِنَبٌ) adalah Anggur.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 nama buah lain dalam bahasa Arab (huruf Latin) beserta artinya sesuai catatanmu!',
+      options: [],
+      correctAnswer: 'Contoh: Papaya = Pepaya, Manja = Mangga, Ananasun = Nanas, Tutun = Bluberi, Laymun = Lemon.',
+      explanation: 'Semua kosakata buah dari 15 daftar di catatan benar.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Buah apakah dalam bahasa Indonesia yang bahasa Arabnya:\n1. Afukadu\n2. Manggustin\n3. Laymun',
+      options: [],
+      correctAnswer: '1. Afukadu = Alpukat, 2. Manggustin = Manggis, 3. Laymun = Lemon.',
+      explanation: 'Afukadu berarti alpukat, Manggustin berarti manggis, dan Laymun berarti lemon.',
+      points: 8
+    }
+  ];
+
+  arabBuahQuestions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_arab_buah_${idx + 1}`,
+      quizId: ARAB_BUAH_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
+
+const ARAB_WARNA_ID = 'quiz_arab_warna_sd2';
+if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
+  const now = new Date(Date.now() + 6000).toISOString();
+  store.quizzes.unshift({
+    id: ARAB_WARNA_ID,
+    title: 'Soal Bahasa Arab Jenis Warna',
+    subject: 'Bahasa Arab',
+    grade: 'Kelas 2 SD',
+    description:
+      'SAS Ganjil Bahasa Arab Bab 2 (20 Pilihan Ganda & 5 Esai): 11 Jenis-jenis Warna dalam Bahasa Arab (Alwaanun).',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const arabWarnaQuestions = [
+    // --- 20 Pilihan Ganda (A-D) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Perhatikan judul materi berikut:\nأَلْوَانٌ\nKata "Alwaanun" artinya...',
+      options: ['Macam-macam warna', 'Nama-nama buah', 'Nama-nama hari', 'Alat sekolah'],
+      correctAnswer: '0',
+      explanation: 'Alwaanun (أَلْوَانٌ) artinya macam-macam warna.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Putih"?',
+      options: ['Aswadu (أَسْوَدُ)', 'Abyadu (أَبْيَضُ)', 'Ahmaru (أَحْمَرُ)', 'Asfaru (أَصْفَرُ)'],
+      correctAnswer: '1',
+      explanation: 'Putih dalam bahasa Arab adalah Abyadu (أَبْيَضُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Hitam"?',
+      options: ['Aswadu (أَسْوَدُ)', 'Azroku (أَزْرَقُ)', 'Ahdoru (أَخْضَرُ)', 'Romadiyyun (رَمَادِيٌّ)'],
+      correctAnswer: '0',
+      explanation: 'Hitam dalam bahasa Arab adalah Aswadu (أَسْوَدُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Merah"?',
+      options: ['Asfaru (أَصْفَرُ)', 'Wardiyun (وَرْدِيٌّ)', 'Ahmaru (أَحْمَرُ)', 'Buniyyun (بُنِّيٌّ)'],
+      correctAnswer: '2',
+      explanation: 'Merah dalam bahasa Arab adalah Ahmaru (أَحْمَرُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Biru"?',
+      options: ['Ahdoru (أَخْضَرُ)', 'Azroku (أَزْرَقُ)', 'Abyadu (أَبْيَضُ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)'],
+      correctAnswer: '1',
+      explanation: 'Biru dalam bahasa Arab adalah Azroku (أَزْرَقُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Hijau"?',
+      options: ['Ahdoru (أَخْضَرُ)', 'Ahmaru (أَحْمَرُ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)', 'Aswadu (أَسْوَدُ)'],
+      correctAnswer: '0',
+      explanation: 'Hijau dalam bahasa Arab adalah Ahdoru (أَخْضَرُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Kuning"?',
+      options: ['Azroku (أَزْرَقُ)', 'Asfaru (أَصْفَرُ)', 'Abyadu (أَبْيَضُ)', 'Romadiyyun (رَمَادِيٌّ)'],
+      correctAnswer: '1',
+      explanation: 'Kuning dalam bahasa Arab adalah Asfaru (أَصْفَرُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Coklat"?',
+      options: ['Wardiyun (وَرْدِيٌّ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)', 'Buniyyun (بُنِّيٌّ)', 'Aswadu (أَسْوَدُ)'],
+      correctAnswer: '2',
+      explanation: 'Coklat dalam bahasa Arab adalah Buniyyun (بُنِّيٌّ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Pink" (Merah Muda)?',
+      options: ['Wardiyun (وَرْدِيٌّ)', 'Ahmaru (أَحْمَرُ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)', 'Abyadu (أَبْيَضُ)'],
+      correctAnswer: '0',
+      explanation: 'Pink dalam bahasa Arab adalah Wardiyun (وَرْدِيٌّ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Orange" (Oranye / Jingga)?',
+      options: ['Buniyyun (بُنِّيٌّ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)', 'Asfaru (أَصْفَرُ)', 'Azroku (أَزْرَقُ)'],
+      correctAnswer: '1',
+      explanation: 'Orange dalam bahasa Arab adalah Burtukoliyyun (بُرْتُقَالِيٌّ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Ungu"?',
+      options: ['Romadiyyun (رَمَادِيٌّ)', 'Wardiyun (وَرْدِيٌّ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)', 'Ahdoru (أَخْضَرُ)'],
+      correctAnswer: '2',
+      explanation: 'Ungu dalam bahasa Arab adalah Banafsajiyyun (بَنَفْسَجِيٌّ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apa bahasa Arab dari warna "Abu-abu"?',
+      options: ['Abyadu (أَبْيَضُ)', 'Aswadu (أَسْوَدُ)', 'Buniyyun (بُنِّيٌّ)', 'Romadiyyun (رَمَادِيٌّ)'],
+      correctAnswer: '3',
+      explanation: 'Abu-abu dalam bahasa Arab adalah Romadiyyun (رَمَادِيٌّ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata berikut:\nأَحْمَرُ\nKata "Ahmaru" berarti warna...',
+      options: ['Merah', 'Putih', 'Kuning', 'Hijau'],
+      correctAnswer: '0',
+      explanation: 'Ahmaru (أَحْمَرُ) artinya Merah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata berikut:\nأَزْرَقُ\nKata "Azroku" berarti warna...',
+      options: ['Hitam', 'Biru', 'Coklat', 'Ungu'],
+      correctAnswer: '1',
+      explanation: 'Azroku (أَزْرَقُ) artinya Biru.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata berikut:\nأَخْضَرُ\nKata "Ahdoru" berarti warna...',
+      options: ['Orange', 'Pink', 'Hijau', 'Abu-abu'],
+      correctAnswer: '2',
+      explanation: 'Ahdoru (أَخْضَرُ) artinya Hijau.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata berikut:\nأَصْفَرُ\nKata "Asfaru" berarti warna...',
+      options: ['Merah', 'Biru', 'Putih', 'Kuning'],
+      correctAnswer: '3',
+      explanation: 'Asfaru (أَصْفَرُ) artinya Kuning.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Warna bendera Indonesia adalah Merah dan Putih. Dalam bahasa Arab, Merah dan Putih adalah...',
+      options: [
+        'Ahmaru dan Abyadu',
+        'Aswadu dan Azroku',
+        'Ahdoru dan Asfaru',
+        'Buniyyun dan Wardiyun'
+      ],
+      correctAnswer: '0',
+      explanation: 'Merah adalah Ahmaru (أَحْمَرُ) dan Putih adalah Abyadu (أَبْيَضُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Daun di pohon biasanya berwarna hijau. Bahasa Arab warna hijau adalah...',
+      options: ['Asfaru', 'Ahdoru', 'Azroku', 'Ahmaru'],
+      correctAnswer: '1',
+      explanation: 'Hijau bahasa Arabnya adalah Ahdoru (أَخْضَرُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Langit yang cerah pada siang hari berwarna biru. Bahasa Arab warna biru adalah...',
+      options: ['Abyadu', 'Aswadu', 'Azroku', 'Romadiyyun'],
+      correctAnswer: '2',
+      explanation: 'Biru bahasa Arabnya adalah Azroku (أَزْرَقُ).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Buah pisang yang sudah matang biasanya berwarna kuning. Bahasa Arab warna kuning adalah...',
+      options: ['Asfaru', 'Burtukoliyyun', 'Buniyyun', 'Banafsajiyyun'],
+      correctAnswer: '0',
+      explanation: 'Kuning bahasa Arabnya adalah Asfaru (أَصْفَرُ).',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Tuliskan arti dari warna-warna berikut dalam bahasa Indonesia:\n1. Abyadu\n2. Aswadu\n3. Ahmaru',
+      options: [],
+      correctAnswer: '1. Abyadu = Putih, 2. Aswadu = Hitam, 3. Ahmaru = Merah.',
+      explanation: 'Abyadu artinya putih, Aswadu artinya hitam, dan Ahmaru artinya merah.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bahasa Arab (huruf Latin) dari warna-warna berikut:\n1. Biru\n2. Hijau\n3. Kuning',
+      options: [],
+      correctAnswer: '1. Biru = Azroku, 2. Hijau = Ahdoru, 3. Kuning = Asfaru.',
+      explanation: 'Biru = Azroku, Hijau = Ahdoru, dan Kuning = Asfaru.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa arti dari warna-warna berikut?\n1. Buniyyun\n2. Wardiyun\n3. Romadiyyun',
+      options: [],
+      correctAnswer: '1. Buniyyun = Coklat, 2. Wardiyun = Pink, 3. Romadiyyun = Abu-abu.',
+      explanation: 'Buniyyun berarti coklat, Wardiyun berarti pink, dan Romadiyyun berarti abu-abu.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bahasa Arab (huruf Latin) dari warna:\n1. Orange\n2. Ungu',
+      options: [],
+      correctAnswer: '1. Orange = Burtukoliyyun, 2. Ungu = Banafsajiyyun.',
+      explanation: 'Orange = Burtukoliyyun dan Ungu = Banafsajiyyun.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan warna bendera Indonesia (Merah dan Putih) dalam bahasa Arab (huruf Latin)!',
+      options: [],
+      correctAnswer: 'Ahmaru (Merah) dan Abyadu (Putih).',
+      explanation: 'Merah dalam bahasa Arab adalah Ahmaru dan Putih adalah Abyadu.',
+      points: 8
+    }
+  ];
+
+  arabWarnaQuestions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_arab_warna_${idx + 1}`,
+      quizId: ARAB_WARNA_ID,
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
