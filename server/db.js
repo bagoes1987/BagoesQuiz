@@ -498,7 +498,7 @@ if (!store.seeded) {
     {
       type: 'mcq',
       stem: 'Organel sel tumbuhan yang berfungsi sebagai tempat berlangsungnya proses fotosintesis adalah...',
-      options: ['Mitokondria', 'Kloroplas', 'Ribosom', 'Lisosom'],
+      options: ['Mitokondria', 'Kloroplas', 'Ribosom'],
       correctAnswer: '1',
       explanation:
         'Kloroplas mengandung klorofil yang menangkap energi cahaya matahari untuk fotosintesis.',
@@ -575,7 +575,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
     {
       type: 'mcq',
       stem: 'Arti judul hadis "Orang paling mulia" berkaitan dengan sikap kita kepada Allah, yaitu menjadi orang yang paling...',
-      options: ['Kaya', 'Bertakwa', 'Kuat', 'Terkenal'],
+      options: ['Kaya', 'Bertakwa', 'Kuat'],
       correctAnswer: '1',
       explanation: 'Orang yang paling mulia di sisi Allah adalah orang yang paling bertakwa.'
     },
@@ -585,8 +585,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
       options: [
         'Akramun naasi atqahum',
         'Ittaqullaha wa shilu',
-        'Alhamdulillahi rabbil alamin',
-        'Subhanallahi wa bihamdihi'
+        'Alhamdulillahi rabbil alamin'
       ],
       correctAnswer: '0',
       explanation: 'Lafadz أَكْرَمُ النَّاسِ أَتْقَاهُمْ dibaca Akramun naasi atqahum.'
@@ -594,21 +593,21 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
     {
       type: 'mcq',
       stem: 'Lanjutan dari bacaan hadis "Akramun naasi ..." adalah...',
-      options: ['Arhaamakum', 'Atqahum', 'Ittaqullaha', 'Wa shilu'],
+      options: ['Arhaamakum', 'Atqahum', 'Ittaqullaha'],
       correctAnswer: '1',
       explanation: 'Bunyi lengkapnya adalah Akramun naasi atqahum.'
     },
     {
       type: 'mcq',
       stem: 'Arti dari hadis "Akramun naasi atqahum" adalah: "Orang yang paling mulia adalah orang yang paling..."',
-      options: ['Banyak mainannya', 'Cepat larinya', 'Bertakwa', 'Bagus sepatunya'],
+      options: ['Banyak mainannya', 'Cepat larinya', 'Bertakwa'],
       correctAnswer: '2',
       explanation: 'Atqahum artinya orang yang paling bertakwa.'
     },
     {
       type: 'mcq',
       stem: 'Hadis tentang orang paling mulia diriwayatkan oleh...',
-      options: ['HR. Bukhari', 'HR. Ibnu Asakir', 'HR. Muslim', 'HR. Abu Dawud'],
+      options: ['HR. Bukhari', 'HR. Ibnu Asakir', 'HR. Muslim'],
       correctAnswer: '0',
       explanation: 'Hadis Akramun naasi atqahum diriwayatkan oleh Imam Bukhari (HR. Bukhari).'
     },
@@ -618,8 +617,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
       options: [
         'Malas berdoa sebelum belajar',
         'Rajin salat dan berkata jujur',
-        'Suka mengganggu teman di kelas',
-        'Membantah nasihat orang tua'
+        'Suka mengganggu teman di kelas'
       ],
       correctAnswer: '1',
       explanation: 'Anak yang bertakwa rajin menjalankan perintah Allah seperti salat dan berkata jujur.'
@@ -627,7 +625,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan lafadz hadis berikut:\nاِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ\nHadis di atas mengajarkan kita tentang...',
-      options: ['Kebersihan kelas', 'Silaturahim', 'Adab berpakaian', 'Adab tidur'],
+      options: ['Kebersihan kelas', 'Silaturahim', 'Adab berpakaian'],
       correctAnswer: '1',
       explanation: 'Hadis tersebut memerintahkan kita bertakwa kepada Allah dan menyambung tali silaturahim.'
     },
@@ -637,8 +635,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
       options: [
         'Akramun naasi atqahum',
         'Ittaqullaha wa shilu arhaamakum',
-        'Bismillahi majreha wa mursaha',
-        'Rabbana zidna ilman'
+        'Bismillahi majreha wa mursaha'
       ],
       correctAnswer: '1',
       explanation: 'Lafadz اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ dibaca Ittaqullaha wa shilu arhaamakum.'
@@ -649,8 +646,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
       options: [
         'Bertakwalah kepada Allah',
         'Makanlah dengan tangan kanan',
-        'Tidurlah tepat waktu',
-        'Belajarlah dengan giat'
+        'Tidurlah tepat waktu'
       ],
       correctAnswer: '0',
       explanation: 'Ittaqullaha artinya bertakwalah kepada Allah.'
@@ -661,8 +657,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
       options: [
         'Orang yang paling mulia adalah orang yang paling bertakwa',
         'Bertakwalah kepada Allah dan sambunglah tali silaturahmi',
-        'Kebersihan itu sebagian dari iman',
-        'Senyum kepada saudaramu adalah sedekah'
+        'Kebersihan itu sebagian dari iman'
       ],
       correctAnswer: '1',
       explanation: 'Ittaqullaha wa shilu arhaamakum artinya Bertakwalah kepada Allah dan sambunglah tali silaturahmi.'
@@ -670,7 +665,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
     {
       type: 'mcq',
       stem: 'Hadis tentang silaturahim diriwayatkan oleh...',
-      options: ['HR. Bukhari', 'HR. Tirmidzi', 'HR. Ibnu Asakir', 'HR. Nasai'],
+      options: ['HR. Bukhari', 'HR. Tirmidzi', 'HR. Ibnu Asakir'],
       correctAnswer: '2',
       explanation: 'Hadis Ittaqullaha wa shilu arhaamakum diriwayatkan oleh HR. Ibnu Asakir.'
     },
@@ -680,8 +675,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
       options: [
         'Mengunjungi kakek dan nenek dengan sopan',
         'Bermusuhan dengan teman sebangku',
-        'Tidak mau menyapa saudara saat bertemu',
-        'Marah kepada adik di rumah'
+        'Tidak mau menyapa saudara saat bertemu'
       ],
       correctAnswer: '0',
       explanation: 'Mengunjungi kerabat seperti kakek dan nenek dengan sopan termasuk menyambung silaturahmi.'
@@ -784,7 +778,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Hadis "Akramun naasi atqahum" menjelaskan tentang...',
-      options: ['Orang paling mulia', 'Memutus silaturahim', 'Adab makan', 'Menjaga kebersihan'],
+      options: ['Orang paling mulia', 'Memutus silaturahim', 'Adab makan'],
       correctAnswer: '0',
       explanation: 'Hadis Akramun naasi atqahum menjelaskan tentang orang yang paling mulia di sisi Allah.',
       points: 2
@@ -794,9 +788,8 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       stem: 'Perhatikan lafadz berikut:\nأَكْرَمُ النَّاسِ أَتْقَاهُمْ\nBacaan lafadz di atas adalah...',
       options: [
         'Ittaqullaha wa shilu arhaamakum',
-        "Laa yadkhulul jannata qaati'u rahim",
-        'Akramun naasi atqahum',
-        'Bismillahirrahmanirrahim'
+        'Laa yadkhulul jannata qaati\'u rahim',
+        'Akramun naasi atqahum'
       ],
       correctAnswer: '2',
       explanation: 'Lafadz أَكْرَمُ النَّاسِ أَتْقَاهُمْ dibaca Akramun naasi atqahum.',
@@ -808,8 +801,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ',
         'أَكْرَمُ النَّاسِ أَتْقَاهُمْ',
-        'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ',
-        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
+        'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ'
       ],
       correctAnswer: '1',
       explanation: 'Tulisan Arab Akramun naasi atqahum adalah أَكْرَمُ النَّاسِ أَتْقَاهُمْ.',
@@ -818,15 +810,15 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Lanjutan hadis "Akramun naasi ..." adalah...',
-      options: ['arhaamakum', "qaati'u rahim", 'ittaqullaha', 'atqahum'],
-      correctAnswer: '3',
+      options: ['arhaamakum', 'qaati\'u rahim', 'atqahum'],
+      correctAnswer: '2',
       explanation: 'Bunyi lengkapnya adalah Akramun naasi atqahum.',
       points: 2
     },
     {
       type: 'mcq',
       stem: 'Arti kata "akramun" adalah...',
-      options: ['Paling mulia', 'Paling kuat', 'Paling pintar', 'Paling kaya'],
+      options: ['Paling mulia', 'Paling kuat', 'Paling pintar'],
       correctAnswer: '0',
       explanation: 'Kata akramun artinya paling mulia.',
       points: 2
@@ -834,7 +826,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Arti kata "an-naas" adalah...',
-      options: ['Surga', 'Manusia', 'Saudara', 'Pohon'],
+      options: ['Surga', 'Manusia', 'Saudara'],
       correctAnswer: '1',
       explanation: 'Kata an-naas artinya manusia atau orang-orang.',
       points: 2
@@ -845,8 +837,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Bertakwalah kepada Allah dan sambunglah tali silaturahim',
         'Tidak akan masuk surga orang yang memutus tali silaturahim',
-        'Orang yang paling mulia adalah orang yang paling bertakwa',
-        'Kebersihan sebagian dari iman'
+        'Orang yang paling mulia adalah orang yang paling bertakwa'
       ],
       correctAnswer: '2',
       explanation: 'Akramun naasi atqahum artinya Orang yang paling mulia adalah orang yang paling bertakwa.',
@@ -855,7 +846,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Hadis tentang orang paling mulia diriwayatkan oleh...',
-      options: ['HR. Bukhari', 'HR. Ibnu Asakir', 'HR. Tirmidzi', 'HR. Abu Dawud'],
+      options: ['HR. Bukhari', 'HR. Ibnu Asakir', 'HR. Tirmidzi'],
       correctAnswer: '0',
       explanation: 'Hadis tentang orang paling mulia diriwayatkan oleh HR. Bukhari.',
       points: 2
@@ -863,7 +854,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Menurut hadis, seseorang menjadi mulia di sisi Allah karena...',
-      options: ['Hartanya banyak', 'Wajahnya cantik atau tampan', 'Takwanya', 'Rumahnya besar'],
+      options: ['Hartanya banyak', 'Wajahnya cantik atau tampan', 'Takwanya'],
       correctAnswer: '2',
       explanation: 'Allah menilai kemuliaan manusia dari ketakwaannya.',
       points: 2
@@ -874,10 +865,9 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Malas salat',
         'Suka berbohong',
-        'Membantah orang tua',
         'Rajin salat dan berbakti kepada orang tua'
       ],
-      correctAnswer: '3',
+      correctAnswer: '2',
       explanation: 'Rajin salat dan berbakti kepada orang tua adalah ciri anak yang bertakwa.',
       points: 2
     },
@@ -886,7 +876,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Hadis "Ittaqullaha wa shilu arhaamakum" menjelaskan tentang...',
-      options: ['Orang paling mulia', 'Silaturahim', 'Memutus silaturahim', 'Adab tidur'],
+      options: ['Orang paling mulia', 'Silaturahim', 'Memutus silaturahim'],
       correctAnswer: '1',
       explanation: 'Hadis tersebut memerintahkan kita untuk bertakwa dan menyambung silaturahim.',
       points: 2
@@ -897,8 +887,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Ittaqullaha wa shilu arhaamakum',
         'Akramun naasi atqahum',
-        "Laa yadkhulul jannata qaati'u rahim",
-        'Alhamdulillahi rabbil alamin'
+        'Laa yadkhulul jannata qaati\'u rahim'
       ],
       correctAnswer: '0',
       explanation: 'Lafadz اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ dibaca Ittaqullaha wa shilu arhaamakum.',
@@ -909,18 +898,17 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       stem: 'Tulisan Arab dari "Ittaqullaha wa shilu arhaamakum" adalah...',
       options: [
         'أَكْرَمُ النَّاسِ أَتْقَاهُمْ',
-        'لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ',
-        'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ',
-        'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ'
+        'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ',
+        'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ'
       ],
-      correctAnswer: '3',
+      correctAnswer: '1',
       explanation: 'Tulisan Arab Ittaqullaha wa shilu arhaamakum adalah اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ.',
       points: 2
     },
     {
       type: 'mcq',
       stem: 'Lanjutan hadis "Ittaqullaha wa shilu ..." adalah...',
-      options: ['atqahum', 'al-jannata', 'arhaamakum', "qaati'u"],
+      options: ['atqahum', 'al-jannata', 'arhaamakum'],
       correctAnswer: '2',
       explanation: 'Bunyi lengkapnya adalah Ittaqullaha wa shilu arhaamakum.',
       points: 2
@@ -931,8 +919,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Sambunglah silaturahim',
         'Bertakwalah kepada Allah',
-        'Masuklah ke surga',
-        'Makanlah dengan tangan kanan'
+        'Masuklah ke surga'
       ],
       correctAnswer: '1',
       explanation: 'Ittaqullaha artinya Bertakwalah kepada Allah.',
@@ -944,10 +931,9 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Dan orang yang paling bertakwa',
         'Tidak akan masuk surga',
-        'Dan belajarlah dengan rajin',
         'Dan sambunglah tali silaturahim'
       ],
-      correctAnswer: '3',
+      correctAnswer: '2',
       explanation: 'Wa shilu arhaamakum artinya dan sambunglah tali silaturahim.',
       points: 2
     },
@@ -957,8 +943,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Bertakwalah kepada Allah dan sambunglah tali silaturahim',
         'Orang yang paling mulia adalah orang yang paling bertakwa',
-        'Tidak akan masuk surga orang yang memutus tali silaturahim',
-        'Senyum kepada saudaramu adalah sedekah'
+        'Tidak akan masuk surga orang yang memutus tali silaturahim'
       ],
       correctAnswer: '0',
       explanation: 'Arti lengkapnya adalah Bertakwalah kepada Allah dan sambunglah tali silaturahim.',
@@ -967,7 +952,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Hadis tentang silaturahim diriwayatkan oleh...',
-      options: ['HR. Bukhari', 'HR. Muslim', 'HR. Ibnu Asakir', 'HR. Tirmidzi'],
+      options: ['HR. Bukhari', 'HR. Muslim', 'HR. Ibnu Asakir'],
       correctAnswer: '2',
       explanation: 'Hadis Ittaqullaha wa shilu arhaamakum diriwayatkan oleh HR. Ibnu Asakir.',
       points: 2
@@ -978,8 +963,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Memutus persaudaraan',
         'Menyambung tali persaudaraan',
-        'Bermain bersama',
-        'Belajar bersama'
+        'Bermain bersama'
       ],
       correctAnswer: '1',
       explanation: 'Silaturahim berarti menyambung tali kasih sayang dan persaudaraan.',
@@ -991,8 +975,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Menyambung silaturahim',
         'Memutus silaturahim',
-        'Bermusuhan',
-        'Menyombongkan diri'
+        'Bermusuhan'
       ],
       correctAnswer: '0',
       explanation: 'Mengunjungi kakek dan nenek termasuk perbuatan menyambung silaturahim.',
@@ -1005,11 +988,10 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       stem: 'Hadis "Laa yadkhulul jannata qaati\'u rahim" menjelaskan tentang...',
       options: [
         'Orang paling mulia',
-        'Adab belajar',
-        'Menyambung silaturahim',
-        'Memutus silaturahim'
+        'Memutus silaturahim',
+        'Menyambung silaturahim'
       ],
-      correctAnswer: '3',
+      correctAnswer: '1',
       explanation: 'Hadis ini menjelaskan larangan dan bahaya memutus tali silaturahim.',
       points: 2
     },
@@ -1018,9 +1000,8 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       stem: 'Perhatikan lafadz berikut:\nلَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ\nBacaan lafadz di atas adalah...',
       options: [
         'Akramun naasi atqahum',
-        "Laa yadkhulul jannata qaati'u rahim",
-        'Ittaqullaha wa shilu arhaamakum',
-        'Subhanallahi wa bihamdihi'
+        'Laa yadkhulul jannata qaati\'u rahim',
+        'Ittaqullaha wa shilu arhaamakum'
       ],
       correctAnswer: '1',
       explanation: "Lafadz لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ dibaca Laa yadkhulul jannata qaati'u rahim.",
@@ -1032,8 +1013,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ',
         'أَكْرَمُ النَّاسِ أَتْقَاهُمْ',
-        'لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ',
-        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
+        'لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ'
       ],
       correctAnswer: '2',
       explanation: 'Tulisan Arabnya adalah لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ.',
@@ -1042,7 +1022,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Lanjutan hadis "Laa yadkhulul jannata ..." adalah...',
-      options: ["qaati'u rahim", 'atqahum', 'arhaamakum', 'ittaqullaha'],
+      options: ['qaati\'u rahim', 'atqahum', 'arhaamakum'],
       correctAnswer: '0',
       explanation: "Bunyi lengkapnya adalah Laa yadkhulul jannata qaati'u rahim.",
       points: 2
@@ -1050,8 +1030,8 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Arti kata "al-jannata" adalah...',
-      options: ['Neraka', 'Masjid', 'Rumah', 'Surga'],
-      correctAnswer: '3',
+      options: ['Neraka', 'Surga', 'Rumah'],
+      correctAnswer: '1',
       explanation: 'Al-jannata artinya surga.',
       points: 2
     },
@@ -1061,8 +1041,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Orang yang paling bertakwa',
         'Orang yang memutus tali silaturahim',
-        'Orang yang menyambung silaturahim',
-        'Orang yang rajin salat'
+        'Orang yang menyambung silaturahim'
       ],
       correctAnswer: '1',
       explanation: "Qaati'u rahim artinya orang yang memutus tali silaturahim.",
@@ -1074,8 +1053,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Orang yang paling mulia adalah orang yang paling bertakwa',
         'Bertakwalah kepada Allah dan sambunglah tali silaturahim',
-        'Tidak akan masuk surga orang yang memutus tali silaturahim',
-        'Surga di bawah telapak kaki ibu'
+        'Tidak akan masuk surga orang yang memutus tali silaturahim'
       ],
       correctAnswer: '2',
       explanation: 'Artinya Tidak akan masuk surga orang yang memutus tali silaturahim.',
@@ -1084,7 +1062,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
     {
       type: 'mcq',
       stem: 'Hadis tentang memutus tali silaturahim diriwayatkan oleh...',
-      options: ['HR. Bukhari dan Muslim', 'HR. Ibnu Asakir', 'HR. Abu Dawud', 'HR. Tirmidzi'],
+      options: ['HR. Bukhari dan Muslim', 'HR. Ibnu Asakir', 'HR. Abu Dawud'],
       correctAnswer: '0',
       explanation: 'Hadis memutus tali silaturahim diriwayatkan oleh HR. Bukhari dan Muslim.',
       points: 2
@@ -1094,11 +1072,10 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       stem: 'Contoh perbuatan memutus tali silaturahim adalah...',
       options: [
         'Menjenguk saudara yang sakit',
-        'Mengucapkan salam saat bertemu',
-        'Saling memaafkan',
-        'Tidak mau menyapa saudara karena marah'
+        'Tidak mau menyapa saudara karena marah',
+        'Saling memaafkan'
       ],
-      correctAnswer: '3',
+      correctAnswer: '1',
       explanation: 'Mendiamkan dan tidak mau menyapa saudara karena marah dapat memutus silaturahim.',
       points: 2
     },
@@ -1108,8 +1085,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       options: [
         'Diam dan tidak mau bertemu lagi',
         'Segera meminta maaf dan berbaikan',
-        'Membalas dengan marah',
-        'Menceritakan keburukan sepupunya'
+        'Membalas dengan marah'
       ],
       correctAnswer: '1',
       explanation: 'Meminta maaf dan segera berbaikan menjaga tali silaturahim tetap utuh.',
@@ -1535,8 +1511,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
       options: [
         'Tempat-tempat keluarnya huruf hijaiyah saat diucapkan',
         'Tanda baca panjang dan pendek dalam Al-Quran',
-        'Jumlah seluruh ayat dalam surat pendek',
-        'Cara menulis huruf Latin yang benar'
+        'Jumlah seluruh ayat dalam surat pendek'
       ],
       correctAnswer: '0',
       explanation: 'Sesuai catatan, makhorijul huruf adalah tempat-tempat keluarnya huruf hijaiyah saat diucapkan.',
@@ -1545,7 +1520,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf hijaiyah yang keluar dari rongga mulut dan rongga tenggorokan adalah...',
-      options: ['ب ، م ، و ، ف', 'اَ ، يِ ، وُ', 'ق ، ك', 'ح ، ع'],
+      options: ['ب ، م ، و ، ف', 'اَ ، يِ ، وُ', 'ق ، ك'],
       correctAnswer: '1',
       explanation: 'Huruf mad (اَ ، يِ ، وُ) keluar dari rongga mulut dan rongga tenggorokan.',
       points: 3
@@ -1553,7 +1528,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Empat huruf hijaiyah yang tempat keluarnya di bibir adalah...',
-      options: ['ب ، م ، و ، ف', 'ت ، ث ، ج ، ح', 'ق ، ك ، ل ، ن', 'خ ، غ ، هـ ، ء'],
+      options: ['ب ، م ، و ، ف', 'ت ، ث ، ج ، ح', 'ق ، ك ، ل ، ن'],
       correctAnswer: '0',
       explanation: 'Huruf yang keluar dari bibir adalah Ba (ب), Mim (م), Wawu (و), dan Fa (ف).',
       points: 3
@@ -1561,7 +1536,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf hijaiyah yang keluar dari pangkal tenggorokan adalah...',
-      options: ['ح dan ع', 'خ dan غ', 'هـ dan ء', 'ج dan ش'],
+      options: ['ح dan ع', 'خ dan غ', 'هـ dan ء'],
       correctAnswer: '2',
       explanation: 'Dari pangkal tenggorokan keluar huruf Ha (هـ) dan Hamzah (ء).',
       points: 3
@@ -1569,7 +1544,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf ح (ha) dan ع (ain) tempat keluarnya berada di...',
-      options: ['Bibir', 'Pangkal lidah', 'Tengah tenggorokan', 'Ujung lidah'],
+      options: ['Bibir', 'Pangkal lidah', 'Tengah tenggorokan'],
       correctAnswer: '2',
       explanation: 'Huruf ح dan ع keluar dari tengah tenggorokan.',
       points: 3
@@ -1577,7 +1552,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf hijaiyah yang keluar dari ujung tenggorokan adalah...',
-      options: ['هـ dan ء', 'ح dan ع', 'خ dan غ', 'ب dan م'],
+      options: ['هـ dan ء', 'ح dan ع', 'خ dan غ'],
       correctAnswer: '2',
       explanation: 'Huruf Kha (خ) dan Ghain (غ) keluar dari ujung tenggorokan.',
       points: 3
@@ -1585,7 +1560,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Bunyi dengung (اَلْغُنَّةُ / ghunnah) tempat keluarnya berasal dari...',
-      options: ['Rongga hidung', 'Tengah lidah', 'Sisi lidah', 'Pangkal tenggorokan'],
+      options: ['Rongga hidung', 'Tengah lidah', 'Sisi lidah'],
       correctAnswer: '0',
       explanation: 'Al-ghunnah atau bunyi dengung keluar dari rongga hidung.',
       points: 3
@@ -1593,7 +1568,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Tanda harokat fathah ( ـَ ) menghasilkan bunyi vokal...',
-      options: ['i', 'u', 'a', 'an'],
+      options: ['i', 'u', 'a'],
       correctAnswer: '2',
       explanation: 'Harokat fathah (garis miring di atas huruf) berbunyi a.',
       points: 3
@@ -1601,7 +1576,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Harokat yang berbunyi "i" dan diletakkan di bawah huruf disebut...',
-      options: ['Fathah', 'Kasroh', 'Dhommah', 'Dhommatain'],
+      options: ['Fathah', 'Kasroh', 'Dhommah'],
       correctAnswer: '1',
       explanation: 'Kasroh ( ـِ ) berbunyi i, sedangkan dhommah ( ـُ ) berbunyi u.',
       points: 3
@@ -1609,7 +1584,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Harokat dhommah ( ـُ ) berbunyi "u". Jika ditulis berharokat dhommatain ( ـٌ ), maka bunyinya menjadi...',
-      options: ['an', 'in', 'un', 'u'],
+      options: ['an', 'in', 'un'],
       correctAnswer: '2',
       explanation: 'Fathatain berbunyi an, kasrohtain berbunyi in, dan dhommatain berbunyi un.',
       points: 3
@@ -1617,7 +1592,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan huruf terpisah berikut:\nرَ - فَ - عَ\nJika disambung, penulisan yang benar adalah...',
-      options: ['رَفَعَ', 'رَفَغَ', 'زَفَعَ', 'دَفَعَ'],
+      options: ['رَفَعَ', 'رَفَغَ', 'زَفَعَ'],
       correctAnswer: '0',
       explanation: 'Huruf Ra tidak bisa menyambung ke kiri, sedangkan Fa dan Ain bersambung menjadi رَفَعَ.',
       points: 3
@@ -1625,7 +1600,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan huruf terpisah berikut:\nخَ - لَ - قَ\nJika disambung, kata tersebut dibaca...',
-      options: ['Rafa a', 'Khalaqa', 'Alafa', 'Fataha'],
+      options: ['Rafa a', 'Khalaqa', 'Alafa'],
       correctAnswer: '1',
       explanation: 'خَ - لَ - قَ disambung menjadi خَلَقَ dan dibaca Khalaqa.',
       points: 3
@@ -1638,8 +1613,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
       options: [
         'Malikin naas',
         'Ilaahin naas',
-        'Qul a uudzu birabbin naas',
-        'Minal jinnati wan naas'
+        'Qul a uudzu birabbin naas'
       ],
       correctAnswer: '2',
       explanation: 'Ayat pertama Surat An-Naas berbunyi Qul a uudzu birabbin naas.',
@@ -1651,8 +1625,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
       options: [
         'مَلِكِ النَّاسِ',
         'إِلٰهِ النَّاسِ',
-        'مِنَ الْجِنَّةِ وَالنَّاسِ',
-        'الَّذِي يُوَسْوِسُ'
+        'مِنَ الْجِنَّةِ وَالنَّاسِ'
       ],
       correctAnswer: '0',
       explanation: 'Ayat ke-2 Surat An-Naas adalah مَلِكِ النَّاسِ (Malikin naas).',
@@ -1661,7 +1634,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Bunyi ayat ke-3 Surat An-Naas:\nإِلٰهِ النَّاسِ\nAyat tersebut dibaca...',
-      options: ['Malikin naas', 'Ilaahin naas', 'Birabbin naas', 'Khannaas'],
+      options: ['Malikin naas', 'Ilaahin naas', 'Birabbin naas'],
       correctAnswer: '1',
       explanation: 'إِلٰهِ النَّاسِ dibaca Ilaahin naas.',
       points: 3
@@ -1669,7 +1642,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Lanjutan potongan ayat Surat An-Naas berikut:\nمِنْ شَرِّ الْوَسْوَاسِ ...',
-      options: ['النَّاسِ', 'صُدُورِ النَّاسِ', 'الْخَنَّاسِ', 'الْجِنَّةِ'],
+      options: ['النَّاسِ', 'صُدُورِ النَّاسِ', 'الْخَنَّاسِ'],
       correctAnswer: '2',
       explanation: 'Ayat ke-4 Surat An-Naas berbunyi مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ.',
       points: 3
@@ -1677,7 +1650,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Surat An-Naas terdiri atas berapa ayat?',
-      options: ['4 ayat', '5 ayat', '6 ayat', '7 ayat'],
+      options: ['4 ayat', '5 ayat', '6 ayat'],
       correctAnswer: '2',
       explanation: 'Surat An-Naas terdiri atas 6 ayat.',
       points: 3
@@ -1685,7 +1658,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
     {
       type: 'mcq',
       stem: 'Kata "النَّاسِ" (An-Naas) artinya...',
-      options: ['Malaikat', 'Manusia', 'Langit', 'Kuda perang'],
+      options: ['Malaikat', 'Manusia', 'Langit'],
       correctAnswer: '1',
       explanation: 'An-Naas artinya manusia.',
       points: 3
@@ -1696,8 +1669,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
       options: [
         'Fal muuriyaati qadhan',
         'Fal mughiiraati shubhan',
-        'Wal aadiyaati dhabhan',
-        'Fa atsarna bihi naq an'
+        'Wal aadiyaati dhabhan'
       ],
       correctAnswer: '2',
       explanation: 'Ayat pertama Surat Al-Adiyat berbunyi Wal aadiyaati dhabhan.',
@@ -1709,8 +1681,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
       options: [
         'فَالْمُورِيَاتِ قَدْحًا',
         'فَالْمُغِيرَاتِ صُبْحًا',
-        'فَأَثَرْنَ بِهِ نَقْعًا',
-        'فَوَسَطْنَ بِهِ جَمْعًا'
+        'فَأَثَرْنَ بِهِ نَقْعًا'
       ],
       correctAnswer: '0',
       explanation: 'Ayat ke-2 Surat Al-Adiyat berbunyi فَالْمُورِيَاتِ قَدْحًا (Fal muuriyaati qadhan).',
@@ -1800,7 +1771,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf hijaiyah yang keluar dari pangkal lidah adalah...',
-      options: ['ق dan ك', 'ج dan ش', 'ض dan ل', 'ب dan م'],
+      options: ['ق dan ك', 'ج dan ش', 'ض dan ل'],
       correctAnswer: '0',
       explanation: 'Dari pangkal lidah keluar huruf Qaf (ق) dan Kaf (ك).',
       points: 3
@@ -1808,7 +1779,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Tiga huruf hijaiyah yang keluar dari tengah lidah adalah...',
-      options: ['ق ، ك ، ل', 'ج ، ش ، ي', 'ب ، م ، ف', 'ح ، ع ، غ'],
+      options: ['ق ، ك ، ل', 'ج ، ش ، ي', 'ب ، م ، ف'],
       correctAnswer: '1',
       explanation: 'Huruf yang keluar dari tengah lidah adalah Jim (ج), Syin (ش), dan Ya (ي).',
       points: 3
@@ -1816,7 +1787,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf ض (Dhad) keluar dari bagian lidah mana?',
-      options: ['Pangkal lidah', 'Tengah lidah', 'Sisi lidah', 'Ujung lidah'],
+      options: ['Pangkal lidah', 'Tengah lidah', 'Sisi lidah'],
       correctAnswer: '2',
       explanation: 'Sesuai catatan makhorijul huruf, huruf ض keluar dari sisi lidah.',
       points: 3
@@ -1824,7 +1795,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf hijaiyah yang keluar dari ujung sisi lidah adalah...',
-      options: ['ل (Lam)', 'ض (Dhad)', 'ق (Qaf)', 'م (Mim)'],
+      options: ['ل (Lam)', 'ض (Dhad)', 'ق (Qaf)'],
       correctAnswer: '0',
       explanation: 'Huruf Lam (ل) keluar dari ujung sisi lidah.',
       points: 3
@@ -1832,7 +1803,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Huruf ن (Nun) pada catatan makhorijul huruf keluar dari...',
-      options: ['Pangkal lidah', 'Ujung lidah', 'Bibir', 'Tengah tenggorokan'],
+      options: ['Pangkal lidah', 'Ujung lidah', 'Bibir'],
       correctAnswer: '1',
       explanation: 'Huruf Nun (ن) keluar dari ujung lidah.',
       points: 3
@@ -1840,7 +1811,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kata dari catatan berikut:\nعَمَلًا\nKata berharokat fathatain tersebut dibaca...',
-      options: ['Amalun', 'Amalin', 'Amalan', 'Amala'],
+      options: ['Amalun', 'Amalin', 'Amalan'],
       correctAnswer: '2',
       explanation: 'Akhiran ـًا adalah fathatain yang berbunyi an, sehingga dibaca Amalan.',
       points: 3
@@ -1848,15 +1819,15 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kata dari catatan berikut:\nلَهَبٍ\nKata berharokat kasrohtain tersebut dibaca...',
-      options: ['Lahaban', 'Lahabun', 'Lahabi', 'Lahabin'],
-      correctAnswer: '3',
+      options: ['Lahaban', 'Lahabin', 'Lahabi'],
+      correctAnswer: '1',
       explanation: 'Akhiran ـٍ adalah kasrohtain yang berbunyi in, sehingga dibaca Lahabin.',
       points: 3
     },
     {
       type: 'mcq',
       stem: 'Perhatikan kata dari catatan berikut:\nرُسُلٌ\nKata berharokat dhommatain tersebut dibaca...',
-      options: ['Rusulun', 'Rusulan', 'Rusulin', 'Rasulun'],
+      options: ['Rusulun', 'Rusulan', 'Rusulin'],
       correctAnswer: '0',
       explanation: 'رُسُلٌ berharokat dhommah, dhommah, dhommatain sehingga dibaca Rusulun.',
       points: 3
@@ -1864,7 +1835,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Manakah kata di bawah ini yang menggunakan harokat fathatain (bunyi "an")?',
-      options: ['نَفَرٌ', 'عَلَقٍ', 'حَسَنًا', 'جُدُدٌ'],
+      options: ['نَفَرٌ', 'عَلَقٍ', 'حَسَنًا'],
       correctAnswer: '2',
       explanation: 'Kata حَسَنًا (Hasanan) diakhiri harokat fathatain yang berbunyi an.',
       points: 3
@@ -1875,8 +1846,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
       options: [
         'Saufa - Kaida',
         'Saufun - Kaidin',
-        'Sifa - Kuda',
-        'Qala - Na am'
+        'Sifa - Kuda'
       ],
       correctAnswer: '0',
       explanation: 'Wawu sukun pada سَوْفَ dibaca saufa, dan ya sukun pada كَيْدَ dibaca kaida.',
@@ -1885,7 +1855,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan bacaan berikut:\nقَالَ نَعَمْ\nBacaan dua kata di atas adalah...',
-      options: ['Qaala na am', 'Qaluu na am', 'Qaala minhum', 'Qaala lahum'],
+      options: ['Qaala na am', 'Qaluu na am', 'Qaala minhum'],
       correctAnswer: '0',
       explanation: 'قَالَ نَعَمْ dibaca Qaala na am (dengan huruf mim sukun di akhir).',
       points: 3
@@ -1893,7 +1863,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kata berharokat panjang berikut:\nعَالِمُونَ\nBacaan kata di atas adalah...',
-      options: ['Alimun', 'Aalimuuna', 'Saalimuuna', 'Faajiriina'],
+      options: ['Alimun', 'Aalimuuna', 'Saalimuuna'],
       correctAnswer: '1',
       explanation: 'عَالِمُونَ memiliki mad alif dan wawu sukun sehingga dibaca Aalimuuna.',
       points: 3
@@ -1906,8 +1876,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
       options: [
         'Fal muuriyaati qadhan',
         'Fal mughiiraati shubhan',
-        'Fa atsarna bihi naq an',
-        'Fa wasathna bihi jam an'
+        'Fa atsarna bihi naq an'
       ],
       correctAnswer: '1',
       explanation: 'Ayat ke-3 Surat Al-Adiyat berbunyi Fal mughiiraati shubhan.',
@@ -1916,7 +1885,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Lanjutan ayat ke-4 Surat Al-Adiyat berikut adalah:\nفَأَثَرْنَ بِهِ ...',
-      options: ['ضَبْحًا', 'قَدْحًا', 'نَقْعًا', 'جَمْعًا'],
+      options: ['ضَبْحًا', 'قَدْحًا', 'نَقْعًا'],
       correctAnswer: '2',
       explanation: 'Ayat ke-4 Surat Al-Adiyat berbunyi فَأَثَرْنَ بِهِ نَقْعًا (Fa atsarna bihi naq an).',
       points: 3
@@ -1927,8 +1896,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
       options: [
         'Fa wasathna bihi jam an',
         'Fa atsarna bihi naq an',
-        'Wal aadiyaati dhabhan',
-        'Innal insaana lirabbihi lakanuud'
+        'Wal aadiyaati dhabhan'
       ],
       correctAnswer: '0',
       explanation: 'فَوَسَطْنَ بِهِ جَمْعًا dibaca Fa wasathna bihi jam an.',
@@ -1937,7 +1905,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Lanjutan ayat ke-6 Surat Al-Adiyat berikut adalah:\nإِنَّ الْإِنْسَانَ لِرَبِّهِ ...',
-      options: ['لَكَنُودٌ', 'لَشَهِيدٌ', 'لَشَدِيدٌ', 'خَبِيرٌ'],
+      options: ['لَكَنُودٌ', 'لَشَهِيدٌ', 'لَشَدِيدٌ'],
       correctAnswer: '0',
       explanation: 'Ayat ke-6 Surat Al-Adiyat berbunyi إِنَّ الْإِنْسَانَ لِرَبِّهِ لَكَنُودٌ.',
       points: 3
@@ -1945,7 +1913,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan bacaan berikut:\nبِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nKalimat mulia di atas disebut bacaan...',
-      options: ['Hamdalah', 'Basmalah', 'Takbir', 'Tasbih'],
+      options: ['Hamdalah', 'Basmalah', 'Takbir'],
       correctAnswer: '1',
       explanation: 'Bismillaahirrahmaanirrahiim adalah bacaan Basmalah yang dibaca sebelum memulai surat.',
       points: 3
@@ -1953,7 +1921,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
     {
       type: 'mcq',
       stem: 'Ayat ke-5 Surat An-Naas berbunyi:\nالَّذِي يُوَسْوِسُ فِي صُدُورِ ...',
-      options: ['الْخَنَّاسِ', 'النَّاسِ', 'الْجِنَّةِ', 'مَلِكِ'],
+      options: ['الْخَنَّاسِ', 'النَّاسِ', 'الْجِنَّةِ'],
       correctAnswer: '1',
       explanation: 'Ayat ke-5 Surat An-Naas berbunyi الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ.',
       points: 3
@@ -1964,8 +1932,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
       options: [
         'مَلِكِ النَّاسِ',
         'إِلٰهِ النَّاسِ',
-        'مِنَ الْجِنَّةِ وَالنَّاسِ',
-        'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ'
+        'مِنَ الْجِنَّةِ وَالنَّاسِ'
       ],
       correctAnswer: '2',
       explanation: 'Surat An-Naas ditutup dengan ayat ke-6: مِنَ الْجِنَّةِ وَالنَّاسِ.',
@@ -1977,8 +1944,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
       options: [
         'Minal jinnati wan naas',
         'Min syarril waswaasil khannaas',
-        'Alladzii yuwaswisu fii shuduurin naas',
-        'Qul a uudzu birabbin naas'
+        'Alladzii yuwaswisu fii shuduurin naas'
       ],
       correctAnswer: '0',
       explanation: 'مِنَ الْجِنَّةِ وَالنَّاسِ dibaca Minal jinnati wan naas.',
@@ -2064,11 +2030,11 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
   });
 
   const arabBuahQuestions = [
-    // --- 20 Pilihan Ganda (A-D) x 3 poin = 60 ---
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari buah "Pisang"?',
-      options: ['Maujun (مَوْزٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Burtukolun (بُرْتُقَالٌ)', 'Tamrun (تَمْرٌ)'],
+      options: ['Maujun (مَوْزٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Burtukolun (بُرْتُقَالٌ)'],
       correctAnswer: '0',
       explanation: 'Pisang dalam bahasa Arab adalah Maujun (مَوْزٌ).',
       points: 3
@@ -2076,7 +2042,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari buah "Apel"?',
-      options: ['Bittikhun (بِطِّيخٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Jawafatun (جَوَّافَةٌ)', 'Manja (مَنْجَا)'],
+      options: ['Bittikhun (بِطِّيخٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Jawafatun (جَوَّافَةٌ)'],
       correctAnswer: '1',
       explanation: 'Apel dalam bahasa Arab adalah Tufahatun (تُفَّاحَةٌ).',
       points: 3
@@ -2084,7 +2050,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari buah "Jeruk"?',
-      options: ['Laymun (لَيْمُونٌ)', 'Ananasun (أَنَانَاسٌ)', 'Burtukolun (بُرْتُقَالٌ)', 'Papaya (بَابَايَا)'],
+      options: ['Laymun (لَيْمُونٌ)', 'Ananasun (أَنَانَاسٌ)', 'Burtukolun (بُرْتُقَالٌ)'],
       correctAnswer: '2',
       explanation: 'Jeruk dalam bahasa Arab adalah Burtukolun (بُرْتُقَالٌ).',
       points: 3
@@ -2092,7 +2058,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari buah "Semangka"?',
-      options: ['Bittikhun (بِطِّيخٌ)', 'Tutun (تُوتٌ)', 'Afukadu (أَفُوكَادُو)', 'Nginabun (عِنَبٌ)'],
+      options: ['Bittikhun (بِطِّيخٌ)', 'Tutun (تُوتٌ)', 'Afukadu (أَفُوكَادُو)'],
       correctAnswer: '0',
       explanation: 'Semangka dalam bahasa Arab adalah Bittikhun (بِطِّيخٌ).',
       points: 3
@@ -2100,7 +2066,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari buah "Mangga"?',
-      options: ['Manggustin (مَانْغُوسْتِين)', 'Manja (مَنْجَا)', 'Maujun (مَوْزٌ)', 'Tamrun (تَمْرٌ)'],
+      options: ['Manggustin (مَانْغُوسْتِين)', 'Manja (مَنْجَا)', 'Maujun (مَوْزٌ)'],
       correctAnswer: '1',
       explanation: 'Mangga dalam bahasa Arab adalah Manja (مَنْجَا).',
       points: 3
@@ -2108,7 +2074,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari buah "Jambu Biji"?',
-      options: ['Farowilatun (فَرَاوِلَةٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Jawafatun (جَوَّافَةٌ)', 'Papaya (بَابَايَا)'],
+      options: ['Farowilatun (فَرَاوِلَةٌ)', 'Tufahatun (تُفَّاحَةٌ)', 'Jawafatun (جَوَّافَةٌ)'],
       correctAnswer: '2',
       explanation: 'Jambu Biji dalam bahasa Arab adalah Jawafatun (جَوَّافَةٌ).',
       points: 3
@@ -2116,7 +2082,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nتَمْرٌ\nKata "Tamrun" artinya buah...',
-      options: ['Pepaya', 'Apel', 'Kurma', 'Anggur'],
+      options: ['Pepaya', 'Apel', 'Kurma'],
       correctAnswer: '2',
       explanation: 'Tamrun (تَمْرٌ) artinya Kurma.',
       points: 3
@@ -2124,7 +2090,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nفَرَاوِلَةٌ\nKata "Farowilatun" artinya buah...',
-      options: ['Stroberi', 'Bluberi', 'Lemon', 'Nanas'],
+      options: ['Stroberi', 'Bluberi', 'Lemon'],
       correctAnswer: '0',
       explanation: 'Farowilatun (فَرَاوِلَةٌ) artinya Stroberi.',
       points: 3
@@ -2132,7 +2098,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nأَنَانَاسٌ\nKata "Ananasun" artinya buah...',
-      options: ['Alpukat', 'Nanas', 'Manggis', 'Jeruk'],
+      options: ['Alpukat', 'Nanas', 'Manggis'],
       correctAnswer: '1',
       explanation: 'Ananasun (أَنَانَاسٌ) artinya Nanas.',
       points: 3
@@ -2140,7 +2106,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nعِنَبٌ\nKata "Nginabun" (عِنَبٌ) artinya buah...',
-      options: ['Semangka', 'Mangga', 'Anggur', 'Pisang'],
+      options: ['Semangka', 'Mangga', 'Anggur'],
       correctAnswer: '2',
       explanation: 'عِنَبٌ (Nginabun / Inabun) artinya Anggur.',
       points: 3
@@ -2148,7 +2114,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nأَفُوكَادُو\nKata "Afukadu" artinya buah...',
-      options: ['Alpukat', 'Pepaya', 'Kurma', 'Lemon'],
+      options: ['Alpukat', 'Pepaya', 'Kurma'],
       correctAnswer: '0',
       explanation: 'Afukadu (أَفُوكَادُو) artinya Alpukat.',
       points: 3
@@ -2156,7 +2122,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nمَانْغُوسْتِين\nKata "Manggustin" artinya buah...',
-      options: ['Mangga', 'Manggis', 'Jambu Biji', 'Bluberi'],
+      options: ['Mangga', 'Manggis', 'Jambu Biji'],
       correctAnswer: '1',
       explanation: 'Manggustin (مَانْغُوسْتِين) artinya Manggis.',
       points: 3
@@ -2164,15 +2130,15 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nتُوتٌ\nKata "Tutun" artinya buah...',
-      options: ['Stroberi', 'Semangka', 'Jeruk', 'Bluberi'],
-      correctAnswer: '3',
+      options: ['Stroberi', 'Bluberi', 'Jeruk'],
+      correctAnswer: '1',
       explanation: 'Tutun (تُوتٌ) artinya Bluberi.',
       points: 3
     },
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nلَيْمُونٌ\nKata "Laymun" artinya buah...',
-      options: ['Apel', 'Lemon', 'Pisang', 'Kurma'],
+      options: ['Apel', 'Lemon', 'Pisang'],
       correctAnswer: '1',
       explanation: 'Laymun (لَيْمُونٌ) artinya Lemon.',
       points: 3
@@ -2180,7 +2146,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kosakata berikut:\nبَابَايَا\nKata "Papaya" artinya buah...',
-      options: ['Pepaya', 'Nanas', 'Alpukat', 'Mangga'],
+      options: ['Pepaya', 'Nanas', 'Alpukat'],
       correctAnswer: '0',
       explanation: 'Papaya (بَابَايَا) artinya Pepaya.',
       points: 3
@@ -2188,7 +2154,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Manakah tulisan Arab yang benar untuk buah "Apel" (Tufahatun)?',
-      options: ['تُفَّاحَةٌ', 'مَوْزٌ', 'تَمْرٌ', 'عِنَبٌ'],
+      options: ['تُفَّاحَةٌ', 'مَوْزٌ', 'تَمْرٌ'],
       correctAnswer: '0',
       explanation: 'Apel (Tufahatun) ditulis تُفَّاحَةٌ.',
       points: 3
@@ -2196,7 +2162,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Manakah tulisan Arab yang benar untuk buah "Pisang" (Maujun)?',
-      options: ['بُرْتُقَالٌ', 'مَوْزٌ', 'مَنْجَا', 'تُوتٌ'],
+      options: ['بُرْتُقَالٌ', 'مَوْزٌ', 'مَنْجَا'],
       correctAnswer: '1',
       explanation: 'Pisang (Maujun) ditulis مَوْزٌ.',
       points: 3
@@ -2204,7 +2170,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Manakah tulisan Arab yang benar untuk buah "Semangka" (Bittikhun)?',
-      options: ['جَوَّافَةٌ', 'فَرَاوِلَةٌ', 'بِطِّيخٌ', 'لَيْمُونٌ'],
+      options: ['جَوَّافَةٌ', 'فَرَاوِلَةٌ', 'بِطِّيخٌ'],
       correctAnswer: '2',
       explanation: 'Semangka (Bittikhun) ditulis بِطِّيخٌ.',
       points: 3
@@ -2212,15 +2178,15 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
     {
       type: 'mcq',
       stem: 'Manakah tulisan Arab yang benar untuk buah "Kurma" (Tamrun)?',
-      options: ['أَنَانَاسٌ', 'بَابَايَا', 'مَوْزٌ', 'تَمْرٌ'],
-      correctAnswer: '3',
+      options: ['أَنَانَاسٌ', 'تَمْرٌ', 'مَوْزٌ'],
+      correctAnswer: '1',
       explanation: 'Kurma (Tamrun) ditulis تَمْرٌ.',
       points: 3
     },
     {
       type: 'mcq',
       stem: 'Buah kecil berwarna ungu gelap atau merah, kulitnya manis asam, dan bahasa Arabnya "Nginabun" (عِنَبٌ) adalah...',
-      options: ['Anggur', 'Stroberi', 'Jeruk', 'Pepaya'],
+      options: ['Anggur', 'Stroberi', 'Jeruk'],
       correctAnswer: '0',
       explanation: 'Nginabun (عِنَبٌ) adalah buah Anggur.',
       points: 3
@@ -2305,11 +2271,11 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
   });
 
   const arabWarnaQuestions = [
-    // --- 20 Pilihan Ganda (A-D) x 3 poin = 60 ---
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
     {
       type: 'mcq',
       stem: 'Perhatikan judul materi berikut:\nأَلْوَانٌ\nKata "Alwaanun" artinya...',
-      options: ['Macam-macam warna', 'Nama-nama buah', 'Nama-nama hari', 'Alat sekolah'],
+      options: ['Macam-macam warna', 'Nama-nama buah', 'Nama-nama hari'],
       correctAnswer: '0',
       explanation: 'Alwaanun (أَلْوَانٌ) artinya macam-macam warna.',
       points: 3
@@ -2317,7 +2283,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Putih"?',
-      options: ['Aswadu (أَسْوَدُ)', 'Abyadu (أَبْيَضُ)', 'Ahmaru (أَحْمَرُ)', 'Asfaru (أَصْفَرُ)'],
+      options: ['Aswadu (أَسْوَدُ)', 'Abyadu (أَبْيَضُ)', 'Ahmaru (أَحْمَرُ)'],
       correctAnswer: '1',
       explanation: 'Putih dalam bahasa Arab adalah Abyadu (أَبْيَضُ).',
       points: 3
@@ -2325,7 +2291,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Hitam"?',
-      options: ['Aswadu (أَسْوَدُ)', 'Azroku (أَزْرَقُ)', 'Ahdoru (أَخْضَرُ)', 'Romadiyyun (رَمَادِيٌّ)'],
+      options: ['Aswadu (أَسْوَدُ)', 'Azroku (أَزْرَقُ)', 'Ahdoru (أَخْضَرُ)'],
       correctAnswer: '0',
       explanation: 'Hitam dalam bahasa Arab adalah Aswadu (أَسْوَدُ).',
       points: 3
@@ -2333,7 +2299,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Merah"?',
-      options: ['Asfaru (أَصْفَرُ)', 'Wardiyun (وَرْدِيٌّ)', 'Ahmaru (أَحْمَرُ)', 'Buniyyun (بُنِّيٌّ)'],
+      options: ['Asfaru (أَصْفَرُ)', 'Wardiyun (وَرْدِيٌّ)', 'Ahmaru (أَحْمَرُ)'],
       correctAnswer: '2',
       explanation: 'Merah dalam bahasa Arab adalah Ahmaru (أَحْمَرُ).',
       points: 3
@@ -2341,7 +2307,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Biru"?',
-      options: ['Ahdoru (أَخْضَرُ)', 'Azroku (أَزْرَقُ)', 'Abyadu (أَبْيَضُ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)'],
+      options: ['Ahdoru (أَخْضَرُ)', 'Azroku (أَزْرَقُ)', 'Abyadu (أَبْيَضُ)'],
       correctAnswer: '1',
       explanation: 'Biru dalam bahasa Arab adalah Azroku (أَزْرَقُ).',
       points: 3
@@ -2349,7 +2315,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Hijau"?',
-      options: ['Ahdoru (أَخْضَرُ)', 'Ahmaru (أَحْمَرُ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)', 'Aswadu (أَسْوَدُ)'],
+      options: ['Ahdoru (أَخْضَرُ)', 'Ahmaru (أَحْمَرُ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)'],
       correctAnswer: '0',
       explanation: 'Hijau dalam bahasa Arab adalah Ahdoru (أَخْضَرُ).',
       points: 3
@@ -2357,7 +2323,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Kuning"?',
-      options: ['Azroku (أَزْرَقُ)', 'Asfaru (أَصْفَرُ)', 'Abyadu (أَبْيَضُ)', 'Romadiyyun (رَمَادِيٌّ)'],
+      options: ['Azroku (أَزْرَقُ)', 'Asfaru (أَصْفَرُ)', 'Abyadu (أَبْيَضُ)'],
       correctAnswer: '1',
       explanation: 'Kuning dalam bahasa Arab adalah Asfaru (أَصْفَرُ).',
       points: 3
@@ -2365,7 +2331,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Coklat"?',
-      options: ['Wardiyun (وَرْدِيٌّ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)', 'Buniyyun (بُنِّيٌّ)', 'Aswadu (أَسْوَدُ)'],
+      options: ['Wardiyun (وَرْدِيٌّ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)', 'Buniyyun (بُنِّيٌّ)'],
       correctAnswer: '2',
       explanation: 'Coklat dalam bahasa Arab adalah Buniyyun (بُنِّيٌّ).',
       points: 3
@@ -2373,7 +2339,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Pink" (Merah Muda)?',
-      options: ['Wardiyun (وَرْدِيٌّ)', 'Ahmaru (أَحْمَرُ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)', 'Abyadu (أَبْيَضُ)'],
+      options: ['Wardiyun (وَرْدِيٌّ)', 'Ahmaru (أَحْمَرُ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)'],
       correctAnswer: '0',
       explanation: 'Pink dalam bahasa Arab adalah Wardiyun (وَرْدِيٌّ).',
       points: 3
@@ -2381,7 +2347,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Orange" (Oranye / Jingga)?',
-      options: ['Buniyyun (بُنِّيٌّ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)', 'Asfaru (أَصْفَرُ)', 'Azroku (أَزْرَقُ)'],
+      options: ['Buniyyun (بُنِّيٌّ)', 'Burtukoliyyun (بُرْتُقَالِيٌّ)', 'Asfaru (أَصْفَرُ)'],
       correctAnswer: '1',
       explanation: 'Orange dalam bahasa Arab adalah Burtukoliyyun (بُرْتُقَالِيٌّ).',
       points: 3
@@ -2389,7 +2355,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Ungu"?',
-      options: ['Romadiyyun (رَمَادِيٌّ)', 'Wardiyun (وَرْدِيٌّ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)', 'Ahdoru (أَخْضَرُ)'],
+      options: ['Romadiyyun (رَمَادِيٌّ)', 'Wardiyun (وَرْدِيٌّ)', 'Banafsajiyyun (بَنَفْسَجِيٌّ)'],
       correctAnswer: '2',
       explanation: 'Ungu dalam bahasa Arab adalah Banafsajiyyun (بَنَفْسَجِيٌّ).',
       points: 3
@@ -2397,15 +2363,15 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Apa bahasa Arab dari warna "Abu-abu"?',
-      options: ['Abyadu (أَبْيَضُ)', 'Aswadu (أَسْوَدُ)', 'Buniyyun (بُنِّيٌّ)', 'Romadiyyun (رَمَادِيٌّ)'],
-      correctAnswer: '3',
+      options: ['Abyadu (أَبْيَضُ)', 'Aswadu (أَسْوَدُ)', 'Romadiyyun (رَمَادِيٌّ)'],
+      correctAnswer: '2',
       explanation: 'Abu-abu dalam bahasa Arab adalah Romadiyyun (رَمَادِيٌّ).',
       points: 3
     },
     {
       type: 'mcq',
       stem: 'Perhatikan kata berikut:\nأَحْمَرُ\nKata "Ahmaru" berarti warna...',
-      options: ['Merah', 'Putih', 'Kuning', 'Hijau'],
+      options: ['Merah', 'Putih', 'Kuning'],
       correctAnswer: '0',
       explanation: 'Ahmaru (أَحْمَرُ) artinya Merah.',
       points: 3
@@ -2413,7 +2379,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kata berikut:\nأَزْرَقُ\nKata "Azroku" berarti warna...',
-      options: ['Hitam', 'Biru', 'Coklat', 'Ungu'],
+      options: ['Hitam', 'Biru', 'Coklat'],
       correctAnswer: '1',
       explanation: 'Azroku (أَزْرَقُ) artinya Biru.',
       points: 3
@@ -2421,7 +2387,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kata berikut:\nأَخْضَرُ\nKata "Ahdoru" berarti warna...',
-      options: ['Orange', 'Pink', 'Hijau', 'Abu-abu'],
+      options: ['Orange', 'Pink', 'Hijau'],
       correctAnswer: '2',
       explanation: 'Ahdoru (أَخْضَرُ) artinya Hijau.',
       points: 3
@@ -2429,8 +2395,8 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Perhatikan kata berikut:\nأَصْفَرُ\nKata "Asfaru" berarti warna...',
-      options: ['Merah', 'Biru', 'Putih', 'Kuning'],
-      correctAnswer: '3',
+      options: ['Merah', 'Biru', 'Kuning'],
+      correctAnswer: '2',
       explanation: 'Asfaru (أَصْفَرُ) artinya Kuning.',
       points: 3
     },
@@ -2440,8 +2406,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
       options: [
         'Ahmaru dan Abyadu',
         'Aswadu dan Azroku',
-        'Ahdoru dan Asfaru',
-        'Buniyyun dan Wardiyun'
+        'Ahdoru dan Asfaru'
       ],
       correctAnswer: '0',
       explanation: 'Merah adalah Ahmaru (أَحْمَرُ) dan Putih adalah Abyadu (أَبْيَضُ).',
@@ -2450,7 +2415,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Daun di pohon biasanya berwarna hijau. Bahasa Arab warna hijau adalah...',
-      options: ['Asfaru', 'Ahdoru', 'Azroku', 'Ahmaru'],
+      options: ['Asfaru', 'Ahdoru', 'Azroku'],
       correctAnswer: '1',
       explanation: 'Hijau bahasa Arabnya adalah Ahdoru (أَخْضَرُ).',
       points: 3
@@ -2458,7 +2423,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Langit yang cerah pada siang hari berwarna biru. Bahasa Arab warna biru adalah...',
-      options: ['Abyadu', 'Aswadu', 'Azroku', 'Romadiyyun'],
+      options: ['Abyadu', 'Aswadu', 'Azroku'],
       correctAnswer: '2',
       explanation: 'Biru bahasa Arabnya adalah Azroku (أَزْرَقُ).',
       points: 3
@@ -2466,7 +2431,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
     {
       type: 'mcq',
       stem: 'Buah pisang yang sudah matang biasanya berwarna kuning. Bahasa Arab warna kuning adalah...',
-      options: ['Asfaru', 'Burtukoliyyun', 'Buniyyun', 'Banafsajiyyun'],
+      options: ['Asfaru', 'Burtukoliyyun', 'Buniyyun'],
       correctAnswer: '0',
       explanation: 'Kuning bahasa Arabnya adalah Asfaru (أَصْفَرُ).',
       points: 3

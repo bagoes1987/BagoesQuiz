@@ -28,11 +28,11 @@ function buildMaterialGenerationPrompt({
   questionCount = 10,
   gradeLevel = 'SD Kelas 2',
   questionMix = 'auto_mix',
-  optionCount = 4,
+  optionCount = 3,
   extraInstruction = ''
 }) {
   const count = Math.max(1, Math.min(40, Number(questionCount) || 10));
-  const optCount = [3, 4, 5].includes(Number(optionCount)) ? Number(optionCount) : 4;
+  const optCount = [3, 4, 5].includes(Number(optionCount)) ? Number(optionCount) : 3;
   const optLetters = ['A', 'B', 'C', 'D', 'E'].slice(0, optCount).join(', ');
 
   let mixInstruction = '';

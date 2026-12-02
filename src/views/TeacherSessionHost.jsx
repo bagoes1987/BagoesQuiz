@@ -427,22 +427,33 @@ export function TeacherSessionHost({ code }) {
                   }
                 }
 
+                let formattedKey = String(q.correctAnswer ?? '-');
+                if (q.type === 'mcq') {
+                  const kIdx = Number.parseInt(q.correctAnswer, 10);
+                  const letter = ['A', 'B', 'C', 'D', 'E'][kIdx] || '';
+                  if (Number.isFinite(kIdx) && q.options?.[kIdx] !== undefined) {
+                    formattedKey = `${letter}. ${q.options[kIdx]}`;
+                  }
+                } else if (q.type === 'short') {
+                  formattedKey = String(q.correctAnswer || '-').split('|')[0].trim();
+                }
+
                 return (
                   <div key={q.id} className="stack-xs">
                     <div className="row-between">
                       <span className="text-sm font-bold">
-                        Soal {qIdx + 1} ({q.type === 'essay' ? 'Esai' : 'Otomatis'}, maks {q.points} poin)
+                        Soal {qIdx + 1} ({q.type === 'essay' ? 'Esai' : q.type === 'short' ? 'Isian' : q.type === 'tf' ? 'Benar/Salah' : 'PG'}, maks {q.points} poin)
                       </span>
                       {resp ? (
                         resp.needsManualGrade ? (
                           <span className="badge badge-warn">Menunggu Koreksi Guru</span>
                         ) : resp.isCorrect ? (
                           <span className="badge badge-success">
-                            Benar ({resp.pointsAwarded} poin)
+                            Benar (+{resp.pointsAwarded} poin)
                           </span>
                         ) : (
                           <span className="badge badge-error">
-                            {resp.pointsAwarded} poin
+                            Salah ({resp.pointsAwarded} poin)
                           </span>
                         )
                       ) : (
@@ -453,12 +464,20 @@ export function TeacherSessionHost({ code }) {
                     <RichQuestionText text={q.stem} />
 
                     <div className="well stack-xs">
-                      <span className="text-xs text-muted">Jawaban siswa:</span>
-                      <p className="text-sm font-bold">{formattedAnswer}</p>
-                      {q.type === 'essay' && q.correctAnswer && (
-                        <p className="text-xs text-muted">
-                          Pedoman kunci: <strong>{q.correctAnswer}</strong>
-                        </p>
+                      <span className="text-xs text-muted">
+                        Jawaban siswa:{' '}
+                        <strong>
+                          <RichQuestionText text={formattedAnswer} inlineOnly />
+                        </strong>
+                      </span>
+                      <span className="text-xs text-muted">
+                        Kunci jawaban:{' '}
+                        <strong>
+                          <RichQuestionText text={formattedKey} inlineOnly />
+                        </strong>
+                      </span>
+                      {q.explanation && (
+                        <p className="text-xs text-muted">Pembahasan: {q.explanation}</p>
                       )}
                     </div>
 

@@ -84,7 +84,7 @@ function createBlankQuestion(type = 'mcq') {
     type: 'mcq',
     stem: '',
     imageUrl: '',
-    options: ['', '', '', ''],
+    options: ['', '', ''],
     correctAnswer: '0',
     explanation: '',
     points: 10,
@@ -125,7 +125,7 @@ export function QuizStudio({ quizId }) {
   const [genCount, setGenCount] = useState(10);
   const [genGrade, setGenGrade] = useState('SD Kelas 2');
   const [genMix, setGenMix] = useState('auto_mix');
-  const [genOptCount, setGenOptCount] = useState(4);
+  const [genOptCount, setGenOptCount] = useState(3);
   const [genNote, setGenNote] = useState('');
   const [generatingNotes, setGeneratingNotes] = useState(false);
 

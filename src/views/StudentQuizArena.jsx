@@ -856,19 +856,17 @@ export function StudentQuizArena({ token }) {
               )}
             </div>
 
-            {(!activeFeedback.isCorrect || activeQuestion.type === 'essay') && (
-              <div className="text-sm">
-                <span>
-                  {activeFeedback.isCorrect ? 'Pedoman jawaban: ' : 'Jawaban yang benar: '}
-                </span>
-                <strong>
-                  <RichQuestionText
-                    text={formatCorrectAnswerDisplay(activeQuestion, activeFeedback)}
-                    inlineOnly
-                  />
-                </strong>
-              </div>
-            )}
+            <div className="text-sm">
+              <span>
+                {activeQuestion.type === 'essay' ? 'Kunci / pedoman jawaban: ' : 'Kunci jawaban: '}
+              </span>
+              <strong>
+                <RichQuestionText
+                  text={formatCorrectAnswerDisplay(activeQuestion, activeFeedback)}
+                  inlineOnly
+                />
+              </strong>
+            </div>
 
             {activeFeedback.explanation && (
               <p className="text-sm text-muted">
