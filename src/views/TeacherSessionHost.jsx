@@ -445,6 +445,8 @@ export function TeacherSessionHost({ code }) {
                         <span className="text-xs text-muted">Beri / ubah poin manual:</span>
                         {(q.points <= 5
                           ? Array.from({ length: q.points + 1 }, (_, n) => n)
+                          : q.points === 8
+                          ? [0, 2, 4, 6, 8]
                           : [0, Math.round(q.points * 0.5), Math.round(q.points * 0.75), q.points]
                         ).map((ptVal) => (
                           <button

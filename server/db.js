@@ -69,12 +69,15 @@ export async function ensureRemoteHydrated() {
     if (!json?.result) return;
     const remote = JSON.parse(json.result);
     if (remote && typeof remote === 'object') {
-      const builtinQuizzes = store.quizzes.filter((q) =>
-        ['quiz_hadis_sd2', 'quiz_sas_hadist_sd2', 'quiz_informatika_bab2_sd2'].includes(q.id)
-      );
-      const builtinQuestions = store.questions.filter((q) =>
-        ['quiz_hadis_sd2', 'quiz_sas_hadist_sd2', 'quiz_informatika_bab2_sd2'].includes(q.quizId)
-      );
+      const builtinIds = [
+        'quiz_hadis_sd2',
+        'quiz_sas_hadist_sd2',
+        'quiz_informatika_bab2_sd2',
+        'quiz_ttq_part1_sd2',
+        'quiz_ttq_part2_sd2'
+      ];
+      const builtinQuizzes = store.quizzes.filter((q) => builtinIds.includes(q.id));
+      const builtinQuestions = store.questions.filter((q) => builtinIds.includes(q.quizId));
 
       store.settings = { ...store.settings, ...(remote.settings || {}) };
       store.quizzes = Array.isArray(remote.quizzes) ? remote.quizzes : store.quizzes;
@@ -1261,6 +1264,542 @@ if (!store.quizzes.some((q) => q.id === INFORMATIKA_BAB2_ID)) {
       type: q.type,
       stem: q.stem,
       imageUrl: q.imageUrl || '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
+
+const TTQ_PART1_ID = 'quiz_ttq_part1_sd2';
+if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
+  const now = new Date(Date.now() + 3000).toISOString();
+  store.quizzes.unshift({
+    id: TTQ_PART1_ID,
+    title: 'Soal TTQ Part 1',
+    subject: 'TTQ (Tahsin & Tahfidz Al-Quran)',
+    grade: 'Kelas 2 SD',
+    description:
+      'SAS Ganjil TTQ Part 1 (20 Pilihan Ganda & 5 Esai): Makhorijul Huruf, Harokat Tunggal, Menyambung Huruf Hijaiyah, dan Surat An-Naas.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const ttqPart1Questions = [
+    // --- Kisi 1: Huruf Hijaiyah, Makhorijul Huruf & Harokat (1-12) ---
+    {
+      type: 'mcq',
+      stem: 'Apa arti dari makhorijul huruf?',
+      options: [
+        'Tempat-tempat keluarnya huruf hijaiyah saat diucapkan',
+        'Tanda baca panjang dan pendek dalam Al-Quran',
+        'Jumlah seluruh ayat dalam surat pendek',
+        'Cara menulis huruf Latin yang benar'
+      ],
+      correctAnswer: '0',
+      explanation: 'Sesuai catatan, makhorijul huruf adalah tempat-tempat keluarnya huruf hijaiyah saat diucapkan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Huruf hijaiyah yang keluar dari rongga mulut dan rongga tenggorokan adalah...',
+      options: ['ب ، م ، و ، ف', 'اَ ، يِ ، وُ', 'ق ، ك', 'ح ، ع'],
+      correctAnswer: '1',
+      explanation: 'Huruf mad (اَ ، يِ ، وُ) keluar dari rongga mulut dan rongga tenggorokan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Empat huruf hijaiyah yang tempat keluarnya di bibir adalah...',
+      options: ['ب ، م ، و ، ف', 'ت ، ث ، ج ، ح', 'ق ، ك ، ل ، ن', 'خ ، غ ، هـ ، ء'],
+      correctAnswer: '0',
+      explanation: 'Huruf yang keluar dari bibir adalah Ba (ب), Mim (م), Wawu (و), dan Fa (ف).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Huruf hijaiyah yang keluar dari pangkal tenggorokan adalah...',
+      options: ['ح dan ع', 'خ dan غ', 'هـ dan ء', 'ج dan ش'],
+      correctAnswer: '2',
+      explanation: 'Dari pangkal tenggorokan keluar huruf Ha (هـ) dan Hamzah (ء).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Huruf ح (ha) dan ع (ain) tempat keluarnya berada di...',
+      options: ['Bibir', 'Pangkal lidah', 'Tengah tenggorokan', 'Ujung lidah'],
+      correctAnswer: '2',
+      explanation: 'Huruf ح dan ع keluar dari tengah tenggorokan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Huruf hijaiyah yang keluar dari ujung tenggorokan adalah...',
+      options: ['هـ dan ء', 'ح dan ع', 'خ dan غ', 'ب dan م'],
+      correctAnswer: '2',
+      explanation: 'Huruf Kha (خ) dan Ghain (غ) keluar dari ujung tenggorokan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bunyi dengung (اَلْغُنَّةُ / ghunnah) tempat keluarnya berasal dari...',
+      options: ['Rongga hidung', 'Tengah lidah', 'Sisi lidah', 'Pangkal tenggorokan'],
+      correctAnswer: '0',
+      explanation: 'Al-ghunnah atau bunyi dengung keluar dari rongga hidung.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tanda harokat fathah ( ـَ ) menghasilkan bunyi vokal...',
+      options: ['i', 'u', 'a', 'an'],
+      correctAnswer: '2',
+      explanation: 'Harokat fathah (garis miring di atas huruf) berbunyi a.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Harokat yang berbunyi "i" dan diletakkan di bawah huruf disebut...',
+      options: ['Fathah', 'Kasroh', 'Dhommah', 'Dhommatain'],
+      correctAnswer: '1',
+      explanation: 'Kasroh ( ـِ ) berbunyi i, sedangkan dhommah ( ـُ ) berbunyi u.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Harokat dhommah ( ـُ ) berbunyi "u". Jika ditulis berharokat dhommatain ( ـٌ ), maka bunyinya menjadi...',
+      options: ['an', 'in', 'un', 'u'],
+      correctAnswer: '2',
+      explanation: 'Fathatain berbunyi an, kasrohtain berbunyi in, dan dhommatain berbunyi un.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan huruf terpisah berikut:\nرَ - فَ - عَ\nJika disambung, penulisan yang benar adalah...',
+      options: ['رَفَعَ', 'رَفَغَ', 'زَفَعَ', 'دَفَعَ'],
+      correctAnswer: '0',
+      explanation: 'Huruf Ra tidak bisa menyambung ke kiri, sedangkan Fa dan Ain bersambung menjadi رَفَعَ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan huruf terpisah berikut:\nخَ - لَ - قَ\nJika disambung, kata tersebut dibaca...',
+      options: ['Rafa a', 'Khalaqa', 'Alafa', 'Fataha'],
+      correctAnswer: '1',
+      explanation: 'خَ - لَ - قَ disambung menjadi خَلَقَ dan dibaca Khalaqa.',
+      points: 3
+    },
+
+    // --- Kisi 2: Surat-surat Pendek (Surat An-Naas & Pengantar Al-'Adiyat) (13-20) ---
+    {
+      type: 'mcq',
+      stem: 'Perhatikan ayat ke-1 Surat An-Naas berikut:\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ\nBacaan ayat di atas adalah...',
+      options: [
+        'Malikin naas',
+        'Ilaahin naas',
+        'Qul a uudzu birabbin naas',
+        'Minal jinnati wan naas'
+      ],
+      correctAnswer: '2',
+      explanation: 'Ayat pertama Surat An-Naas berbunyi Qul a uudzu birabbin naas.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan ayat setelah "قُلْ أَعُوذُ بِرَبِّ النَّاسِ" dalam Surat An-Naas adalah...',
+      options: [
+        'مَلِكِ النَّاسِ',
+        'إِلٰهِ النَّاسِ',
+        'مِنَ الْجِنَّةِ وَالنَّاسِ',
+        'الَّذِي يُوَسْوِسُ'
+      ],
+      correctAnswer: '0',
+      explanation: 'Ayat ke-2 Surat An-Naas adalah مَلِكِ النَّاسِ (Malikin naas).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bunyi ayat ke-3 Surat An-Naas:\nإِلٰهِ النَّاسِ\nAyat tersebut dibaca...',
+      options: ['Malikin naas', 'Ilaahin naas', 'Birabbin naas', 'Khannaas'],
+      correctAnswer: '1',
+      explanation: 'إِلٰهِ النَّاسِ dibaca Ilaahin naas.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan potongan ayat Surat An-Naas berikut:\nمِنْ شَرِّ الْوَسْوَاسِ ...',
+      options: ['النَّاسِ', 'صُدُورِ النَّاسِ', 'الْخَنَّاسِ', 'الْجِنَّةِ'],
+      correctAnswer: '2',
+      explanation: 'Ayat ke-4 Surat An-Naas berbunyi مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Surat An-Naas terdiri atas berapa ayat?',
+      options: ['4 ayat', '5 ayat', '6 ayat', '7 ayat'],
+      correctAnswer: '2',
+      explanation: 'Surat An-Naas terdiri atas 6 ayat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kata "النَّاسِ" (An-Naas) artinya...',
+      options: ['Malaikat', 'Manusia', 'Langit', 'Kuda perang'],
+      correctAnswer: '1',
+      explanation: 'An-Naas artinya manusia.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan ayat ke-1 Surat Al-Adiyat berikut:\nوَالْعَادِيَاتِ ضَبْحًا\nBacaan ayat di atas adalah...',
+      options: [
+        'Fal muuriyaati qadhan',
+        'Fal mughiiraati shubhan',
+        'Wal aadiyaati dhabhan',
+        'Fa atsarna bihi naq an'
+      ],
+      correctAnswer: '2',
+      explanation: 'Ayat pertama Surat Al-Adiyat berbunyi Wal aadiyaati dhabhan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan ayat Surat Al-Adiyat setelah "وَالْعَادِيَاتِ ضَبْحًا" adalah...',
+      options: [
+        'فَالْمُورِيَاتِ قَدْحًا',
+        'فَالْمُغِيرَاتِ صُبْحًا',
+        'فَأَثَرْنَ بِهِ نَقْعًا',
+        'فَوَسَطْنَ بِهِ جَمْعًا'
+      ],
+      correctAnswer: '0',
+      explanation: 'Ayat ke-2 Surat Al-Adiyat berbunyi فَالْمُورِيَاتِ قَدْحًا (Fal muuriyaati qadhan).',
+      points: 3
+    },
+
+    // --- 5 Soal Esai Part 1 (21-25) ---
+    {
+      type: 'essay',
+      stem: 'Apa yang dimaksud dengan makhorijul huruf?',
+      options: [],
+      correctAnswer: 'Tempat-tempat keluarnya huruf hijaiyah saat diucapkan.',
+      explanation: 'Makhorijul huruf adalah tempat keluarnya bunyi huruf hijaiyah ketika dilafalkan.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 4 huruf hijaiyah yang tempat keluarnya di bibir!',
+      options: [],
+      correctAnswer: 'ب (Ba), م (Mim), و (Wawu), dan ف (Fa).',
+      explanation: 'Keempat huruf bibir tersebut adalah Ba, Mim, Wawu, dan Fa.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan nama 3 harokat tunggal beserta bunyi vokalnya masing-masing!',
+      options: [],
+      correctAnswer: '1. Fathah bunyinya a, 2. Kasroh bunyinya i, 3. Dhommah bunyinya u.',
+      explanation: 'Tiga harokat tunggal yaitu fathah (a), kasroh (i), dan dhommah (u).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sambungkan huruf-huruf berikut menjadi kata bersambung atau tuliskan cara bacanya:\n1. رَ - فَ - عَ\n2. خَ - لَ - قَ',
+      options: [],
+      correctAnswer: '1. رَفَعَ (Rafa a), 2. خَلَقَ (Khalaqa).',
+      explanation: 'Huruf terpisah tersebut disambung menjadi رَفَعَ dan خَلَقَ.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bunyi bacaan latin ayat ke-1 sampai ayat ke-3 Surat An-Naas!',
+      options: [],
+      correctAnswer: '1. Qul a uudzu birabbin naas, 2. Malikin naas, 3. Ilaahin naas.',
+      explanation: 'Tiga ayat pertama Surat An-Naas adalah Qul a uudzu birabbin naas, Malikin naas, dan Ilaahin naas.',
+      points: 8
+    }
+  ];
+
+  ttqPart1Questions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_ttq1_${idx + 1}`,
+      quizId: TTQ_PART1_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
+
+const TTQ_PART2_ID = 'quiz_ttq_part2_sd2';
+if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
+  const now = new Date(Date.now() + 4000).toISOString();
+  store.quizzes.unshift({
+    id: TTQ_PART2_ID,
+    title: 'Soal TTQ Part 2',
+    subject: 'TTQ (Tahsin & Tahfidz Al-Quran)',
+    grade: 'Kelas 2 SD',
+    description:
+      'SAS Ganjil TTQ Part 2 (20 Pilihan Ganda & 5 Esai): Makhorijul Huruf Lidah, Harokat Tanwin/Sukun/Mad, serta Surat Al-Adiyat & An-Naas.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const ttqPart2Questions = [
+    // --- Kisi 1: Makhorijul Huruf Lidah, Tanwin, Sukun & Bacaan (1-12) ---
+    {
+      type: 'mcq',
+      stem: 'Huruf hijaiyah yang keluar dari pangkal lidah adalah...',
+      options: ['ق dan ك', 'ج dan ش', 'ض dan ل', 'ب dan م'],
+      correctAnswer: '0',
+      explanation: 'Dari pangkal lidah keluar huruf Qaf (ق) dan Kaf (ك).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tiga huruf hijaiyah yang keluar dari tengah lidah adalah...',
+      options: ['ق ، ك ، ل', 'ج ، ش ، ي', 'ب ، م ، ف', 'ح ، ع ، غ'],
+      correctAnswer: '1',
+      explanation: 'Huruf yang keluar dari tengah lidah adalah Jim (ج), Syin (ش), dan Ya (ي).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Huruf ض (Dhad) keluar dari bagian lidah mana?',
+      options: ['Pangkal lidah', 'Tengah lidah', 'Sisi lidah', 'Ujung lidah'],
+      correctAnswer: '2',
+      explanation: 'Sesuai catatan makhorijul huruf, huruf ض keluar dari sisi lidah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Huruf hijaiyah yang keluar dari ujung sisi lidah adalah...',
+      options: ['ل (Lam)', 'ض (Dhad)', 'ق (Qaf)', 'م (Mim)'],
+      correctAnswer: '0',
+      explanation: 'Huruf Lam (ل) keluar dari ujung sisi lidah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Huruf ن (Nun) pada catatan makhorijul huruf keluar dari...',
+      options: ['Pangkal lidah', 'Ujung lidah', 'Bibir', 'Tengah tenggorokan'],
+      correctAnswer: '1',
+      explanation: 'Huruf Nun (ن) keluar dari ujung lidah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata dari catatan berikut:\nعَمَلًا\nKata berharokat fathatain tersebut dibaca...',
+      options: ['Amalun', 'Amalin', 'Amalan', 'Amala'],
+      correctAnswer: '2',
+      explanation: 'Akhiran ـًا adalah fathatain yang berbunyi an, sehingga dibaca Amalan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata dari catatan berikut:\nلَهَبٍ\nKata berharokat kasrohtain tersebut dibaca...',
+      options: ['Lahaban', 'Lahabun', 'Lahabi', 'Lahabin'],
+      correctAnswer: '3',
+      explanation: 'Akhiran ـٍ adalah kasrohtain yang berbunyi in, sehingga dibaca Lahabin.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata dari catatan berikut:\nرُسُلٌ\nKata berharokat dhommatain tersebut dibaca...',
+      options: ['Rusulun', 'Rusulan', 'Rusulin', 'Rasulun'],
+      correctAnswer: '0',
+      explanation: 'رُسُلٌ berharokat dhommah, dhommah, dhommatain sehingga dibaca Rusulun.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Manakah kata di bawah ini yang menggunakan harokat fathatain (bunyi "an")?',
+      options: ['نَفَرٌ', 'عَلَقٍ', 'حَسَنًا', 'جُدُدٌ'],
+      correctAnswer: '2',
+      explanation: 'Kata حَسَنًا (Hasanan) diakhiri harokat fathatain yang berbunyi an.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata berharokat sukun dari catatan berikut:\nسَوْفَ - كَيْدَ\nKedua kata tersebut dibaca...',
+      options: [
+        'Saufa - Kaida',
+        'Saufun - Kaidin',
+        'Sifa - Kuda',
+        'Qala - Na am'
+      ],
+      correctAnswer: '0',
+      explanation: 'Wawu sukun pada سَوْفَ dibaca saufa, dan ya sukun pada كَيْدَ dibaca kaida.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan bacaan berikut:\nقَالَ نَعَمْ\nBacaan dua kata di atas adalah...',
+      options: ['Qaala na am', 'Qaluu na am', 'Qaala minhum', 'Qaala lahum'],
+      correctAnswer: '0',
+      explanation: 'قَالَ نَعَمْ dibaca Qaala na am (dengan huruf mim sukun di akhir).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan kata berharokat panjang berikut:\nعَالِمُونَ\nBacaan kata di atas adalah...',
+      options: ['Alimun', 'Aalimuuna', 'Saalimuuna', 'Faajiriina'],
+      correctAnswer: '1',
+      explanation: 'عَالِمُونَ memiliki mad alif dan wawu sukun sehingga dibaca Aalimuuna.',
+      points: 3
+    },
+
+    // --- Kisi 2: Surat-surat Pendek (Surat Al-Adiyat & An-Naas) (13-20) ---
+    {
+      type: 'mcq',
+      stem: 'Perhatikan ayat ke-3 Surat Al-Adiyat berikut:\nفَالْمُغِيرَاتِ صُبْحًا\nBacaan ayat di atas adalah...',
+      options: [
+        'Fal muuriyaati qadhan',
+        'Fal mughiiraati shubhan',
+        'Fa atsarna bihi naq an',
+        'Fa wasathna bihi jam an'
+      ],
+      correctAnswer: '1',
+      explanation: 'Ayat ke-3 Surat Al-Adiyat berbunyi Fal mughiiraati shubhan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan ayat ke-4 Surat Al-Adiyat berikut adalah:\nفَأَثَرْنَ بِهِ ...',
+      options: ['ضَبْحًا', 'قَدْحًا', 'نَقْعًا', 'جَمْعًا'],
+      correctAnswer: '2',
+      explanation: 'Ayat ke-4 Surat Al-Adiyat berbunyi فَأَثَرْنَ بِهِ نَقْعًا (Fa atsarna bihi naq an).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bunyi bacaan ayat ke-5 Surat Al-Adiyat:\nفَوَسَطْنَ بِهِ جَمْعًا\nAyat tersebut dibaca...',
+      options: [
+        'Fa wasathna bihi jam an',
+        'Fa atsarna bihi naq an',
+        'Wal aadiyaati dhabhan',
+        'Innal insaana lirabbihi lakanuud'
+      ],
+      correctAnswer: '0',
+      explanation: 'فَوَسَطْنَ بِهِ جَمْعًا dibaca Fa wasathna bihi jam an.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan ayat ke-6 Surat Al-Adiyat berikut adalah:\nإِنَّ الْإِنْسَانَ لِرَبِّهِ ...',
+      options: ['لَكَنُودٌ', 'لَشَهِيدٌ', 'لَشَدِيدٌ', 'خَبِيرٌ'],
+      correctAnswer: '0',
+      explanation: 'Ayat ke-6 Surat Al-Adiyat berbunyi إِنَّ الْإِنْسَانَ لِرَبِّهِ لَكَنُودٌ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan bacaan berikut:\nبِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\nKalimat mulia di atas disebut bacaan...',
+      options: ['Hamdalah', 'Basmalah', 'Takbir', 'Tasbih'],
+      correctAnswer: '1',
+      explanation: 'Bismillaahirrahmaanirrahiim adalah bacaan Basmalah yang dibaca sebelum memulai surat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Ayat ke-5 Surat An-Naas berbunyi:\nالَّذِي يُوَسْوِسُ فِي صُدُورِ ...',
+      options: ['الْخَنَّاسِ', 'النَّاسِ', 'الْجِنَّةِ', 'مَلِكِ'],
+      correctAnswer: '1',
+      explanation: 'Ayat ke-5 Surat An-Naas berbunyi الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Ayat ke-6 (ayat terakhir) dari Surat An-Naas adalah...',
+      options: [
+        'مَلِكِ النَّاسِ',
+        'إِلٰهِ النَّاسِ',
+        'مِنَ الْجِنَّةِ وَالنَّاسِ',
+        'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ'
+      ],
+      correctAnswer: '2',
+      explanation: 'Surat An-Naas ditutup dengan ayat ke-6: مِنَ الْجِنَّةِ وَالنَّاسِ.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bunyi bacaan latin dari ayat "مِنَ الْجِنَّةِ وَالنَّاسِ" adalah...',
+      options: [
+        'Minal jinnati wan naas',
+        'Min syarril waswaasil khannaas',
+        'Alladzii yuwaswisu fii shuduurin naas',
+        'Qul a uudzu birabbin naas'
+      ],
+      correctAnswer: '0',
+      explanation: 'مِنَ الْجِنَّةِ وَالنَّاسِ dibaca Minal jinnati wan naas.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai Part 2 (21-25) ---
+    {
+      type: 'essay',
+      stem: 'Sebutkan huruf hijaiyah yang keluar dari:\n1. Pangkal lidah\n2. Tengah lidah',
+      options: [],
+      correctAnswer: '1. Pangkal lidah: ق dan ك. 2. Tengah lidah: ج ، ش ، ي.',
+      explanation: 'Pangkal lidah menghasilkan huruf Qaf dan Kaf; tengah lidah menghasilkan Jim, Syin, dan Ya.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 macam harokat tanwin beserta bunyinya masing-masing!',
+      options: [],
+      correctAnswer: '1. Fathatain bunyinya an, 2. Kasrohtain bunyinya in, 3. Dhommatain bunyinya un.',
+      explanation: 'Tiga harokat tanwin adalah fathatain (an), kasrohtain (in), dan dhommatain (un).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan cara membaca kata-kata bertanwin berikut dengan huruf Latin:\n1. رُسُلٌ\n2. حَسَنًا\n3. لَهَبٍ',
+      options: [],
+      correctAnswer: '1. Rusulun, 2. Hasanan, 3. Lahabin.',
+      explanation: 'Dhommatain dibaca un, fathatain dibaca an, dan kasrohtain dibaca in.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bunyi bacaan latin ayat ke-1 sampai ayat ke-3 Surat Al-Adiyat!',
+      options: [],
+      correctAnswer: '1. Wal aadiyaati dhabhan, 2. Fal muuriyaati qadhan, 3. Fal mughiiraati shubhan.',
+      explanation: 'Tiga ayat pertama Surat Al-Adiyat: Wal aadiyaati dhabhan, Fal muuriyaati qadhan, Fal mughiiraati shubhan.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Lengkapilah bunyi bacaan ayat Surat An-Naas berikut dengan huruf Latin:\n1. Min syarril waswaasil ...\n2. Minal jinnati ...',
+      options: [],
+      correctAnswer: '1. Khannaas (Min syarril waswaasil khannaas), 2. Wan naas (Minal jinnati wan naas).',
+      explanation: 'Lanjutan ayat ke-4 adalah khannaas dan lanjutan ayat ke-6 adalah wan naas.',
+      points: 8
+    }
+  ];
+
+  ttqPart2Questions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_ttq2_${idx + 1}`,
+      quizId: TTQ_PART2_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
