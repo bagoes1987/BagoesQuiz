@@ -456,3 +456,458 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
 
   saveStore();
 }
+
+const SAS_HADIST_ID = 'quiz_sas_hadist_sd2';
+if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
+  const now = new Date(Date.now() + 1000).toISOString();
+  store.quizzes.unshift({
+    id: SAS_HADIST_ID,
+    title: 'Soal Hadist',
+    subject: 'Hadist',
+    grade: 'Kelas 2 SD',
+    description:
+      'Sumatif Akhir Semester (SAS) Ganjil Kelas 2 SD: 30 Pilihan Ganda & 10 Esai (Hadits Orang Paling Mulia, Silaturahim, dan Memutus Tali Silaturahim).',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const sasQuestions = [
+    // --- Hadis 1: Orang Paling Mulia (1-10) ---
+    {
+      type: 'mcq',
+      stem: 'Hadis "Akramun naasi atqahum" menjelaskan tentang...',
+      options: ['Orang paling mulia', 'Memutus silaturahim', 'Adab makan', 'Menjaga kebersihan'],
+      correctAnswer: '0',
+      explanation: 'Hadis Akramun naasi atqahum menjelaskan tentang orang yang paling mulia di sisi Allah.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafadz berikut:\nأَكْرَمُ النَّاسِ أَتْقَاهُمْ\nBacaan lafadz di atas adalah...',
+      options: [
+        'Ittaqullaha wa shilu arhaamakum',
+        "Laa yadkhulul jannata qaati'u rahim",
+        'Akramun naasi atqahum',
+        'Bismillahirrahmanirrahim'
+      ],
+      correctAnswer: '2',
+      explanation: 'Lafadz أَكْرَمُ النَّاسِ أَتْقَاهُمْ dibaca Akramun naasi atqahum.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tulisan Arab dari "Akramun naasi atqahum" adalah...',
+      options: [
+        'لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ',
+        'أَكْرَمُ النَّاسِ أَتْقَاهُمْ',
+        'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ',
+        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
+      ],
+      correctAnswer: '1',
+      explanation: 'Tulisan Arab Akramun naasi atqahum adalah أَكْرَمُ النَّاسِ أَتْقَاهُمْ.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan hadis "Akramun naasi ..." adalah...',
+      options: ['arhaamakum', "qaati'u rahim", 'ittaqullaha', 'atqahum'],
+      correctAnswer: '3',
+      explanation: 'Bunyi lengkapnya adalah Akramun naasi atqahum.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "akramun" adalah...',
+      options: ['Paling mulia', 'Paling kuat', 'Paling pintar', 'Paling kaya'],
+      correctAnswer: '0',
+      explanation: 'Kata akramun artinya paling mulia.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "an-naas" adalah...',
+      options: ['Surga', 'Manusia', 'Saudara', 'Pohon'],
+      correctAnswer: '1',
+      explanation: 'Kata an-naas artinya manusia atau orang-orang.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti hadis "Akramun naasi atqahum" adalah...',
+      options: [
+        'Bertakwalah kepada Allah dan sambunglah tali silaturahim',
+        'Tidak akan masuk surga orang yang memutus tali silaturahim',
+        'Orang yang paling mulia adalah orang yang paling bertakwa',
+        'Kebersihan sebagian dari iman'
+      ],
+      correctAnswer: '2',
+      explanation: 'Akramun naasi atqahum artinya Orang yang paling mulia adalah orang yang paling bertakwa.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Hadis tentang orang paling mulia diriwayatkan oleh...',
+      options: ['HR. Bukhari', 'HR. Ibnu Asakir', 'HR. Tirmidzi', 'HR. Abu Dawud'],
+      correctAnswer: '0',
+      explanation: 'Hadis tentang orang paling mulia diriwayatkan oleh HR. Bukhari.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Menurut hadis, seseorang menjadi mulia di sisi Allah karena...',
+      options: ['Hartanya banyak', 'Wajahnya cantik atau tampan', 'Takwanya', 'Rumahnya besar'],
+      correctAnswer: '2',
+      explanation: 'Allah menilai kemuliaan manusia dari ketakwaannya.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh perbuatan orang yang bertakwa adalah...',
+      options: [
+        'Malas salat',
+        'Suka berbohong',
+        'Membantah orang tua',
+        'Rajin salat dan berbakti kepada orang tua'
+      ],
+      correctAnswer: '3',
+      explanation: 'Rajin salat dan berbakti kepada orang tua adalah ciri anak yang bertakwa.',
+      points: 2
+    },
+
+    // --- Hadis 2: Silaturahim (11-20) ---
+    {
+      type: 'mcq',
+      stem: 'Hadis "Ittaqullaha wa shilu arhaamakum" menjelaskan tentang...',
+      options: ['Orang paling mulia', 'Silaturahim', 'Memutus silaturahim', 'Adab tidur'],
+      correctAnswer: '1',
+      explanation: 'Hadis tersebut memerintahkan kita untuk bertakwa dan menyambung silaturahim.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafadz berikut:\nاِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ\nBacaan lafadz di atas adalah...',
+      options: [
+        'Ittaqullaha wa shilu arhaamakum',
+        'Akramun naasi atqahum',
+        "Laa yadkhulul jannata qaati'u rahim",
+        'Alhamdulillahi rabbil alamin'
+      ],
+      correctAnswer: '0',
+      explanation: 'Lafadz اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ dibaca Ittaqullaha wa shilu arhaamakum.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tulisan Arab dari "Ittaqullaha wa shilu arhaamakum" adalah...',
+      options: [
+        'أَكْرَمُ النَّاسِ أَتْقَاهُمْ',
+        'لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ',
+        'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ',
+        'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ'
+      ],
+      correctAnswer: '3',
+      explanation: 'Tulisan Arab Ittaqullaha wa shilu arhaamakum adalah اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan hadis "Ittaqullaha wa shilu ..." adalah...',
+      options: ['atqahum', 'al-jannata', 'arhaamakum', "qaati'u"],
+      correctAnswer: '2',
+      explanation: 'Bunyi lengkapnya adalah Ittaqullaha wa shilu arhaamakum.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "Ittaqullaha" adalah...',
+      options: [
+        'Sambunglah silaturahim',
+        'Bertakwalah kepada Allah',
+        'Masuklah ke surga',
+        'Makanlah dengan tangan kanan'
+      ],
+      correctAnswer: '1',
+      explanation: 'Ittaqullaha artinya Bertakwalah kepada Allah.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti "wa shilu arhaamakum" adalah...',
+      options: [
+        'Dan orang yang paling bertakwa',
+        'Tidak akan masuk surga',
+        'Dan belajarlah dengan rajin',
+        'Dan sambunglah tali silaturahim'
+      ],
+      correctAnswer: '3',
+      explanation: 'Wa shilu arhaamakum artinya dan sambunglah tali silaturahim.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti hadis "Ittaqullaha wa shilu arhaamakum" adalah...',
+      options: [
+        'Bertakwalah kepada Allah dan sambunglah tali silaturahim',
+        'Orang yang paling mulia adalah orang yang paling bertakwa',
+        'Tidak akan masuk surga orang yang memutus tali silaturahim',
+        'Senyum kepada saudaramu adalah sedekah'
+      ],
+      correctAnswer: '0',
+      explanation: 'Arti lengkapnya adalah Bertakwalah kepada Allah dan sambunglah tali silaturahim.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Hadis tentang silaturahim diriwayatkan oleh...',
+      options: ['HR. Bukhari', 'HR. Muslim', 'HR. Ibnu Asakir', 'HR. Tirmidzi'],
+      correctAnswer: '2',
+      explanation: 'Hadis Ittaqullaha wa shilu arhaamakum diriwayatkan oleh HR. Ibnu Asakir.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Silaturahim artinya...',
+      options: [
+        'Memutus persaudaraan',
+        'Menyambung tali persaudaraan',
+        'Bermain bersama',
+        'Belajar bersama'
+      ],
+      correctAnswer: '1',
+      explanation: 'Silaturahim berarti menyambung tali kasih sayang dan persaudaraan.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat Hari Raya, Ani berkunjung ke rumah kakek dan nenek. Perbuatan Ani termasuk...',
+      options: [
+        'Menyambung silaturahim',
+        'Memutus silaturahim',
+        'Bermusuhan',
+        'Menyombongkan diri'
+      ],
+      correctAnswer: '0',
+      explanation: 'Mengunjungi kakek dan nenek termasuk perbuatan menyambung silaturahim.',
+      points: 2
+    },
+
+    // --- Hadis 3: Memutus Tali Silaturahim (21-30) ---
+    {
+      type: 'mcq',
+      stem: 'Hadis "Laa yadkhulul jannata qaati\'u rahim" menjelaskan tentang...',
+      options: [
+        'Orang paling mulia',
+        'Adab belajar',
+        'Menyambung silaturahim',
+        'Memutus silaturahim'
+      ],
+      correctAnswer: '3',
+      explanation: 'Hadis ini menjelaskan larangan dan bahaya memutus tali silaturahim.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafadz berikut:\nلَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ\nBacaan lafadz di atas adalah...',
+      options: [
+        'Akramun naasi atqahum',
+        "Laa yadkhulul jannata qaati'u rahim",
+        'Ittaqullaha wa shilu arhaamakum',
+        'Subhanallahi wa bihamdihi'
+      ],
+      correctAnswer: '1',
+      explanation: "Lafadz لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ dibaca Laa yadkhulul jannata qaati'u rahim.",
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tulisan Arab dari "Laa yadkhulul jannata qaati\'u rahim" adalah...',
+      options: [
+        'اِتَّقُوا اللّٰهَ وَصِلُوْا أَرْحَامَكُمْ',
+        'أَكْرَمُ النَّاسِ أَتْقَاهُمْ',
+        'لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ',
+        'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ'
+      ],
+      correctAnswer: '2',
+      explanation: 'Tulisan Arabnya adalah لَا يَدْخُلُ الْجَنَّةَ قَاطِعُ رَحِمٍ.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Lanjutan hadis "Laa yadkhulul jannata ..." adalah...',
+      options: ["qaati'u rahim", 'atqahum', 'arhaamakum', 'ittaqullaha'],
+      correctAnswer: '0',
+      explanation: "Bunyi lengkapnya adalah Laa yadkhulul jannata qaati'u rahim.",
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "al-jannata" adalah...',
+      options: ['Neraka', 'Masjid', 'Rumah', 'Surga'],
+      correctAnswer: '3',
+      explanation: 'Al-jannata artinya surga.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti "qaati\'u rahim" adalah...',
+      options: [
+        'Orang yang paling bertakwa',
+        'Orang yang memutus tali silaturahim',
+        'Orang yang menyambung silaturahim',
+        'Orang yang rajin salat'
+      ],
+      correctAnswer: '1',
+      explanation: "Qaati'u rahim artinya orang yang memutus tali silaturahim.",
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti hadis "Laa yadkhulul jannata qaati\'u rahim" adalah...',
+      options: [
+        'Orang yang paling mulia adalah orang yang paling bertakwa',
+        'Bertakwalah kepada Allah dan sambunglah tali silaturahim',
+        'Tidak akan masuk surga orang yang memutus tali silaturahim',
+        'Surga di bawah telapak kaki ibu'
+      ],
+      correctAnswer: '2',
+      explanation: 'Artinya Tidak akan masuk surga orang yang memutus tali silaturahim.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Hadis tentang memutus tali silaturahim diriwayatkan oleh...',
+      options: ['HR. Bukhari dan Muslim', 'HR. Ibnu Asakir', 'HR. Abu Dawud', 'HR. Tirmidzi'],
+      correctAnswer: '0',
+      explanation: 'Hadis memutus tali silaturahim diriwayatkan oleh HR. Bukhari dan Muslim.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh perbuatan memutus tali silaturahim adalah...',
+      options: [
+        'Menjenguk saudara yang sakit',
+        'Mengucapkan salam saat bertemu',
+        'Saling memaafkan',
+        'Tidak mau menyapa saudara karena marah'
+      ],
+      correctAnswer: '3',
+      explanation: 'Mendiamkan dan tidak mau menyapa saudara karena marah dapat memutus silaturahim.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Doni bertengkar dengan sepupunya. Agar tidak memutus silaturahim, sebaiknya Doni...',
+      options: [
+        'Diam dan tidak mau bertemu lagi',
+        'Segera meminta maaf dan berbaikan',
+        'Membalas dengan marah',
+        'Menceritakan keburukan sepupunya'
+      ],
+      correctAnswer: '1',
+      explanation: 'Meminta maaf dan segera berbaikan menjaga tali silaturahim tetap utuh.',
+      points: 2
+    },
+
+    // --- Bagian B: 10 Soal Esai (31-40) ---
+    {
+      type: 'essay',
+      stem: 'Tuliskan bacaan latin hadis tentang orang paling mulia!',
+      options: [],
+      correctAnswer: 'Akramun naasi atqahum',
+      explanation: 'Bacaan latinnya: Akramun naasi atqahum.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Apa arti hadis "Akramun naasi atqahum"?',
+      options: [],
+      correctAnswer: 'Orang yang paling mulia adalah orang yang paling bertakwa.',
+      explanation: 'Artinya: Orang yang paling mulia adalah orang yang paling bertakwa.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 contoh perbuatan orang yang bertakwa!',
+      options: [],
+      correctAnswer: 'Rajin salat, mengaji, berkata jujur, atau berbakti kepada orang tua.',
+      explanation: 'Contohnya rajin salat, berdoa, jujur, dan patuh kepada orang tua.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bacaan latin hadis tentang silaturahim!',
+      options: [],
+      correctAnswer: 'Ittaqullaha wa shilu arhaamakum',
+      explanation: 'Bacaan latinnya: Ittaqullaha wa shilu arhaamakum.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Apa arti hadis "Ittaqullaha wa shilu arhaamakum"?',
+      options: [],
+      correctAnswer: 'Bertakwalah kepada Allah dan sambunglah tali silaturahim.',
+      explanation: 'Artinya: Bertakwalah kepada Allah dan sambunglah tali silaturahim.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 cara menyambung tali silaturahim!',
+      options: [],
+      correctAnswer: 'Mengunjungi kakek dan nenek, mengucapkan salam, menjenguk kerabat, atau saling memaafkan.',
+      explanation: 'Bisa dengan berkunjung ke rumah saudara, menyapa ramah, dan saling memaafkan.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bacaan latin hadis tentang memutus tali silaturahim!',
+      options: [],
+      correctAnswer: "Laa yadkhulul jannata qaati'u rahim",
+      explanation: "Bacaan latinnya: Laa yadkhulul jannata qaati'u rahim.",
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Apa arti hadis "Laa yadkhulul jannata qaati\'u rahim"?',
+      options: [],
+      correctAnswer: 'Tidak akan masuk surga orang yang memutus tali silaturahim.',
+      explanation: 'Artinya: Tidak akan masuk surga orang yang memutus tali silaturahim.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Mengapa kita tidak boleh memutus tali silaturahim?',
+      options: [],
+      correctAnswer: 'Karena orang yang memutus tali silaturahim tidak akan masuk surga dan dibenci Allah.',
+      explanation: 'Sesuai hadis Nabi, orang yang memutus tali silaturahim tidak akan masuk surga.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Apa yang sebaiknya kamu lakukan jika bertengkar dengan teman atau saudara?',
+      options: [],
+      correctAnswer: 'Segera meminta maaf, saling memaafkan, dan berbaikan kembali.',
+      explanation: 'Segera meminta maaf dan berbaikan agar silaturahim tetap terjaga.',
+      points: 4
+    }
+  ];
+
+  sasQuestions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_sas_hadist_${idx + 1}`,
+      quizId: SAS_HADIST_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}

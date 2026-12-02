@@ -433,12 +433,20 @@ export function TeacherSessionHost({ code }) {
                     <div className="well stack-xs">
                       <span className="text-xs text-muted">Jawaban siswa:</span>
                       <p className="text-sm font-bold">{formattedAnswer}</p>
+                      {q.type === 'essay' && q.correctAnswer && (
+                        <p className="text-xs text-muted">
+                          Pedoman kunci: <strong>{q.correctAnswer}</strong>
+                        </p>
+                      )}
                     </div>
 
                     {resp && (
                       <div className="row-wrap">
                         <span className="text-xs text-muted">Beri / ubah poin manual:</span>
-                        {[0, Math.round(q.points / 2), q.points].map((ptVal) => (
+                        {(q.points <= 5
+                          ? Array.from({ length: q.points + 1 }, (_, n) => n)
+                          : [0, Math.round(q.points * 0.5), Math.round(q.points * 0.75), q.points]
+                        ).map((ptVal) => (
                           <button
                             key={ptVal}
                             type="button"
