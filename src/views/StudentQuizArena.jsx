@@ -36,6 +36,11 @@ export function StudentQuizArena({ token }) {
   const [musicOn, setMusicOn] = useState(
     () => localStorage.getItem('bq_music_muted') !== '1'
   );
+  const [musicTrack, setMusicTrack] = useState(() => {
+    const saved = localStorage.getItem('bq_music_track') || 'semangat';
+    soundEngine.setTrack(saved);
+    return saved;
+  });
   const [zoomImageUrl, setZoomImageUrl] = useState('');
 
   const confirmDialogRef = useRef(null);
@@ -154,6 +159,17 @@ export function StudentQuizArena({ token }) {
       soundEngine.setMuted(!next);
       return next;
     });
+  };
+
+  const handleCycleMusicTrack = () => {
+    const nextTrack = soundEngine.cycleTrack();
+    setMusicTrack(nextTrack);
+    localStorage.setItem('bq_music_track', nextTrack);
+    if (!musicOn) {
+      setMusicOn(true);
+      localStorage.setItem('bq_music_muted', '0');
+      soundEngine.setMuted(false);
+    }
   };
 
   useSessionSocket(data?.session?.code || '', (msg) => {
@@ -515,6 +531,17 @@ export function StudentQuizArena({ token }) {
             )}
             <span>{musicOn ? 'Musik On' : 'Musik Off'}</span>
           </button>
+
+          {musicOn && (
+            <button
+              type="button"
+              className="btn btn-subtle"
+              onClick={handleCycleMusicTrack}
+              title="Ganti suasana musik pengerjaan soal"
+            >
+              <span>Nada: {soundEngine.getTrackLabel()}</span>
+            </button>
+          )}
 
           <button
             type="button"
