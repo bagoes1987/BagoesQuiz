@@ -88,6 +88,8 @@ class QuizSoundEngine {
     this.stepIndex = 0;
     this.timerId = null;
     this.ducked = false;
+    this.sfxHoldUntil = 0;
+    this.sfxRestoreTimer = null;
   }
 
   ensureContext() {
@@ -101,9 +103,9 @@ class QuizSoundEngine {
       this.musicGain = this.ctx.createGain();
       this.sfxGain = this.ctx.createGain();
 
-      this.masterGain.gain.value = 0.85;
-      this.musicGain.gain.value = 0.24;
-      this.sfxGain.gain.value = 0.36;
+      this.masterGain.gain.value = 0.88;
+      this.musicGain.gain.value = 0.22;
+      this.sfxGain.gain.value = 0.58;
 
       this.musicGain.connect(this.masterGain);
       this.sfxGain.connect(this.masterGain);
@@ -124,9 +126,30 @@ class QuizSoundEngine {
     return this.ctx;
   }
 
+  holdMusicForSfx(durationMs = 950) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    this.sfxHoldUntil = Date.now() + durationMs;
+    if (this.musicGain) {
+      const now = ctx.currentTime;
+      this.musicGain.gain.cancelScheduledValues(now);
+      this.musicGain.gain.setTargetAtTime(0.008, now, 0.025);
+    }
+    clearTimeout(this.sfxRestoreTimer);
+    this.sfxRestoreTimer = setTimeout(() => {
+      if (this.musicGain && this.ctx && Date.now() >= this.sfxHoldUntil - 30) {
+        this.musicGain.gain.setTargetAtTime(
+          this.ducked ? 0.04 : 0.22,
+          this.ctx.currentTime,
+          0.14
+        );
+      }
+    }, durationMs);
+  }
+
   playTone({ freq, duration = 0.18, type = 'triangle', volume = 0.3, delay = 0, filterFreq = 0, target = 'music' }) {
     const ctx = this.ensureContext();
-    if (!ctx || this.isMuted) return;
+    if (!ctx || (target !== 'sfx' && this.isMuted)) return;
 
     const now = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
@@ -196,7 +219,7 @@ class QuizSoundEngine {
   }
 
   scheduleStep() {
-    if (!this.isPlayingMusic || this.isMuted) return;
+    if (!this.isPlayingMusic || this.isMuted || Date.now() < this.sfxHoldUntil) return;
     const ctx = this.ensureContext();
     if (!ctx || ctx.state !== 'running') return;
 
@@ -312,9 +335,9 @@ class QuizSoundEngine {
 
   setDucking(active) {
     this.ducked = Boolean(active);
-    if (this.musicGain && this.ctx) {
+    if (this.musicGain && this.ctx && Date.now() >= this.sfxHoldUntil) {
       this.musicGain.gain.setTargetAtTime(
-        this.ducked ? 0.04 : 0.24,
+        this.ducked ? 0.04 : 0.22,
         this.ctx.currentTime,
         0.08
       );
@@ -322,39 +345,44 @@ class QuizSoundEngine {
   }
 
   playSelectPop() {
-    if (this.isMuted) return;
-    this.playTone({ freq: 587.33, duration: 0.09, type: 'sine', volume: 0.45, target: 'sfx' });
-    this.playTone({ freq: 880.0, duration: 0.14, type: 'triangle', volume: 0.35, delay: 0.05, target: 'sfx' });
+    this.playTone({ freq: 587.33, duration: 0.07, type: 'sine', volume: 0.28, target: 'sfx' });
   }
 
   playCorrectChime() {
-    if (this.isMuted) return;
-    this.playTone({ freq: 523.25, duration: 0.11, type: 'triangle', volume: 0.48, target: 'sfx' });
-    this.playTone({ freq: 659.25, duration: 0.12, type: 'triangle', volume: 0.48, delay: 0.08, target: 'sfx' });
-    this.playTone({ freq: 783.99, duration: 0.24, type: 'sine', volume: 0.5, delay: 0.16, target: 'sfx' });
+    // Temporarily pause & duck backsound so correct jingle rings cleanly with zero clash
+    this.holdMusicForSfx(950);
+    const baseDelay = 0.04;
+    this.playTone({ freq: 523.25, duration: 0.13, type: 'triangle', volume: 0.55, delay: baseDelay, target: 'sfx' });
+    this.playTone({ freq: 659.25, duration: 0.13, type: 'triangle', volume: 0.55, delay: baseDelay + 0.09, target: 'sfx' });
+    this.playTone({ freq: 783.99, duration: 0.14, type: 'triangle', volume: 0.58, delay: baseDelay + 0.18, target: 'sfx' });
+    this.playTone({ freq: 1046.5, duration: 0.38, type: 'sine', volume: 0.65, delay: baseDelay + 0.27, target: 'sfx' });
+    this.playTone({ freq: 1567.98, duration: 0.3, type: 'sine', volume: 0.25, delay: baseDelay + 0.29, target: 'sfx' });
   }
 
   playWrongTone() {
-    if (this.isMuted) return;
-    this.playTone({ freq: 329.63, duration: 0.14, type: 'sine', volume: 0.4, target: 'sfx' });
-    this.playTone({ freq: 261.63, duration: 0.24, type: 'sine', volume: 0.38, delay: 0.11, target: 'sfx' });
+    // Temporarily pause & duck backsound so wrong-answer cue plays solo without clash
+    this.holdMusicForSfx(850);
+    const baseDelay = 0.04;
+    this.playTone({ freq: 349.23, duration: 0.16, type: 'triangle', volume: 0.52, delay: baseDelay, filterFreq: 1100, target: 'sfx' });
+    this.playTone({ freq: 311.13, duration: 0.18, type: 'triangle', volume: 0.52, delay: baseDelay + 0.14, filterFreq: 1000, target: 'sfx' });
+    this.playTone({ freq: 246.94, duration: 0.36, type: 'sine', volume: 0.58, delay: baseDelay + 0.28, filterFreq: 900, target: 'sfx' });
   }
 
   playNavTick() {
     if (this.isMuted) return;
-    this.playTone({ freq: 440.0, duration: 0.07, type: 'sine', volume: 0.25, target: 'sfx' });
+    this.playTone({ freq: 440.0, duration: 0.06, type: 'sine', volume: 0.2, target: 'sfx' });
   }
 
   playFinishFanfare() {
-    if (this.isMuted) return;
+    this.holdMusicForSfx(1400);
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((f, i) => {
       this.playTone({
         freq: f,
-        duration: i === notes.length - 1 ? 0.45 : 0.16,
+        duration: i === notes.length - 1 ? 0.5 : 0.16,
         type: 'triangle',
-        volume: 0.45,
-        delay: i * 0.11,
+        volume: 0.55,
+        delay: 0.04 + i * 0.11,
         target: 'sfx'
       });
     });

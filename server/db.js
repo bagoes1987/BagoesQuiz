@@ -255,13 +255,102 @@ function extractEssayKeywords(text) {
   return out;
 }
 
+const SYNONYM_GROUPS = [
+  ['sholat', 'salat', 'sembahyang'],
+  ['mengaji', 'ngaji', 'baca', 'membaca', 'tadarus', 'quran'],
+  ['jujur', 'kejujuran', 'amanah'],
+  ['berbakti', 'bakti', 'patuh', 'hormat', 'taat'],
+  ['silaturahim', 'silaturahmi', 'persaudaraan'],
+  ['bertakwa', 'takwa', 'taqwa'],
+  ['meminta', 'minta', 'maaf', 'maap', 'memaafkan', 'berbaikan', 'baikan', 'damai'],
+  ['surga', 'syurga', 'jannah'],
+  ['kakek', 'nenek', 'keluarga', 'kerabat', 'saudara', 'famili'],
+  ['mengunjungi', 'kunjung', 'menjenguk', 'jenguk', 'menyambung', 'sambung'],
+  ['menelpon', 'menelepon', 'telepon', 'telpon', 'telfon', 'telp'],
+  ['pesan', 'chat', 'wa', 'whatsapp', 'sms', 'mengetik', 'menulis', 'tulis'],
+  ['ponsel', 'hp', 'handphone', 'smartphone', 'telepon'],
+  ['komputer', 'pc', 'desktop'],
+  ['word', 'wordpad', 'notepad'],
+  ['wordart', 'hias'],
+  ['paint', 'pain', 'menggambar', 'gambar'],
+  ['line', 'lurus'],
+  ['curve', 'lengkung', 'lengkungan', 'kurva'],
+  ['internet', 'online', 'daring', 'informasi', 'belajar', 'komunikasi', 'berkomunikasi'],
+  ['nginabun', 'inabun', 'anggur'],
+  ['maujun', 'mauzun', 'pisang'],
+  ['tufahatun', 'tufah', 'apel'],
+  ['burtukolun', 'burtuqalun', 'jeruk'],
+  ['tamrun', 'kurma', 'korma'],
+  ['farowilatun', 'farawilah', 'stroberi', 'strawberry'],
+  ['jawafatun', 'jambu'],
+  ['bittikhun', 'semangka'],
+  ['ananasun', 'nanas'],
+  ['afukadu', 'alpukat'],
+  ['manggustin', 'manggis'],
+  ['tutun', 'bluberi', 'blueberry'],
+  ['laymun', 'lemon'],
+  ['abyadu', 'abyad', 'putih'],
+  ['aswadu', 'aswad', 'hitam'],
+  ['ahmaru', 'ahmar', 'merah'],
+  ['azroku', 'azraq', 'biru'],
+  ['ahdoru', 'akhdar', 'hijau'],
+  ['asfaru', 'asfar', 'kuning'],
+  ['buniyyun', 'coklat', 'cokelat'],
+  ['wardiyun', 'pink'],
+  ['burtukoliyyun', 'orange', 'oranye', 'jingga'],
+  ['banafsajiyyun', 'ungu', 'violet'],
+  ['romadiyyun', 'abu'],
+  ['fathah', 'fatha'],
+  ['kasroh', 'kasrah'],
+  ['dhommah', 'dammah', 'dhomah'],
+  ['fathatain', 'an'],
+  ['kasrohtain', 'in'],
+  ['dhommatain', 'un']
+];
+
+const SYNONYM_MAP = new Map();
+for (const group of SYNONYM_GROUPS) {
+  for (const word of group) {
+    if (!SYNONYM_MAP.has(word)) SYNONYM_MAP.set(word, new Set());
+    for (const peer of group) SYNONYM_MAP.get(word).add(peer);
+  }
+}
+
+function bigramSimilarity(a, b) {
+  if (a === b) return 1;
+  if (a.length < 3 || b.length < 3) return 0;
+  const bigramsA = new Map();
+  for (let i = 0; i < a.length - 1; i++) {
+    const bg = a.slice(i, i + 2);
+    bigramsA.set(bg, (bigramsA.get(bg) || 0) + 1);
+  }
+  let matches = 0;
+  for (let i = 0; i < b.length - 1; i++) {
+    const bg = b.slice(i, i + 2);
+    const cnt = bigramsA.get(bg) || 0;
+    if (cnt > 0) {
+      matches++;
+      bigramsA.set(bg, cnt - 1);
+    }
+  }
+  return (2 * matches) / (a.length + b.length - 2);
+}
+
 function tokenMatchesAnswer(ansNorm, ansTokens, kw) {
-  if (ansTokens.includes(kw)) return true;
-  if (kw.length >= 4 && ansNorm.includes(kw)) return true;
-  if (kw.length >= 5) {
-    const stem = kw.slice(0, kw.length - 1);
-    if (ansTokens.some((t) => t.startsWith(stem) || (t.length >= 4 && kw.startsWith(t)))) {
-      return true;
+  const candidates = SYNONYM_MAP.has(kw) ? Array.from(SYNONYM_MAP.get(kw)) : [kw];
+  for (const cand of candidates) {
+    if (ansTokens.includes(cand)) return true;
+    if (cand.length >= 4 && ansNorm.includes(cand)) return true;
+    if (cand.length >= 4) {
+      if (
+        ansTokens.some(
+          (t) =>
+            (Math.abs(t.length - cand.length) <= 2 && t.startsWith(cand.slice(0, cand.length - 1))) ||
+            bigramSimilarity(t, cand) >= 0.72
+        )
+      ) {
+        return true;
+      }
     }
   }
   return false;
@@ -276,22 +365,27 @@ function evaluateEssayAnswer(question, answer) {
     return { isCorrect: false, pointsAwarded: 0, needsManualGrade: false };
   }
   if (!normKey) {
-    return { isCorrect: false, pointsAwarded: 0, needsManualGrade: true };
-  }
-
-  if (normAns === normKey || (normKey.length >= 4 && normAns.includes(normKey))) {
     return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
   }
 
-  // Handle "A atau B" concise keys (e.g. "Microsoft Word (atau WordPad)")
-  if (normKey.includes(' atau ') && normKey.split(' ').length <= 12) {
+  if (
+    normAns === normKey ||
+    (normKey.length >= 4 && normAns.includes(normKey)) ||
+    (normAns.length >= 4 && normKey.includes(normAns)) ||
+    bigramSimilarity(normAns, normKey) >= 0.58
+  ) {
+    return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
+  }
+
+  // Handle "A atau B" or comma-separated options (any valid matching option counts as Benar)
+  if (normKey.includes(' atau ') || normKey.includes('contoh')) {
     const parts = String(question.correctAnswer)
       .split(/\batau\b|[,/()]/i)
       .map((p) => extractEssayKeywords(p))
       .filter((kws) => kws.length > 0);
     const ansTokens = normAns.split(' ').filter(Boolean);
     for (const partKws of parts) {
-      if (partKws.every((kw) => tokenMatchesAnswer(normAns, ansTokens, kw))) {
+      if (partKws.some((kw) => tokenMatchesAnswer(normAns, ansTokens, kw))) {
         return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
       }
     }
@@ -299,25 +393,22 @@ function evaluateEssayAnswer(question, answer) {
 
   const keywords = extractEssayKeywords(question.correctAnswer);
   if (keywords.length === 0) {
-    return { isCorrect: normAns.includes(normKey), pointsAwarded: normAns.includes(normKey) ? points : 0, needsManualGrade: false };
+    const ok = normAns.includes(normKey) || bigramSimilarity(normAns, normKey) >= 0.5;
+    return { isCorrect: ok, pointsAwarded: ok ? points : 0, needsManualGrade: false };
   }
 
   const ansTokens = normAns.split(' ').filter(Boolean);
   const hits = keywords.filter((kw) => tokenMatchesAnswer(normAns, ansTokens, kw)).length;
   const ratio = hits / keywords.length;
 
-  const isExampleList = normKey.startsWith('contoh') || normKey.includes('contoh ');
-  if (
-    ratio >= 0.45 ||
-    (keywords.length >= 6 && hits >= 3) ||
-    (isExampleList && hits >= 2)
-  ) {
-    return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
-  }
+  // Numbered multi-part prompt (e.g. "1. A, 2. B, 3. C") expects at least 2 matching items or >= 30%
+  const isNumberedList = /\b1\b/.test(normKey) && /\b2\b/.test(normKey);
+  const isPass = isNumberedList
+    ? hits >= 2 || ratio >= 0.34
+    : hits >= 1 && (keywords.length <= 4 || ratio >= 0.25 || hits >= 2);
 
-  if (hits >= 1) {
-    const partial = Math.max(1, Math.min(points - 1, Math.round(points * Math.max(0.35, ratio))));
-    return { isCorrect: false, pointsAwarded: partial, needsManualGrade: false };
+  if (isPass) {
+    return { isCorrect: true, pointsAwarded: points, needsManualGrade: false };
   }
 
   return { isCorrect: false, pointsAwarded: 0, needsManualGrade: false };
@@ -343,13 +434,18 @@ export function evaluateAnswer(question, rawAnswer) {
 
   if (question.type === 'short') {
     const normAns = normalizeForMatch(answer);
+    const ansTokens = normAns.split(' ').filter(Boolean);
     const accepted = String(question.correctAnswer ?? '')
       .split(/[|,;/]/)
       .map((s) => normalizeForMatch(s))
       .filter(Boolean);
     const isCorrect =
       accepted.includes(normAns) ||
-      accepted.some((acc) => acc.length >= 4 && normAns.includes(acc));
+      accepted.some(
+        (acc) =>
+          (acc.length >= 4 && (normAns.includes(acc) || bigramSimilarity(normAns, acc) >= 0.72)) ||
+          ansTokens.some((t) => bigramSimilarity(t, acc) >= 0.75)
+      );
     return { isCorrect, pointsAwarded: isCorrect ? points : 0, needsManualGrade: false };
   }
 

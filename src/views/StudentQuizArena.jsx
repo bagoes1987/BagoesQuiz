@@ -213,7 +213,7 @@ export function StudentQuizArena({ token }) {
 
   const handleSelectImmediate = (questionId, val) => {
     if (feedbackMap[questionId] || savingAnswer) return;
-    soundEngine.playSelectPop();
+    soundEngine.ensureContext();
     const nextMap = { ...answersRef.current, [questionId]: val };
     setAnswers(nextMap);
     saveAnswerToServer(questionId, val, nextMap, true, true);
@@ -221,6 +221,7 @@ export function StudentQuizArena({ token }) {
 
   const handleCheckTextAnswer = (questionId) => {
     if (feedbackMap[questionId] || savingAnswer) return;
+    soundEngine.ensureContext();
     clearTimeout(shortDebounceRef.current);
     const val = String(answersRef.current[questionId] ?? '').trim();
     if (!val) return;
@@ -400,7 +401,7 @@ export function StudentQuizArena({ token }) {
               <span className="stat-value">
                 {participant.correctCount} / {totalQ}
               </span>
-              <span className="stat-label">Soal benar otomatis</span>
+              <span className="stat-label">Jawaban benar</span>
             </div>
           </div>
 
