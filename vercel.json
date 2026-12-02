@@ -14,7 +14,7 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!api/|assets/).*)",
+      "source": "/((?!api/|assets/|soal-img/).*)",
       "destination": "/index.html"
     }
   ]

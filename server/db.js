@@ -911,3 +911,296 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
 
   saveStore();
 }
+
+const INFORMATIKA_BAB2_ID = 'quiz_informatika_bab2_sd2';
+if (!store.quizzes.some((q) => q.id === INFORMATIKA_BAB2_ID)) {
+  const now = new Date(Date.now() + 2000).toISOString();
+  store.quizzes.unshift({
+    id: INFORMATIKA_BAB2_ID,
+    title: 'Soal Informatika Bab 2',
+    subject: 'Informatika',
+    grade: 'Kelas 2 SD',
+    description:
+      'Latihan Ulangan Bab 2 Informatika Kelas 2 SD (Kurikulum Merdeka): 10 Pilihan Ganda, 5 Isian Singkat, 5 Uraian, dan 6 Soal HOTS lengkap dengan gambar buku.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const informatikaQuestions = [
+    // --- A. Pilihlah jawaban yang tepat (1-10) ---
+    {
+      type: 'mcq',
+      stem: 'Perhatikan gambar berikut.\nPerangkat TIK tersebut berguna untuk . . . .',
+      imageUrl: '/soal-img/inf_a1_tv.jpg',
+      options: ['mendapatkan informasi', 'mengetik pesan', 'menggambar'],
+      correctAnswer: '0',
+      explanation: 'Televisi adalah perangkat TIK yang digunakan untuk mendapatkan informasi dan hiburan.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan gambar berikut.\nAyah berbelanja online menggunakan . . . .',
+      imageUrl: '/soal-img/inf_a2_komputer.jpg',
+      options: ['komputer meja', 'ponsel pintar', 'laptop'],
+      correctAnswer: '0',
+      explanation: 'Pada gambar terlihat layar monitor, keyboard, dan meja komputer (komputer meja / desktop).',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan gambar pilihan (a, b, c) berikut.\nPerangkat TIK yang dapat terhubung dengan internet adalah . . . .',
+      imageUrl: '/soal-img/inf_a3_opsi.jpg',
+      options: ['a (koran)', 'b (ponsel pintar)', 'c (buku)'],
+      correctAnswer: '1',
+      explanation: 'Ponsel pintar (gambar b) merupakan perangkat TIK elektronik yang dapat terhubung ke internet.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh program pengolah gambar adalah . . . .',
+      imageUrl: '',
+      options: ['Paint', 'WordArt', 'Microsoft Word'],
+      correctAnswer: '0',
+      explanation: 'Paint adalah program komputer untuk menggambar dan mewarnai.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan tulisan berikut.\nTeks tersebut dibuat menggunakan . . . .',
+      imageUrl: '/soal-img/inf_a5_wordart.jpg',
+      options: ['Paint', 'WordArt', 'WordPad'],
+      correctAnswer: '1',
+      explanation: 'Tulisan hias berwarna biru berbayang tersebut dibuat menggunakan fitur WordArt.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan gambar berikut.\nGambar tersebut menunjukkan tampilan depan program . . . .',
+      imageUrl: '/soal-img/inf_a6_paint.jpg',
+      options: ['Microsoft Word', 'WordArt', 'Paint'],
+      correctAnswer: '2',
+      explanation: 'Tampilan tersebut memiliki palet warna dan ikon kuas/bentuk yang merupakan program Paint.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Untuk menyimpan gambar, kita dapat menggunakan perintah . . . .',
+      imageUrl: '',
+      options: ['Save', 'Open', 'Insert'],
+      correctAnswer: '0',
+      explanation: 'Perintah Save berfungsi untuk menyimpan gambar atau dokumen hasil kerja kita.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan gambar berikut.\nUntuk membuat lengkungan seperti yang ditunjukkan anak panah, kita dapat menggunakan . . . .',
+      imageUrl: '/soal-img/inf_a8_perahu.jpg',
+      options: ['Line', 'Oval', 'Curve'],
+      correctAnswer: '2',
+      explanation: 'Ikon Curve digunakan untuk menggambar garis lengkung atau ombak pada program Paint.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Cara menggunakan perangkat TIK dengan baik, yaitu . . . .',
+      imageUrl: '',
+      options: [
+        'bermain game sepanjang hari',
+        'tidak menggunakan perangkat TIK sama sekali',
+        'menggunakan internet dengan bimbingan orang tua'
+      ],
+      correctAnswer: '2',
+      explanation: 'Anak-anak sebaiknya menggunakan internet dengan pendampingan dan bimbingan orang tua.',
+      points: 4
+    },
+    {
+      type: 'mcq',
+      stem: 'Cara merawat perangkat TIK yang benar, yaitu . . . .',
+      imageUrl: '',
+      options: [
+        'membersihkan keyboard',
+        'menyalakan komputer terus-menerus',
+        'membiarkan laptop terkena makanan dan minuman'
+      ],
+      correctAnswer: '0',
+      explanation: 'Membersihkan keyboard dari debu adalah cara merawat perangkat komputer yang benar.',
+      points: 4
+    },
+
+    // --- B. Isilah dengan jawaban yang tepat (11-15) ---
+    {
+      type: 'short',
+      stem: 'Perhatikan gambar berikut.\nPerangkat TIK seperti pada gambar disebut . . . .',
+      imageUrl: '/soal-img/inf_b1_laptop.jpg',
+      options: [],
+      correctAnswer: 'laptop | notebook',
+      explanation: 'Komputer jinjing yang dapat dilipat seperti pada gambar disebut laptop.',
+      points: 4
+    },
+    {
+      type: 'short',
+      stem: 'Internet dapat digunakan untuk . . . .',
+      imageUrl: '',
+      options: [],
+      correctAnswer: 'berkomunikasi | mencari informasi | belajar | bertukar pesan | komunikasi | mencari data',
+      explanation: 'Internet bermanfaat untuk berkomunikasi, mencari informasi, dan belajar.',
+      points: 4
+    },
+    {
+      type: 'short',
+      stem: 'Perhatikan gambar berikut.\nGambar tersebut menunjukkan menu . . . .',
+      imageUrl: '/soal-img/inf_b3_menu_wordart.jpg',
+      options: [],
+      correctAnswer: 'wordart | word art',
+      explanation: 'Pilihan huruf hias bergaya A A A A tersebut adalah menu WordArt.',
+      points: 4
+    },
+    {
+      type: 'short',
+      stem: 'Contoh program untuk menulis adalah . . . .',
+      imageUrl: '',
+      options: [],
+      correctAnswer: 'microsoft word | word | wordpad | notepad | ms word',
+      explanation: 'Program pengolah kata untuk menulis contohnya Microsoft Word atau WordPad.',
+      points: 4
+    },
+    {
+      type: 'short',
+      stem: 'Contoh program untuk menggambar adalah . . . .',
+      imageUrl: '',
+      options: [],
+      correctAnswer: 'paint | ms paint | tux paint',
+      explanation: 'Program sederhana untuk menggambar di komputer contohnya Paint.',
+      points: 4
+    },
+
+    // --- C. Kerjakan soal-soal berikut (16-20) ---
+    {
+      type: 'essay',
+      stem: 'Perhatikan gambar berikut.\nApa saja kegiatan yang dapat dilakukan dengan perangkat TIK tersebut?',
+      imageUrl: '/soal-img/inf_c1_hp.jpg',
+      options: [],
+      correctAnswer:
+        'Menelpon, mengirim pesan, mencari informasi di internet, belajar online, mendengarkan musik, dan mengambil foto.',
+      explanation: 'Ponsel pintar bisa digunakan untuk berkomunikasi, mencari informasi, dan belajar.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Apa yang dimaksud dengan komputer?',
+      imageUrl: '',
+      options: [],
+      correctAnswer:
+        'Komputer adalah perangkat elektronik (perangkat TIK) yang dapat digunakan untuk mengolah data, mengetik, menggambar, dan mencari informasi.',
+      explanation: 'Komputer membantu manusia menyelesaikan berbagai pekerjaan dengan cepat.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Tulislah tiga kegunaan komputer.',
+      imageUrl: '',
+      options: [],
+      correctAnswer:
+        '1. Untuk menulis/mengetik teks, 2. Untuk menggambar dan mewarnai, 3. Untuk mencari informasi dan belajar.',
+      explanation: 'Komputer berguna untuk menulis, menggambar, berhitung, berkomunikasi, dan belajar.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Apa saja program komputer yang kamu ketahui? Tulislah nama dan kegunaan program komputer tersebut.',
+      imageUrl: '',
+      options: [],
+      correctAnswer:
+        'Microsoft Word untuk menulis/mengetik teks, Paint untuk menggambar, dan WordArt untuk membuat tulisan hias.',
+      explanation: 'Setiap program komputer memiliki kegunaan khusus sesuai kebutuhan.',
+      points: 4
+    },
+    {
+      type: 'essay',
+      stem: 'Bagaimana cara menggunakan perangkat TIK dengan baik?',
+      imageUrl: '',
+      options: [],
+      correctAnswer:
+        'Menggunakan perangkat TIK seperlunya (tidak berlebihan), duduk tegak dengan jarak mata aman, dan menggunakan internet dengan bimbingan orang tua.',
+      explanation: 'Menggunakan perangkat TIK secara bijak menjaga kesehatan mata dan tubuh.',
+      points: 4
+    },
+
+    // --- Soal HOTS (Higher Order Thinking Skills) (21-26) ---
+    {
+      type: 'essay',
+      stem: 'Hani membuat karya berikut ("Hujan di Laut") menggunakan komputer.\nMenurutmu, apa program yang digunakan Hani untuk mengetik?',
+      imageUrl: '/soal-img/inf_hots_karya.jpg',
+      options: [],
+      correctAnswer: 'Microsoft Word (atau WordPad)',
+      explanation: 'Teks cerita "Awan tampak kelabu..." diketik menggunakan program pengolah kata Microsoft Word.',
+      points: 3
+    },
+    {
+      type: 'essay',
+      stem: 'Perhatikan karya Hani ("Hujan di Laut").\nMenurutmu, apa yang digunakan Hani untuk menulis judul?',
+      imageUrl: '/soal-img/inf_hots_karya.jpg',
+      options: [],
+      correctAnswer: 'WordArt',
+      explanation: 'Judul "Hujan di Laut" berwarna biru dengan efek bayangan dibuat menggunakan WordArt.',
+      points: 3
+    },
+    {
+      type: 'essay',
+      stem: 'Perhatikan karya Hani ("Hujan di Laut").\nMenurutmu, apa program yang digunakan Hani untuk menggambar?',
+      imageUrl: '/soal-img/inf_hots_karya.jpg',
+      options: [],
+      correctAnswer: 'Paint',
+      explanation: 'Gambar perahu layar, awan, hujan, dan laut dibuat dengan program Paint.',
+      points: 3
+    },
+    {
+      type: 'essay',
+      stem: 'Perhatikan karya Hani ("Hujan di Laut").\nMenurutmu, apa yang digunakan Hani untuk membuat garis-garis hujan?',
+      imageUrl: '/soal-img/inf_hots_karya.jpg',
+      options: [],
+      correctAnswer: 'Ikon Line (garis lurus) pada program Paint',
+      explanation: 'Ikon Line digunakan untuk menggambar garis-garis lurus seperti rintik hujan.',
+      points: 3
+    },
+    {
+      type: 'essay',
+      stem: 'Perhatikan karya Hani ("Hujan di Laut").\nMenurutmu, apa yang digunakan Hani untuk membuat lengkungan ombak?',
+      imageUrl: '/soal-img/inf_hots_karya.jpg',
+      options: [],
+      correctAnswer: 'Ikon Curve (garis lengkung) pada program Paint',
+      explanation: 'Ikon Curve digunakan untuk membuat bentuk garis melengkung seperti ombak.',
+      points: 3
+    },
+    {
+      type: 'essay',
+      stem: 'Perhatikan karya Hani ("Hujan di Laut").\nJika kamu ingin membuat karya seperti Hani, apa saja program yang akan kamu gunakan?',
+      imageUrl: '/soal-img/inf_hots_karya.jpg',
+      options: [],
+      correctAnswer:
+        'Paint untuk menggambar pemandangan, Microsoft Word untuk mengetik teks/puisi, dan WordArt untuk menghias judul.',
+      explanation: 'Karya tersebut memadukan gambar dari Paint serta teks dan WordArt dari Microsoft Word.',
+      points: 5
+    }
+  ];
+
+  informatikaQuestions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_inf_b2_${idx + 1}`,
+      quizId: INFORMATIKA_BAB2_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: q.imageUrl || '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
