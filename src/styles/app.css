@@ -843,11 +843,58 @@
 .option-tile.is-correct {
   background: var(--color-success-bg);
   border-color: var(--color-success);
+  box-shadow: 0 0 0 2px var(--color-success);
 }
 
 .option-tile.is-wrong {
   background: var(--color-error-bg);
   border-color: var(--color-error);
+  box-shadow: 0 0 0 2px var(--color-error);
+}
+
+.option-tile.is-dimmed {
+  opacity: 0.58;
+}
+
+.option-tile:disabled {
+  cursor: default;
+}
+
+.feedback-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  border: 2px solid var(--color-rule);
+}
+
+.feedback-card.is-correct {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+  color: var(--color-ink);
+}
+
+.feedback-card.is-wrong {
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-ink);
+}
+
+.feedback-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.feedback-card.is-correct .feedback-title {
+  color: var(--color-success);
+}
+
+.feedback-card.is-wrong .feedback-title {
+  color: var(--color-error);
 }
 
 .option-letter {

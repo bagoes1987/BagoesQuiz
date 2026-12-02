@@ -146,6 +146,19 @@ class QuizSoundEngine {
     this.playTone({ freq: 880.0, duration: 0.14, type: 'triangle', volume: 0.35, delay: 0.05, target: 'sfx' });
   }
 
+  playCorrectChime() {
+    if (this.isMuted) return;
+    this.playTone({ freq: 523.25, duration: 0.11, type: 'triangle', volume: 0.48, target: 'sfx' });
+    this.playTone({ freq: 659.25, duration: 0.12, type: 'triangle', volume: 0.48, delay: 0.08, target: 'sfx' });
+    this.playTone({ freq: 783.99, duration: 0.24, type: 'sine', volume: 0.5, delay: 0.16, target: 'sfx' });
+  }
+
+  playWrongTone() {
+    if (this.isMuted) return;
+    this.playTone({ freq: 329.63, duration: 0.14, type: 'sine', volume: 0.4, target: 'sfx' });
+    this.playTone({ freq: 261.63, duration: 0.24, type: 'sine', volume: 0.38, delay: 0.11, target: 'sfx' });
+  }
+
   playNavTick() {
     if (this.isMuted) return;
     this.playTone({ freq: 440.0, duration: 0.07, type: 'sine', volume: 0.25, target: 'sfx' });

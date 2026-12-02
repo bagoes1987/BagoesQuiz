@@ -950,12 +950,16 @@ function buildStudentSessionPayload(participant) {
     };
   }
 
-  const canRevealAnswers =
+  const canRevealAll =
     (participant.status === 'finished' || session.status === 'ended') &&
     Boolean(session.showReview);
 
   const questions = orderedIds.map((id) => {
     const q = qMap.get(id);
+    const hasAnswered = Boolean(answerMap[id] && String(answerMap[id]).trim() !== '');
+    const revealObjectiveNow =
+      Boolean(session.showReview) && q.type !== 'essay' && hasAnswered;
+
     const base = {
       id: q.id,
       type: q.type,
@@ -965,7 +969,7 @@ function buildStudentSessionPayload(participant) {
       points: q.points,
       timeLimit: q.timeLimit
     };
-    if (canRevealAnswers) {
+    if (canRevealAll || revealObjectiveNow) {
       return {
         ...base,
         correctAnswer: q.correctAnswer,
@@ -1236,12 +1240,36 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
   );
   if (!question) return res.status(404).json({ error: 'Butir soal tidak ditemukan.' });
 
-  const evalResult = evaluateAnswer(question, answer);
-  const now = new Date().toISOString();
-
   const existingResp = store.responses.find(
     (r) => r.participantId === participant.id && r.questionId === question.id
   );
+
+  // Lock objective questions (mcq, tf, short) once answered so instant feedback cannot be gamed
+  if (
+    existingResp &&
+    question.type !== 'essay' &&
+    String(existingResp.answer || '').trim() !== ''
+  ) {
+    return res.json({
+      ok: true,
+      answeredCount: participant.answeredCount,
+      locked: true,
+      feedback: session.showReview
+        ? {
+            questionId: question.id,
+            type: question.type,
+            isCorrect: Boolean(existingResp.isCorrect),
+            pointsAwarded: existingResp.pointsAwarded,
+            needsManualGrade: Boolean(existingResp.needsManualGrade),
+            correctAnswer: question.correctAnswer,
+            explanation: question.explanation
+          }
+        : null
+    });
+  }
+
+  const evalResult = evaluateAnswer(question, answer);
+  const now = new Date().toISOString();
 
   if (existingResp) {
     existingResp.answer = String(answer ?? '');
@@ -1274,7 +1302,22 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
     score: updated.score
   });
 
-  res.json({ ok: true, answeredCount: updated.answeredCount });
+  const showInstant = Boolean(session.showReview) && question.type !== 'essay';
+  res.json({
+    ok: true,
+    answeredCount: updated.answeredCount,
+    feedback: showInstant
+      ? {
+          questionId: question.id,
+          type: question.type,
+          isCorrect: Boolean(evalResult.isCorrect),
+          pointsAwarded: evalResult.pointsAwarded,
+          needsManualGrade: Boolean(evalResult.needsManualGrade),
+          correctAnswer: question.correctAnswer,
+          explanation: question.explanation
+        }
+      : null
+  });
 });
 
 app.post('/api/student/session/:token/finish', async (req, res) => {

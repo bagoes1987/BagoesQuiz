@@ -28,6 +28,7 @@ export function StudentQuizArena({ token }) {
   const [data, setData] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState({});
+  const [feedbackMap, setFeedbackMap] = useState({});
   const [savingAnswer, setSavingAnswer] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -72,11 +73,32 @@ export function StudentQuizArena({ token }) {
     []
   );
 
+  const extractFeedbackFromQuestions = useCallback((qs) => {
+    const map = {};
+    for (const q of qs || []) {
+      if (q.type !== 'essay' && q.correctAnswer !== undefined && q.result) {
+        map[q.id] = {
+          questionId: q.id,
+          type: q.type,
+          isCorrect: Boolean(q.result.isCorrect),
+          pointsAwarded: q.result.pointsAwarded,
+          correctAnswer: q.correctAnswer,
+          explanation: q.explanation || ''
+        };
+      }
+    }
+    return map;
+  }, []);
+
   const loadSession = useCallback(async () => {
     try {
       const res = await apiRequest(`/api/student/session/${token}`);
       setData(res);
       setAnswers((prev) => ({ ...(res.answers || {}), ...prev }));
+      const restoredFeedback = extractFeedbackFromQuestions(res.questions);
+      if (Object.keys(restoredFeedback).length > 0) {
+        setFeedbackMap((prev) => ({ ...restoredFeedback, ...prev }));
+      }
       setError('');
     } catch (err) {
       if (!dataRef.current) {
@@ -86,6 +108,7 @@ export function StudentQuizArena({ token }) {
             const parsed = JSON.parse(cached);
             setData(parsed);
             setAnswers(parsed.answers || {});
+            setFeedbackMap(extractFeedbackFromQuestions(parsed.questions));
             setError('');
             return;
           }
@@ -97,7 +120,7 @@ export function StudentQuizArena({ token }) {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, extractFeedbackFromQuestions]);
 
   useEffect(() => {
     loadSession();
@@ -139,10 +162,10 @@ export function StudentQuizArena({ token }) {
     }
   });
 
-  const saveAnswerToServer = async (questionId, value, nextAnswersMap = null) => {
+  const saveAnswerToServer = async (questionId, value, nextAnswersMap = null, playResultSound = false) => {
     setSavingAnswer(true);
     try {
-      await apiRequest(`/api/student/session/${token}/answer`, {
+      const res = await apiRequest(`/api/student/session/${token}/answer`, {
         method: 'POST',
         body: {
           questionId,
@@ -150,6 +173,13 @@ export function StudentQuizArena({ token }) {
           fallback: buildFallbackPayload(nextAnswersMap)
         }
       });
+      if (res?.feedback) {
+        setFeedbackMap((prev) => ({ ...prev, [questionId]: res.feedback }));
+        if (playResultSound) {
+          if (res.feedback.isCorrect) soundEngine.playCorrectChime();
+          else soundEngine.playWrongTone();
+        }
+      }
       setError('');
     } catch (err) {
       setError(err.message);
@@ -159,10 +189,18 @@ export function StudentQuizArena({ token }) {
   };
 
   const handleSelectImmediate = (questionId, val) => {
+    if (feedbackMap[questionId] || savingAnswer) return;
     soundEngine.playSelectPop();
     const nextMap = { ...answersRef.current, [questionId]: val };
     setAnswers(nextMap);
-    saveAnswerToServer(questionId, val, nextMap);
+    saveAnswerToServer(questionId, val, nextMap, true);
+  };
+
+  const handleCheckShortAnswer = (questionId) => {
+    if (feedbackMap[questionId] || savingAnswer) return;
+    const val = String(answersRef.current[questionId] ?? '').trim();
+    if (!val) return;
+    saveAnswerToServer(questionId, val, answersRef.current, true);
   };
 
   const goToQuestionIndex = (nextIdx) => {
@@ -171,12 +209,13 @@ export function StudentQuizArena({ token }) {
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   };
 
-  const handleTextChange = (questionId, val) => {
+  const handleTextChange = (questionId, val, isEssay = false) => {
     const nextMap = { ...answersRef.current, [questionId]: val };
     setAnswers(nextMap);
+    if (!isEssay) return;
     clearTimeout(shortDebounceRef.current);
     shortDebounceRef.current = setTimeout(() => {
-      saveAnswerToServer(questionId, val, nextMap);
+      saveAnswerToServer(questionId, val, nextMap, false);
     }, 550);
   };
 
@@ -427,7 +466,23 @@ export function StudentQuizArena({ token }) {
   // 3. ACTIVE QUESTION PLAYER STATE
   const activeQuestion = questions[currentIndex] || questions[0];
   const currentAnswer = answers[activeQuestion.id] ?? '';
+  const activeFeedback = feedbackMap[activeQuestion.id] || null;
+  const isObjectiveLocked = Boolean(activeFeedback);
   const progressRatio = totalQ > 0 ? answeredCount / totalQ : 0;
+
+  const formatCorrectAnswerDisplay = (q, fb) => {
+    if (!fb || fb.correctAnswer === undefined) return '';
+    if (q.type === 'mcq') {
+      const kIdx = Number.parseInt(fb.correctAnswer, 10);
+      const letter = ['A', 'B', 'C', 'D', 'E'][kIdx] || '';
+      const optText = q.options?.[kIdx] ?? fb.correctAnswer;
+      return letter ? `${letter}. ${optText}` : optText;
+    }
+    if (q.type === 'short') {
+      return String(fb.correctAnswer).split('|')[0].trim();
+    }
+    return String(fb.correctAnswer);
+  };
 
   return (
     <main
@@ -509,6 +564,7 @@ export function StudentQuizArena({ token }) {
         {questions.map((q, idx) => {
           const isAnswered =
             answers[q.id] !== undefined && String(answers[q.id]).trim() !== '';
+          const fb = feedbackMap[q.id];
           const isCurrent = idx === currentIndex;
           return (
             <button
@@ -519,7 +575,16 @@ export function StudentQuizArena({ token }) {
               onClick={() => goToQuestionIndex(idx)}
             >
               <span>{idx + 1}</span>
-              {isAnswered && !isCurrent && <CheckCircle2 size={13} aria-hidden="true" />}
+              {fb && !isCurrent && (
+                fb.isCorrect ? (
+                  <CheckCircle2 size={13} aria-hidden="true" />
+                ) : (
+                  <XCircle size={13} aria-hidden="true" />
+                )
+              )}
+              {!fb && isAnswered && !isCurrent && (
+                <CheckCircle2 size={13} aria-hidden="true" />
+              )}
             </button>
           );
         })}
@@ -576,14 +641,28 @@ export function StudentQuizArena({ token }) {
             {(activeQuestion.options || []).map((opt, idx) => {
               const chosen = String(currentAnswer) === String(idx);
               const letter = ['A', 'B', 'C', 'D', 'E'][idx] || String(idx + 1);
+              const isKey =
+                activeFeedback && String(activeFeedback.correctAnswer) === String(idx);
+              const isWrongChosen = activeFeedback && chosen && !activeFeedback.isCorrect;
+
+              let stateClass = '';
+              if (activeFeedback) {
+                if (isKey) stateClass = 'is-correct';
+                else if (isWrongChosen) stateClass = 'is-wrong';
+                else stateClass = 'is-dimmed';
+              } else if (chosen) {
+                stateClass = 'is-chosen';
+              }
+
               return (
                 <button
                   key={idx}
                   type="button"
                   role="radio"
                   aria-checked={chosen}
+                  disabled={isObjectiveLocked}
                   data-opt={idx}
-                  className={`option-tile ${chosen ? 'is-chosen' : ''}`}
+                  className={`option-tile ${stateClass}`}
                   onClick={() => handleSelectImmediate(activeQuestion.id, String(idx))}
                 >
                   <span className="option-letter">{letter}</span>
@@ -600,14 +679,27 @@ export function StudentQuizArena({ token }) {
           <div className="options-grid" role="radiogroup" aria-label="Pilihan Benar atau Salah">
             {['Benar', 'Salah'].map((choice, idx) => {
               const chosen = currentAnswer === choice;
+              const isKey = activeFeedback && activeFeedback.correctAnswer === choice;
+              const isWrongChosen = activeFeedback && chosen && !activeFeedback.isCorrect;
+
+              let stateClass = '';
+              if (activeFeedback) {
+                if (isKey) stateClass = 'is-correct';
+                else if (isWrongChosen) stateClass = 'is-wrong';
+                else stateClass = 'is-dimmed';
+              } else if (chosen) {
+                stateClass = 'is-chosen';
+              }
+
               return (
                 <button
                   key={choice}
                   type="button"
                   role="radio"
                   aria-checked={chosen}
+                  disabled={isObjectiveLocked}
                   data-opt={idx}
-                  className={`option-tile ${chosen ? 'is-chosen' : ''}`}
+                  className={`option-tile ${stateClass}`}
                   onClick={() => handleSelectImmediate(activeQuestion.id, choice)}
                 >
                   <span className="option-letter">{choice[0]}</span>
@@ -619,19 +711,45 @@ export function StudentQuizArena({ token }) {
         )}
 
         {activeQuestion.type === 'short' && (
-          <div className="field">
-            <label htmlFor={`ans-short-${activeQuestion.id}`} className="field-label">
-              Ketik jawaban singkat Anda
-            </label>
-            <input
-              id={`ans-short-${activeQuestion.id}`}
-              type="text"
-              className="input input-lg"
-              placeholder="Tuliskan jawaban di sini"
-              value={currentAnswer}
-              onChange={(e) => handleTextChange(activeQuestion.id, e.target.value)}
-            />
-            <span className="field-helper">Jawaban otomatis tersimpan saat Anda mengetik.</span>
+          <div className="stack-sm">
+            <div className="field">
+              <label htmlFor={`ans-short-${activeQuestion.id}`} className="field-label">
+                Ketik jawaban singkat Anda
+              </label>
+              <div className="row-wrap">
+                <input
+                  id={`ans-short-${activeQuestion.id}`}
+                  type="text"
+                  className="input input-lg"
+                  style={{ flex: '1 1 220px' }}
+                  disabled={isObjectiveLocked}
+                  placeholder="Tuliskan jawaban di sini"
+                  value={currentAnswer}
+                  onChange={(e) => handleTextChange(activeQuestion.id, e.target.value, false)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleCheckShortAnswer(activeQuestion.id);
+                    }
+                  }}
+                />
+                {!isObjectiveLocked && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-lg"
+                    disabled={!String(currentAnswer).trim() || savingAnswer}
+                    onClick={() => handleCheckShortAnswer(activeQuestion.id)}
+                  >
+                    <span>Cek Jawaban</span>
+                  </button>
+                )}
+              </div>
+              <span className="field-helper">
+                {isObjectiveLocked
+                  ? 'Jawaban isian ini sudah diperiksa.'
+                  : 'Tekan Cek Jawaban untuk langsung melihat benar atau salahnya.'}
+              </span>
+            </div>
           </div>
         )}
 
@@ -645,9 +763,53 @@ export function StudentQuizArena({ token }) {
               className="textarea"
               placeholder="Tuliskan penjelasan lengkap Anda di sini..."
               value={currentAnswer}
-              onChange={(e) => handleTextChange(activeQuestion.id, e.target.value)}
+              onChange={(e) => handleTextChange(activeQuestion.id, e.target.value, true)}
             />
-            <span className="field-helper">Jawaban otomatis tersimpan saat Anda mengetik.</span>
+            <span className="field-helper">
+              Jawaban esai tersimpan otomatis saat mengetik dan akan dinilai oleh Guru.
+            </span>
+          </div>
+        )}
+
+        {/* Instant Correct / Wrong Feedback Panel */}
+        {activeFeedback && (
+          <div
+            className={`feedback-card ${
+              activeFeedback.isCorrect ? 'is-correct' : 'is-wrong'
+            }`}
+            role="status"
+          >
+            <div className="feedback-title">
+              {activeFeedback.isCorrect ? (
+                <>
+                  <CheckCircle2 size={20} aria-hidden="true" />
+                  <span>Benar! (+{activeFeedback.pointsAwarded} poin)</span>
+                </>
+              ) : (
+                <>
+                  <XCircle size={20} aria-hidden="true" />
+                  <span>Kurang tepat (0 poin)</span>
+                </>
+              )}
+            </div>
+
+            {!activeFeedback.isCorrect && (
+              <div className="text-sm">
+                <span>Jawaban yang benar: </span>
+                <strong>
+                  <RichQuestionText
+                    text={formatCorrectAnswerDisplay(activeQuestion, activeFeedback)}
+                    inlineOnly
+                  />
+                </strong>
+              </div>
+            )}
+
+            {activeFeedback.explanation && (
+              <p className="text-sm text-muted">
+                Pembahasan: {activeFeedback.explanation}
+              </p>
+            )}
           </div>
         )}
 
