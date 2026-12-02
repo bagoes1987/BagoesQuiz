@@ -5,9 +5,11 @@ import {
   CheckCircle2,
   Clock,
   Loader2,
+  Music,
   Send,
   Type,
   Volume2,
+  VolumeX,
   XCircle,
   ZoomIn
 } from 'lucide-react';
@@ -18,6 +20,7 @@ import {
   useSessionSocket
 } from '../utils/api.js';
 import { RichQuestionText } from '../components/RichQuestionText.jsx';
+import { soundEngine } from '../utils/soundEngine.js';
 
 export function StudentQuizArena({ token }) {
   const [loading, setLoading] = useState(true);
@@ -28,6 +31,9 @@ export function StudentQuizArena({ token }) {
   const [savingAnswer, setSavingAnswer] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [largeText, setLargeText] = useState(false);
+  const [musicOn, setMusicOn] = useState(
+    () => localStorage.getItem('bq_music_muted') !== '1'
+  );
   const [zoomImageUrl, setZoomImageUrl] = useState('');
 
   const confirmDialogRef = useRef(null);
@@ -51,6 +57,36 @@ export function StudentQuizArena({ token }) {
     loadSession();
   }, [loadSession]);
 
+  const isActivelyPlaying =
+    Boolean(data) &&
+    data.session?.status === 'active' &&
+    data.participant?.status !== 'finished';
+
+  useEffect(() => {
+    if (isActivelyPlaying && musicOn) {
+      soundEngine.startMusic();
+      const unlockOnTouch = () => {
+        if (musicOn) soundEngine.startMusic();
+      };
+      window.addEventListener('pointerdown', unlockOnTouch, { once: true });
+      return () => {
+        window.removeEventListener('pointerdown', unlockOnTouch);
+        soundEngine.stopMusic();
+      };
+    }
+    soundEngine.stopMusic();
+    return () => soundEngine.stopMusic();
+  }, [isActivelyPlaying, musicOn]);
+
+  const handleToggleMusic = () => {
+    setMusicOn((prev) => {
+      const next = !prev;
+      localStorage.setItem('bq_music_muted', next ? '0' : '1');
+      soundEngine.setMuted(!next);
+      return next;
+    });
+  };
+
   useSessionSocket(data?.session?.code || '', (msg) => {
     if (msg.type === 'session_status' || msg.type === 'grade_updated') {
       loadSession();
@@ -72,8 +108,15 @@ export function StudentQuizArena({ token }) {
   };
 
   const handleSelectImmediate = (questionId, val) => {
+    soundEngine.playSelectPop();
     setAnswers((prev) => ({ ...prev, [questionId]: val }));
     saveAnswerToServer(questionId, val);
+  };
+
+  const goToQuestionIndex = (nextIdx) => {
+    soundEngine.playNavTick();
+    setCurrentIndex(nextIdx);
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   };
 
   const handleTextChange = (questionId, val) => {
@@ -97,6 +140,9 @@ export function StudentQuizArena({ token }) {
     const utter = new SpeechSynthesisUtterance(spoken);
     utter.lang = 'id-ID';
     utter.rate = 0.96;
+    utter.onstart = () => soundEngine.setDucking(true);
+    utter.onend = () => soundEngine.setDucking(false);
+    utter.onerror = () => soundEngine.setDucking(false);
     window.speechSynthesis.speak(utter);
   };
 
@@ -119,6 +165,8 @@ export function StudentQuizArena({ token }) {
       const finalData = await apiRequest(`/api/student/session/${token}/finish`, {
         method: 'POST'
       });
+      soundEngine.stopMusic();
+      soundEngine.playFinishFanfare();
       setData(finalData);
       confirmDialogRef.current?.close();
     } catch (err) {
@@ -334,8 +382,23 @@ export function StudentQuizArena({ token }) {
           </span>
         </div>
 
-        {/* Wayground-style Accessibility Accommodations */}
+        {/* Wayground-style Accessibility & Music Controls */}
         <div className="row-tight">
+          <button
+            type="button"
+            className={`btn ${musicOn ? 'btn-secondary' : 'btn-subtle'}`}
+            onClick={handleToggleMusic}
+            aria-pressed={musicOn}
+            title={musicOn ? 'Matikan musik latar' : 'Nyalakan musik latar'}
+          >
+            {musicOn ? (
+              <Music size={15} aria-hidden="true" />
+            ) : (
+              <VolumeX size={15} aria-hidden="true" />
+            )}
+            <span>{musicOn ? 'Musik On' : 'Musik Off'}</span>
+          </button>
+
           <button
             type="button"
             className="btn btn-subtle"
@@ -353,7 +416,7 @@ export function StudentQuizArena({ token }) {
             aria-pressed={largeText}
           >
             <Type size={15} aria-hidden="true" />
-            <span>{largeText ? 'Huruf Normal' : 'Perbesar Huruf'}</span>
+            <span>{largeText ? 'Normal' : 'Perbesar'}</span>
           </button>
         </div>
       </section>
@@ -391,7 +454,7 @@ export function StudentQuizArena({ token }) {
               type="button"
               className={`tab-btn num ${isCurrent ? 'is-active' : ''}`}
               aria-current={isCurrent ? 'step' : undefined}
-              onClick={() => setCurrentIndex(idx)}
+              onClick={() => goToQuestionIndex(idx)}
             >
               <span>{idx + 1}</span>
               {isAnswered && !isCurrent && <CheckCircle2 size={13} aria-hidden="true" />}
@@ -526,13 +589,16 @@ export function StudentQuizArena({ token }) {
           </div>
         )}
 
-        {/* Bottom Prev / Next / Finish Controls */}
-        <div className="row-between hairline-top">
+      </article>
+
+      {/* Fixed Docked Bottom Prev / Next / Finish Bar (always visible side-by-side on mobile & desktop) */}
+      <nav className="arena-nav-bar" aria-label="Navigasi pindah soal">
+        <div className="arena-nav-inner">
           <button
             type="button"
             className="btn btn-secondary"
             disabled={currentIndex === 0}
-            onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+            onClick={() => goToQuestionIndex(Math.max(0, currentIndex - 1))}
           >
             <ArrowLeft size={16} aria-hidden="true" />
             <span>Sebelumnya</span>
@@ -541,10 +607,10 @@ export function StudentQuizArena({ token }) {
           {currentIndex < totalQ - 1 ? (
             <button
               type="button"
-              className="btn btn-secondary"
-              onClick={() => setCurrentIndex((i) => Math.min(totalQ - 1, i + 1))}
+              className="btn btn-primary"
+              onClick={() => goToQuestionIndex(Math.min(totalQ - 1, currentIndex + 1))}
             >
-              <span>Soal Berikutnya</span>
+              <span>Selanjutnya</span>
               <ArrowRight size={16} aria-hidden="true" />
             </button>
           ) : (
@@ -554,11 +620,11 @@ export function StudentQuizArena({ token }) {
               onClick={handleRequestSubmit}
             >
               <Send size={16} aria-hidden="true" />
-              <span>Kumpulkan Jawaban</span>
+              <span>Kumpulkan</span>
             </button>
           )}
         </div>
-      </article>
+      </nav>
 
       {currentIndex < totalQ - 1 && answeredCount === totalQ && (
         <div className="well row-between">

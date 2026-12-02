@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, Camera, CheckCircle2, FileSpreadsheet, Loader2, LogIn } from 'lucide-react';
 import { apiRequest, navigate } from '../utils/api.js';
+import { soundEngine } from '../utils/soundEngine.js';
 
 export function StudentJoin({ search }) {
   const params = new URLSearchParams(search || '');
@@ -53,6 +54,8 @@ export function StudentJoin({ search }) {
       return;
     }
 
+    // Unlock mobile Web Audio context directly inside user submit gesture
+    soundEngine.ensureContext();
     setSubmitting(true);
     try {
       const savedTokenForCode = localStorage.getItem(`wq_tok_${cleanCode}`) || '';

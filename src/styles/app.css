@@ -744,6 +744,35 @@
 .arena-wrap {
   max-width: 880px;
   margin-inline: auto;
+  padding-bottom: var(--space-3xl);
+}
+
+.arena-nav-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  background: var(--color-surface);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  padding-block: var(--space-sm);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left));
+  padding-bottom: max(var(--space-sm), env(safe-area-inset-bottom));
+}
+
+.arena-nav-inner {
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.arena-nav-inner .btn {
+  width: 100%;
+  min-height: 46px;
 }
 
 .progress-track {
@@ -1143,6 +1172,23 @@ dialog.modal-dialog::backdrop {
 
   .panel {
     padding: var(--space-md);
+  }
+
+  .option-tile {
+    min-height: 58px;
+    padding: var(--space-sm);
+  }
+
+  .arabic-callout {
+    font-size: 1.65rem;
+    padding-block: var(--space-sm);
+    padding-inline: var(--space-md);
+  }
+
+  .arena-nav-bar {
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-sm);
+    padding-bottom: max(var(--space-xs), env(safe-area-inset-bottom));
   }
 
   .search-field {
