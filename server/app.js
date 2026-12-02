@@ -717,6 +717,7 @@ function buildSessionHostSummary(session) {
           isCorrect: Boolean(r.isCorrect),
           pointsAwarded: r.pointsAwarded,
           needsManualGrade: Boolean(r.needsManualGrade),
+          checked: Boolean(r.checked),
           answeredAt: r.answeredAt
         }))
     }))
@@ -948,6 +949,7 @@ app.post('/api/responses/:responseId/grade', async (req, res) => {
   resp.pointsAwarded = awarded;
   resp.isCorrect = awarded >= maxPts;
   resp.needsManualGrade = false;
+  resp.checked = true;
 
   const participant = recalculateParticipantTotals(resp.participantId);
   await flushRemoteStore();
@@ -1355,7 +1357,8 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
   );
   if (!question) return res.status(404).json({ error: 'Butir soal tidak ditemukan.' });
 
-  const checkNow = question.type !== 'essay' ? true : Boolean(rawCheckNow);
+  const checkNow =
+    rawCheckNow !== undefined ? Boolean(rawCheckNow) : question.type !== 'essay';
   const existingResp = store.responses.find(
     (r) => r.participantId === participant.id && r.questionId === question.id
   );
@@ -1363,7 +1366,8 @@ app.post('/api/student/session/:token/answer', async (req, res) => {
   // Lock questions once checked/answered so instant feedback cannot be gamed
   if (
     existingResp &&
-    ((question.type !== 'essay' && String(existingResp.answer || '').trim() !== '') ||
+    (((question.type === 'mcq' || question.type === 'tf') &&
+      String(existingResp.answer || '').trim() !== '') ||
       existingResp.checked === true)
   ) {
     return res.json({

@@ -447,6 +447,8 @@ export function TeacherSessionHost({ code }) {
                       {resp ? (
                         resp.needsManualGrade ? (
                           <span className="badge badge-warn">Menunggu Koreksi Guru</span>
+                        ) : (q.type === 'essay' || q.type === 'short') && !resp.checked && selectedStudent.status !== 'finished' ? (
+                          <span className="badge badge-warn">Sedang mengetik / Draf</span>
                         ) : resp.isCorrect ? (
                           <span className="badge badge-success">
                             Benar (+{resp.pointsAwarded} poin)

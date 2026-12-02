@@ -229,20 +229,27 @@ export function StudentQuizArena({ token }) {
   };
 
   const goToQuestionIndex = (nextIdx) => {
+    clearTimeout(shortDebounceRef.current);
+    const curQ = dataRef.current?.questions?.[currentIndex];
+    if (curQ && (curQ.type === 'short' || curQ.type === 'essay') && !feedbackMap[curQ.id]) {
+      const val = answersRef.current[curQ.id];
+      if (val !== undefined && String(val).trim() !== '') {
+        saveAnswerToServer(curQ.id, val, answersRef.current, false, false);
+      }
+    }
     soundEngine.playNavTick();
     setCurrentIndex(nextIdx);
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   };
 
-  const handleTextChange = (questionId, val, isEssay = false) => {
+  const handleTextChange = (questionId, val) => {
     if (feedbackMap[questionId]) return;
     const nextMap = { ...answersRef.current, [questionId]: val };
     setAnswers(nextMap);
-    if (!isEssay) return;
     clearTimeout(shortDebounceRef.current);
     shortDebounceRef.current = setTimeout(() => {
       saveAnswerToServer(questionId, val, nextMap, false, false);
-    }, 550);
+    }, 350);
   };
 
   const handleSpeakQuestion = (question) => {
@@ -680,7 +687,11 @@ export function StudentQuizArena({ token }) {
 
         {/* Answer Input by Question Type */}
         {activeQuestion.type === 'mcq' && (
-          <div className="options-grid" role="radiogroup" aria-label="Pilihan jawaban">
+          <div
+            className={`options-grid ${(activeQuestion.options || []).length === 3 ? 'options-grid--three' : ''}`}
+            role="radiogroup"
+            aria-label="Pilihan jawaban"
+          >
             {(activeQuestion.options || []).map((opt, idx) => {
               const chosen = String(currentAnswer) === String(idx);
               const letter = ['A', 'B', 'C', 'D', 'E'][idx] || String(idx + 1);
@@ -768,7 +779,7 @@ export function StudentQuizArena({ token }) {
                   disabled={isObjectiveLocked}
                   placeholder="Tuliskan jawaban di sini"
                   value={currentAnswer}
-                  onChange={(e) => handleTextChange(activeQuestion.id, e.target.value, false)}
+                  onChange={(e) => handleTextChange(activeQuestion.id, e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault();
@@ -807,7 +818,7 @@ export function StudentQuizArena({ token }) {
               disabled={isObjectiveLocked}
               placeholder="Tuliskan penjelasan lengkap Anda di sini..."
               value={currentAnswer}
-              onChange={(e) => handleTextChange(activeQuestion.id, e.target.value, true)}
+              onChange={(e) => handleTextChange(activeQuestion.id, e.target.value)}
             />
             {!isObjectiveLocked && (
               <div className="row-wrap">
