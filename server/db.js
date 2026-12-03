@@ -62,7 +62,8 @@ const BUILTIN_IDS = [
   'quiz_ttq_part2_sd2',
   'quiz_arab_buah_sd2',
   'quiz_arab_warna_sd2',
-  'quiz_biologi_sma_x'
+  'quiz_biologi_sma_x',
+  'quiz_sosiologi_sma_x'
 ];
 
 let builtinQuizzesSnapshot = [];
@@ -315,7 +316,12 @@ const SYNONYM_GROUPS = [
   ['lipid', 'lemak', 'amplop'],
   ['asli', 'habitat', 'alamiah'],
   ['buatan', 'penangkaran'],
-  ['lisis', 'pecah', 'hancur']
+  ['lisis', 'pecah', 'hancur'],
+  ['primer', 'agraris'],
+  ['sekunder', 'industri', 'manufaktur'],
+  ['tersier', 'jasa', 'perdagangan'],
+  ['liberal', 'kapitalisme', 'pasar'],
+  ['komando', 'terpusat', 'sosialisme']
 ];
 
 const SYNONYM_MAP = new Map();
@@ -2519,317 +2525,638 @@ if (!store.quizzes.some((q) => q.id === BIOLOGI_X_ID)) {
     subject: 'Biologi',
     grade: 'Kelas X SMA',
     description:
-      'Latihan Persiapan Ujian Biologi SMA Kelas X sesuai 14 Poin Kisi-Kisi (25 Pilihan Ganda A-C & 5 Esai): Keanekaragaman Hayati, Klasifikasi, Virus, dan Protokol Kesehatan.',
+      'Latihan Persiapan Ujian Biologi SMA Kelas X sesuai 14 Poin Kisi-Kisi (45 Pilihan Ganda A-E & 5 Esai): Keanekaragaman Hayati, Klasifikasi, Virus, dan Protokol Kesehatan.',
     deletedAt: null,
     createdAt: now,
     updatedAt: now
   });
 
   const biologiXQuestions = [
-    // --- 25 Pilihan Ganda (A-C) x 2 poin = 50 ---
+    // --- 45 Pilihan Ganda (A-E) x 2 poin = 90 ---
+    // Kisi 1: 3 Tingkat Keanekaragaman Hayati (1-4)
     {
       type: 'mcq',
       stem: 'Variasi kelapa gading, kelapa hijau, dan kelapa kopyor merupakan contoh keanekaragaman hayati tingkat...',
-      options: ['Gen', 'Jenis (spesies)', 'Ekosistem'],
+      options: ['Gen', 'Jenis (spesies)', 'Ekosistem', 'Populasi', 'Bioma'],
       correctAnswer: '0',
-      explanation: 'Ketiga variasi kelapa tersebut masih berada dalam satu spesies yang sama sehingga menunjukkan keanekaragaman tingkat gen.',
+      explanation: 'Ketiga variasi kelapa tersebut berada dalam satu spesies yang sama sehingga menunjukkan keanekaragaman tingkat gen.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Harimau, singa, macan tutul, dan kucing rumah berada dalam satu famili Felidae. Variasi antarhewan tersebut termasuk keanekaragaman tingkat...',
-      options: ['Gen', 'Jenis (spesies)', 'Ekosistem'],
-      correctAnswer: '1',
-      explanation: 'Variasi antarspesies berbeda dalam satu famili atau genus yang sama (seperti Felidae atau Fabaceae) merupakan keanekaragaman tingkat jenis.',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Dua individu dikelompokkan dalam satu spesies yang sama apabila mampu melakukan perkawinan secara alami (interbreeding) dan menghasilkan keturunan yang...',
-      options: ['Steril (mandul)', 'Fertil (subur)', 'Hibrida'],
-      correctAnswer: '1',
-      explanation: 'Syarat utama satu spesies adalah kemiripan ciri morfologi, anatomi, fisiologi, serta mampu kawin alami dan menghasilkan keturunan fertil (mampu berkembang biak kembali).',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Pasangan hewan endemik Indonesia beserta daerah asalnya yang tepat adalah...',
+      stem: 'Mangga gadung, mangga manalagi, dan mangga harum manis memiliki perbedaan rasa, aroma, dan bentuk buah meskipun berasal dari satu spesies. Hal ini membuktikan adanya variasi...',
       options: [
-        'Badak bercula satu (Rhinoceros sondaicus) di Ujung Kulon, Banten',
-        'Anoa (Bubalus depressicornis) di Kalimantan',
-        'Jalak Bali (Leucopsar rothschildi) di Papua'
+        'Interaksi biotik dan abiotik',
+        'Susunan gen dalam satu spesies',
+        'Antarfamili tumbuhan berbiji',
+        'Zona biogeografi Malesiana',
+        'Komunitas klimaks daratan'
       ],
-      correctAnswer: '0',
-      explanation: 'Badak bercula satu adalah fauna endemik Ujung Kulon, Banten; Anoa berasal dari Sulawesi; dan Jalak Bali berasal dari Bali.',
+      correctAnswer: '1',
+      explanation: 'Perbedaan sifat dalam satu spesies yang sama disebabkan oleh variasi susunan gen (keanekaragaman tingkat gen).',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Tumbuhan endemik khas Bengkulu yang terkenal sebagai bunga padma raksasa memiliki nama ilmiah...',
+      stem: 'Kacang tanah, kacang hijau, kacang panjang, dan kacang kedelai dikelompokkan dalam famili Fabaceae. Variasi antarspesies tersebut termasuk keanekaragaman tingkat...',
+      options: ['Gen', 'Individu', 'Jenis (spesies)', 'Ekosistem', 'Takson'],
+      correctAnswer: '2',
+      explanation: 'Variasi antarspesies berbeda yang masih satu famili atau genus (seperti Fabaceae dan Felidae) merupakan keanekaragaman tingkat jenis.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Keanekaragaman tingkat ekosistem terbentuk akibat adanya variasi...',
+      options: [
+        'Warna bunga mawar merah, putih, dan kuning',
+        'Susunan kromosom dalam satu individu',
+        'Spesies kucing rumah dan harimau dalam satu genus',
+        'Interaksi antara komunitas biotik dengan lingkungan fisiknya (abiotik)',
+        'Bentuk paruh burung dalam satu populasi'
+      ],
+      correctAnswer: '3',
+      explanation: 'Keanekaragaman tingkat ekosistem terjadi karena variasi interaksi antara komunitas makhluk hidup (biotik) dan lingkungan fisiknya (abiotik).',
+      points: 2
+    },
+
+    // Kisi 2: Pengertian Spesies (5-6)
+    {
+      type: 'mcq',
+      stem: 'Dua individu dikelompokkan dalam satu spesies yang sama apabila memiliki persamaan ciri morfologi, anatomi, fisiologi yang dekat, serta mampu kawin alami dan menghasilkan keturunan...',
+      options: ['Steril', 'Hibrida mandul', 'Kloning', 'Mutasi', 'Fertil (subur)'],
+      correctAnswer: '4',
+      explanation: 'Satu spesies ditandai kemampuan perkawinan alami (interbreeding) yang menghasilkan keturunan fertil (mampu berkembang biak kembali).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Istilah ilmiah untuk kemampuan individu dalam satu spesies melakukan perkawinan secara alami dan menghasilkan keturunan subur disebut...',
+      options: ['Interbreeding', 'Endemisme', 'Domestikasi', 'Hibridisasi steril', 'Speciation'],
+      correctAnswer: '0',
+      explanation: 'Perkawinan alami antarindividu sejenis yang menghasilkan keturunan fertil disebut interbreeding.',
+      points: 2
+    },
+
+    // Kisi 3: Spesies Endemik di Indonesia (7-11)
+    {
+      type: 'mcq',
+      stem: 'Organisme asli yang hanya ditemukan hidup secara alami di wilayah geografis tertentu dan tidak ditemukan di belahan dunia lain disebut spesies...',
+      options: ['Kosmopolit', 'Endemik', 'Introduksi', 'Eksotik', 'Migran'],
+      correctAnswer: '1',
+      explanation: 'Spesies endemik hanya ditemukan hidup secara alami di daerah geografis tertentu.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pasangan hewan endemik Indonesia beserta habitat aslinya yang tepat adalah...',
+      options: [
+        'Komodo (Varanus komodoensis) di Kalimantan',
+        'Jalak Bali (Leucopsar rothschildi) di Papua',
+        'Badak bercula satu (Rhinoceros sondaicus) di Ujung Kulon, Banten',
+        'Anoa (Bubalus depressicornis) di Pulau Jawa',
+        'Orangutan (Pongo pygmaeus) di Flores'
+      ],
+      correctAnswer: '2',
+      explanation: 'Badak bercula satu hidup endemik di Ujung Kulon, Banten; Komodo di Komodo/Rinca/Flores; Anoa di Sulawesi; Jalak Bali di Bali.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Anoa (Bubalus depressicornis) dan Babirusa merupakan contoh fauna endemik Indonesia yang berasal dari pulau...',
+      options: ['Sumatra', 'Kalimantan', 'Jawa', 'Sulawesi', 'Papua'],
+      correctAnswer: '3',
+      explanation: 'Anoa dan Babirusa adalah fauna endemik khas Pulau Sulawesi.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tumbuhan endemik khas Bengkulu yang terkenal sebagai padma raksasa memiliki nama ilmiah...',
       options: [
         'Amorphophallus titanum',
-        'Rafflesia arnoldii',
-        'Coelogyne pandurata'
+        'Diospyros celebica',
+        'Pometia pinnata',
+        'Coelogyne pandurata',
+        'Rafflesia arnoldii'
       ],
-      correctAnswer: '1',
-      explanation: 'Padma raksasa di Bengkulu adalah Rafflesia arnoldii, sedangkan Amorphophallus titanum adalah bunga bangkai raksasa di Sumatra dan Coelogyne pandurata adalah anggrek hitam Kalimantan.',
+      correctAnswer: '4',
+      explanation: 'Padma raksasa di Bengkulu adalah Rafflesia arnoldii; Amorphophallus titanum adalah bunga bangkai raksasa Sumatra.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Apabila satu spesies predator puncak endemik mengalami kepunahan di habitat aslinya, dampak langsung terhadap rantai makanan adalah...',
+      stem: 'Nama ilmiah yang tepat untuk anggrek hitam endemik Kalimantan dan matoa endemik Papua secara berurutan adalah...',
       options: [
-        'Populasi mangsanya meningkat tak terkendali dan keseimbangan ekosistem terganggu',
-        'Keanekaragaman plasma nutfah bertambah pesat',
-        'Daya lenting lingkungan menjadi lebih kuat terhadap perubahan iklim'
+        'Coelogyne pandurata dan Pometia pinnata',
+        'Diospyros celebica dan Rafflesia arnoldii',
+        'Amorphophallus titanum dan Pometia pinnata',
+        'Rafflesia arnoldii dan Coelogyne pandurata',
+        'Santalum album dan Metroxylon sagu'
       ],
       correctAnswer: '0',
-      explanation: 'Kepunahan spesies memutus jaring-jaring makanan: populasi mangsa meledak dan keseimbangan serta daya lenting lingkungan menurun.',
+      explanation: 'Anggrek hitam Kalimantan adalah Coelogyne pandurata dan Matoa Papua adalah Pometia pinnata.',
+      points: 2
+    },
+
+    // Kisi 4: Dampak Negatif Ekologi Kepunahan Spesies Endemik (12-14)
+    {
+      type: 'mcq',
+      stem: 'Jika satu spesies predator endemik punah di habitat aslinya, dampak langsung terhadap rantai makanan adalah...',
+      options: [
+        'Jumlah produsen meningkat drastis tanpa kendali',
+        'Populasi mangsanya meledak tak terkendali dan kestabilan ekosistem terganggu',
+        'Predator puncak di atasnya makin berkembang biak cepat',
+        'Terbentuk spesies endemik baru dalam waktu singkat',
+        'Daya lenting ekosistem meningkat terhadap bencana'
+      ],
+      correctAnswer: '1',
+      explanation: 'Hilangnya satu spesies memutus rantai makanan sehingga populasi mangsanya meledak dan predator di atasnya terancam punah.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Kepunahan spesies endemik mengakibatkan hilangnya informasi genetik unik yang tidak dapat digantikan oleh spesies lain. Dampak tersebut dikenal sebagai...',
+      stem: 'Kepunahan suatu spesies endemik mengakibatkan hilangnya informasi genetik unik secara permanen yang tidak dapat digantikan oleh spesies lain. Hal ini disebut...',
       options: [
+        'Terhentinya suksesi hutan',
+        'Meningkatnya daya lenting lingkungan',
         'Hilangnya plasma nutfah (sumber daya genetik)',
-        'Meningkatnya penyerbukan alami',
-        'Terjadinya suksesi primer'
+        'Bertambahnya variasi tingkat ekosistem',
+        'Terputusnya siklus biogeokimia nitrogen'
       ],
-      correctAnswer: '0',
-      explanation: 'Hilangnya spesies endemik berarti hilangnya plasma nutfah atau sumber daya genetik unik secara permanen.',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Ekosistem perairan dangkal dan jernih dengan suhu 25–30 °C yang didominasi hewan karang (Cnidaria) bersimbiosis dengan alga Zooxanthellae adalah...',
-      options: ['Ekosistem mangrove', 'Ekosistem pantai', 'Ekosistem terumbu karang'],
       correctAnswer: '2',
-      explanation: 'Terumbu karang berada di laut dangkal jernih hangat agar cahaya matahari menembus dasar bagi simbiosis karang dan alga Zooxanthellae.',
+      explanation: 'Plasma nutfah adalah sumber daya genetik unik yang hilang permanen bila spesies endemik punah.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Tumbuhan pada ekosistem mangrove (seperti Rhizophora dan Avicennia) beradaptasi pada tanah berlumpur miskin oksigen dengan memiliki...',
+      stem: 'Fungsi ekologis spesifik yang langsung terhenti apabila burung atau serangga penyerbuk endemik mengalami kepunahan adalah...',
       options: [
-        'Daun berduri untuk mengurangi penguapan',
+        'Fotosintesis alga di laut dangkal',
+        'Pembentukan akar napas pada bakau',
+        'Pelapukan batuan menjadi pasir pantai',
+        'Penyerbukan bunga dan regenerasi tumbuhan hutan',
+        'Pengendapan lumpur di muara sungai'
+      ],
+      correctAnswer: '3',
+      explanation: 'Hilangnya penyerbuk atau pemencar biji endemik mengganggu keseimbangan ekosistem dan menurunkan regenerasi hutan.',
+      points: 2
+    },
+
+    // Kisi 5: Ciri-Ciri 5 Ekosistem (15-20)
+    {
+      type: 'mcq',
+      stem: 'Ekosistem perairan laut dangkal dan jernih bersuhu 25–30 °C dengan kadar garam stabil serta didominasi hewan karang (Cnidaria) adalah...',
+      options: [
+        'Ekosistem mangrove',
+        'Ekosistem pantai',
+        'Ekosistem estuari',
+        'Ekosistem laut dalam',
+        'Ekosistem terumbu karang'
+      ],
+      correctAnswer: '4',
+      explanation: 'Ekosistem terumbu karang berada di perairan laut dangkal jernih hangat agar cahaya matahari menembus dasar.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada ekosistem terumbu karang, hewan karang (Cnidaria) menjalin simbiosis mutualisme dengan alga mikroskopis yang disebut...',
+      options: ['Zooxanthellae', 'Rhizophora', 'Avicennia', 'Dipterocarpaceae', 'Metroxylon'],
+      correctAnswer: '0',
+      explanation: 'Hewan karang bersimbiosis dengan alga Zooxanthellae yang membutuhkan cahaya matahari di laut dangkal jernih.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Ciri adaptasi tumbuhan mangrove (Rhizophora dan Avicennia) terhadap tanah pesisir berlumpur yang miskin oksigen dan berair payau adalah memiliki...',
+      options: [
+        'Daun berbentuk jarum dan batang berduri',
         'Akar napas (pneumatofor) dan akar tunjang',
-        'Tumbuhan epifit dan kanopi sangat rapat'
+        'Batang merambat liana di kanopi rapat',
+        'Daun tipis lebar yang cepat gugur',
+        'Ujung daun berduri tanpa akar'
       ],
       correctAnswer: '1',
-      explanation: 'Tumbuhan mangrove hidup di air payau dengan tanah miskin oksigen sehingga memiliki akar napas (pneumatofor) dan akar tunjang.',
+      explanation: 'Tanah mangrove yang miskin oksigen di zona pasang surut membuat tumbuhan beradaptasi dengan akar napas (pneumatofor) dan akar tunjang.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Ekosistem yang ditandai curah hujan sangat tinggi (> 2.000 mm/tahun), berkanopi rapat, dasar hutan lembap, serta banyak tumbuhan epifit (anggrek) dan liana (rotan) adalah...',
-      options: ['Hutan hujan tropis', 'Savana (sabana)', 'Ekosistem pantai'],
+      stem: 'Ekosistem daratan berupa padang rumput luas yang diselingi pepohonan atau semak jarang (seperti akasia) dengan musim kemarau panjang adalah...',
+      options: ['Hutan hujan tropis', 'Taiga', 'Savana (sabana)', 'Tundra', 'Hutan mangrove'],
+      correctAnswer: '2',
+      explanation: 'Savana memiliki padang rumput luas dengan pohon tahan kering tumbuh jarang, curah hujan rendah-sedang, dan dihuni herbivora besar.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Ciri khas ekosistem hutan hujan tropis sehingga memiliki keanekaragaman hayati tertinggi di dunia adalah...',
+      options: [
+        'Curah hujan < 250 mm/tahun dan tanah berpasir tandus',
+        'Didominasi rumput-rumputan dan musim kemarau panjang',
+        'Terletak di zona pasang surut bersalinitas payau',
+        'Curah hujan > 2.000 mm/tahun, berkanopi rapat, banyak epifit dan liana',
+        'Didominasi hewan karang dan ikan hias laut'
+      ],
+      correctAnswer: '3',
+      explanation: 'Hutan hujan tropis memiliki curah hujan sangat tinggi (> 2.000 mm/tahun), sinar matahari sepanjang tahun, kanopi rapat, serta banyak epifit (anggrek) dan liana (rotan).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tumbuhan seperti pandan laut, kangkung pantai, dan pohon kelapa beradaptasi di ekosistem pantai yang berangin kencang dan berombak dengan ciri...',
+      options: [
+        'Akar napas pneumatofor di lumpur payau',
+        'Hidup menempel sebagai epifit di pohon tinggi',
+        'Batang berongga tanpa jaringan kayu',
+        'Akar pendek serabut dan daun sangat tipis',
+        'Daun tebal/berlilin dan akar yang panjang'
+      ],
+      correctAnswer: '4',
+      explanation: 'Tumbuhan ekosistem pantai beradaptasi terhadap hempasan ombak, angin, dan suhu ekstrem dengan daun tebal/berlilin serta akar panjang.',
+      points: 2
+    },
+
+    // Kisi 6: Biogeografi Fauna Wallace & Weber (21-24)
+    {
+      type: 'mcq',
+      stem: 'Persebaran fauna Indonesia dibagi menjadi tiga zona utama (Asiatis, Peralihan, dan Australis) berdasarkan dua garis batas biogeografi, yaitu garis...',
+      options: [
+        'Wallace dan Weber',
+        'Linnaeus dan Darwin',
+        'Horton dan Hunt',
+        'Gillin dan Weber',
+        'Khatulistiwa dan Wallace'
+      ],
       correctAnswer: '0',
-      explanation: 'Hutan hujan tropis memiliki keanekaragaman hayati tertinggi dengan curah hujan > 2.000 mm/tahun, kanopi rapat, epifit, dan liana.',
+      explanation: 'Garis Wallace dan Garis Weber membagi zona fauna Indonesia menjadi Tipe Asiatis, Tipe Peralihan (Wallacea), dan Tipe Australis.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Berdasarkan Garis Wallace dan Weber, fauna Indonesia Tipe Peralihan (Wallacea) mencakup wilayah Sulawesi, Nusa Tenggara, dan Maluku bagian barat. Contoh hewannya adalah...',
+      stem: 'Wilayah Sumatra, Jawa, Kalimantan, dan Bali termasuk zona fauna Tipe Asiatis (Oriental) yang dicirikan oleh keberadaan...',
       options: [
-        'Gajah sumatra, harimau sumatra, orangutan',
-        'Anoa, babirusa, komodo, maleo, tarsius',
-        'Kanguru pohon, kasuari, burung cenderawasih'
+        'Mamalia berkantung seperti kanguru pohon dan walabi',
+        'Mamalia berukuran besar seperti gajah, harimau, badak bercula satu, banteng, tapir',
+        'Fauna endemik anoa, babirusa, maleo, dan tarsius',
+        'Burung kasuari dan cenderawasih berwarna cerah',
+        'Hewan monotremata bertelur'
       ],
       correctAnswer: '1',
-      explanation: 'Anoa, babirusa, komodo, maleo, dan tarsius adalah fauna endemik khas zona Peralihan (Wallacea).',
+      explanation: 'Tipe Asiatis (Oriental) di Indonesia bagian barat dihuni mamalia berukuran besar seperti gajah sumatra, harimau sumatra, badak bercula satu, orangutan, banteng, dan tapir.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Hewan berkantung seperti kanguru pohon dan walabi serta burung berwarna cerah seperti cenderawasih dan kasuari merupakan ciri khas zona biogeografi...',
+      stem: 'Kelompok fauna khas yang seluruhnya berasal dari zona Tipe Peralihan (Wallacea) adalah...',
       options: [
-        'Tipe Asiatis (Oriental)',
-        'Tipe Peralihan (Wallacea)',
-        'Tipe Australis'
+        'Gajah sumatra, tapir, orangutan',
+        'Walabi, kanguru pohon, kasuari',
+        'Anoa, babirusa, komodo, kuskus beruang, maleo, tarsius',
+        'Harimau sumatra, banteng, kakatua raja',
+        'Badak bercula satu, cenderawasih, orangutan'
       ],
       correctAnswer: '2',
-      explanation: 'Zona Australis meliputi Papua dan Kepulauan Aru dengan ciri mamalia berkantung serta burung berwarna cerah seperti cenderawasih dan kasuari.',
+      explanation: 'Sulawesi, Nusa Tenggara, dan Maluku bagian barat (Wallacea) dihuni anoa, babirusa, komodo, kuskus beruang, maleo, dan tarsius.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Flora Indonesia Dataran Sunda (Sumatra, Jawa, Kalimantan) didominasi oleh pohon berkayu keras dari famili...',
-      options: ['Dipterocarpaceae (meranti, keruing, kapur)', 'Eucalyptus dan sagu', 'Sabana cendana dan lontar'],
+      stem: 'Kanguru pohon, walabi, burung cenderawasih, kasuari, dan kakatua raja merupakan fauna khas Indonesia bagian timur pada zona...',
+      options: [
+        'Tipe Asiatis',
+        'Tipe Oriental',
+        'Tipe Peralihan',
+        'Tipe Australis',
+        'Tipe Neotropik'
+      ],
+      correctAnswer: '3',
+      explanation: 'Papua dan Kepulauan Aru merupakan zona Tipe Australis dengan ciri mamalia berkantung dan burung berwarna cerah.',
+      points: 2
+    },
+
+    // Kisi 7: Biogeografi Flora Malesiana (25-28)
+    {
+      type: 'mcq',
+      stem: 'Secara biogeografi tumbuhan, seluruh wilayah flora Indonesia termasuk ke dalam kawasan besar yang dikenal sebagai...',
+      options: ['Oriental', 'Neartik', 'Ethiopian', 'Palearktik', 'Malesiana'],
+      correctAnswer: '4',
+      explanation: 'Wilayah flora Indonesia termasuk dalam kawasan Malesiana yang terbagi menjadi Dataran Sunda, Daerah Peralihan, dan Dataran Sahul.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Flora Dataran Sunda (Sumatra, Jawa, Kalimantan) banyak didominasi pohon berkayu keras dari famili...',
+      options: [
+        'Dipterocarpaceae (meranti, keruing, kapur)',
+        'Myrtaceae (kayu putih)',
+        'Arecaceae (nipah dan sagu)',
+        'Santalaceae (cendana)',
+        'Cactaceae (kaktus gurun)'
+      ],
       correctAnswer: '0',
-      explanation: 'Flora Dataran Sunda (Asiatis) didominasi famili Dipterocarpaceae seperti meranti, keruing, dan kapur.',
+      explanation: 'Flora Dataran Sunda (Asiatis) didominasi pohon berkayu keras famili Dipterocarpaceae seperti meranti, keruing, dan kapur.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Kayu eboni (Diospyros celebica) dan pohon cendana (Santalum album) merupakan contoh flora khas dari zona...',
+      stem: 'Kayu eboni (Diospyros celebica), pohon cendana (Santalum album), lontar, cengkih, dan pala adalah tumbuhan khas dari wilayah flora...',
       options: [
         'Dataran Sunda (Asiatis)',
         'Daerah Peralihan (Wallacea)',
-        'Dataran Sahul (Australis)'
+        'Dataran Sahul (Australis)',
+        'Ekosistem Terumbu Karang',
+        'Savana Afrika'
       ],
       correctAnswer: '1',
-      explanation: 'Kayu eboni, cendana, lontar, cengkih, dan pala adalah flora khas Daerah Peralihan (Wallacea), sedangkan sagu dan matoa khas Dataran Sahul.',
+      explanation: 'Daerah Peralihan (Sulawesi, Nusa Tenggara, Maluku) memiliki vegetasi sabana/hutan musim seperti kayu eboni, cendana, lontar, cengkih, dan pala.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Pelestarian makhluk hidup di luar habitat aslinya melalui Kebun Raya Bogor, Taman Safari, atau Bank Biji disebut konservasi...',
-      options: ['In situ', 'Ex situ', 'Reboisasi'],
-      correctAnswer: '1',
-      explanation: 'Konservasi Ex Situ dilakukan di luar habitat asli (seperti Kebun Raya dan Bank Biji), sedangkan In Situ langsung di habitat aslinya (seperti Taman Nasional).',
+      stem: 'Contoh tumbuhan khas Flora Dataran Sahul (Australis) yang meliputi Papua dan sekitarnya serta mirip flora Australia utara adalah...',
+      options: [
+        'Meranti, keruing, kapur, jati',
+        'Cendana, lontar, cengkih, pala',
+        'Sagu (Metroxylon sagu), matoa (Pometia pinnata), kayu putih (Melaleuca), dan nipah',
+        'Rafflesia arnoldii dan anggrek hitam',
+        'Eboni dan kaktus'
+      ],
+      correctAnswer: '2',
+      explanation: 'Dataran Sahul memiliki kemiripan dengan flora Australia utara, antara lain pohon sagu, matoa, kayu putih, dan nipah.',
+      points: 2
+    },
+
+    // Kisi 8: Jenis Konservasi In Situ & Ex Situ (29-31)
+    {
+      type: 'mcq',
+      stem: 'Pelestarian makhluk hidup secara langsung di dalam habitat aslinya tanpa memindahkannya ke tempat lain disebut konservasi...',
+      options: ['Ex situ', 'Reklamasi', 'Domestikasi', 'In situ', 'Transmigrasi'],
+      correctAnswer: '3',
+      explanation: 'Konservasi In Situ melestarikan makhluk hidup langsung di dalam habitat aslinya.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Cabang ilmu biologi yang mempelajari pengelompokan dan pengkategorian makhluk hidup secara sistematis ke dalam tingkatan takson disebut...',
-      options: ['Ekologi', 'Taksonomi', 'Virologi'],
-      correctAnswer: '1',
-      explanation: 'Ilmu yang mempelajari klasifikasi makhluk hidup ke dalam tingkatan takson disebut Taksonomi.',
+      stem: 'Berikut ini yang merupakan contoh kawasan konservasi In Situ di Indonesia adalah...',
+      options: [
+        'Kebun Raya Bogor dan Bank Biji',
+        'Taman Safari dan Kebun Binatang',
+        'Kebun Plasma Nutfah dan Herbarium',
+        'Akuarium Laut dan Penangkaran Kota',
+        'Taman Nasional Ujung Kulon, Cagar Alam, dan Suaka Margasatwa'
+      ],
+      correctAnswer: '4',
+      explanation: 'Taman Nasional (TN Ujung Kulon, TN Komodo, TN Gunung Leuser), Cagar Alam, Suaka Margasatwa, dan Hutan Lindung merupakan contoh konservasi In Situ.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Menurut aturan Binomial Nomenklatur yang diperkenalkan oleh Carolus Linnaeus, penulisan nama ilmiah padi yang benar saat diketik adalah...',
-      options: ['oryza Sativa', 'Oryza sativa (dicetak miring)', 'ORYZA SATIVA'],
+      stem: 'Kebun Raya Bogor, Taman Safari, Kebun Plasma Nutfah, dan Bank Biji merupakan wujud pelestarian dengan pendekatan...',
+      options: [
+        'Konservasi Ex Situ',
+        'Konservasi In Situ',
+        'Cagar Alam',
+        'Suaka Margasatwa',
+        'Hutan Lindung'
+      ],
+      correctAnswer: '0',
+      explanation: 'Kebun Raya, Kebun Binatang, Taman Safari, Kebun Plasma Nutfah, dan Bank Biji dilakukan di luar habitat asli (Ex Situ).',
+      points: 2
+    },
+
+    // Kisi 9: Pengertian Klasifikasi & Taksonomi (32-33)
+    {
+      type: 'mcq',
+      stem: 'Suatu cara pengelompokan dan pengkategorian organisme secara sistematis ke dalam tingkatan takson berdasarkan persamaan dan perbedaan ciri-cirinya disebut...',
+      options: [
+        'Adaptasi makhluk hidup',
+        'Klasifikasi makhluk hidup',
+        'Konservasi hayati',
+        'Biogeografi fauna',
+        'Replikasi virion'
+      ],
       correctAnswer: '1',
+      explanation: 'Klasifikasi makhluk hidup adalah pengelompokan organisme secara sistematis ke dalam tingkatan takson tertentu.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Ilmu yang khusus mempelajari tata cara klasifikasi makhluk hidup disebut...',
+      options: ['Morfologi', 'Ekologi', 'Taksonomi', 'Virologi', 'Fisiologi'],
+      correctAnswer: '2',
+      explanation: 'Cabang ilmu biologi yang mempelajari klasifikasi makhluk hidup adalah Taksonomi.',
+      points: 2
+    },
+
+    // Kisi 10: Binomial Nomenklatur (34-36)
+    {
+      type: 'mcq',
+      stem: 'Sistem tata nama ganda (Binomial Nomenklatur) untuk memberikan nama ilmiah universal bagi setiap spesies diperkenalkan oleh...',
+      options: [
+        'Max Weber',
+        'Alfred Russel Wallace',
+        'Charles Darwin',
+        'Carolus Linnaeus',
+        'Louis Pasteur'
+      ],
+      correctAnswer: '3',
+      explanation: 'Sistem Binomial Nomenklatur diperkenalkan oleh Carolus Linnaeus.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Penulisan nama ilmiah tumbuhan padi yang memenuhi seluruh aturan Binomial Nomenklatur saat diketik adalah...',
+      options: [
+        'oryza sativa',
+        'Oryza Sativa',
+        'ORYZA SATIVA',
+        'oryza Sativa',
+        'Oryza sativa (dicetak miring)'
+      ],
+      correctAnswer: '4',
       explanation: 'Kata pertama (Genus) diawali huruf kapital, kata kedua (penunjuk spesies) huruf kecil semua, dan dicetak miring (italic) jika diketik.',
       points: 2
     },
     {
       type: 'mcq',
-      stem: 'Jika penunjuk spesies terdiri atas tiga kata seperti pada bunga kembang sepatu (varietas/subspesies) saat ditulis tangan, aturan yang benar adalah...',
+      stem: 'Jika nama ilmiah kembang sepatu (Hibiscus rosa-sinensis) ditulis tangan di buku catatan, aturan penulisan yang benar adalah...',
       options: [
-        'Kata kedua dan ketiga digabung atau diberi tanda hubung, serta digarisbawahi terpisah per kata',
-        'Semua kata ditulis dengan huruf kapital dan tanpa garis bawah',
-        'Kata pertama dan kedua digabung tanpa spasi'
+        'Kata kedua dan ketiga dihubungkan tanda hubung/digabung serta diberi garis bawah terpisah per kata',
+        'Ditulis miring tanpa garis bawah dan seluruhnya huruf kapital',
+        'Digabung menjadi satu kata panjang tanpa spasi',
+        'Kata pertama huruf kecil dan kata kedua huruf kapital',
+        'Diberi satu garis bawah panjang menyambung tanpa spasi'
       ],
       correctAnswer: '0',
-      explanation: 'Pada Hibiscus rosa-sinensis, kata kedua dan ketiga dihubungkan dengan tanda hubung (atau digabung) dan digarisbawahi terpisah per kata bila ditulis tangan.',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Virus disebut bersifat aseluler dan merupakan parasit obligat intraseluler karena...',
-      options: [
-        'Memiliki dinding sel peptidoglikan dan hidup bebas di air',
-        'Tidak memiliki struktur sel dan hanya dapat memperbanyak diri di dalam sel inang hidup',
-        'Memiliki DNA dan RNA sekaligus di dalam inti sel sejati'
-      ],
-      correctAnswer: '1',
-      explanation: 'Virus tidak memiliki organel sel (aseluler), hanya punya DNA saja atau RNA saja, dan di luar sel inang berbentuk kristal mati (virion).',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Ukuran virus sangat kecil (ultramikroskopis) sekitar 20–300 nanometer sehingga hanya dapat diamati menggunakan...',
-      options: ['Lup (kaca pembesar)', 'Mikroskop cahaya biasa', 'Mikroskop elektron'],
-      correctAnswer: '2',
-      explanation: 'Karena berukuran 20–300 nm, struktur virus hanya dapat dilihat menggunakan mikroskop elektron.',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Urutan tahapan siklus litik pada reproduksi virus yang benar adalah...',
-      options: [
-        'Adsorpsi – Penetrasi – Sintesis – Perakitan – Lisis',
-        'Penetrasi – Adsorpsi – Pembelahan – Perakitan – Lisis',
-        'Adsorpsi – Penggabungan – Pembelahan – Sintesis – Lisis'
-      ],
-      correctAnswer: '0',
-      explanation: 'Tahapan siklus litik secara berurutan: Adsorpsi (menempel), Penetrasi (injeksi genetik), Sintesis (eklifase), Perakitan, dan Lisis (pecahnya sel inang oleh enzim lisozim).',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Perbedaan utama siklus lisogenik dibanding siklus litik adalah pada siklus lisogenik terjadi fase penggabungan yang membentuk...',
-      options: ['Virion bebas', 'Profage (asam nukleat virus menyisip ke kromosom inang)', 'Enzim lisozim'],
-      correctAnswer: '1',
-      explanation: 'Pada siklus lisogenik, materi genetik virus menyisip ke kromosom sel inang membentuk profage dan ikut mengganda saat sel inang membelah tanpa langsung merusak sel.',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Pada struktur Bakteriofage (T4 Phage), bagian yang berfungsi mengenali reseptor serta menempel pada dinding sel bakteri adalah...',
-      options: ['Kapsid kepala', 'Serabut ekor', 'Leher'],
-      correctAnswer: '1',
-      explanation: 'Serabut ekor bakteriofage berperan mengenali reseptor spesifik dan menempel pada dinding sel bakteri saat tahap adsorpsi.',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Pada permukaan amplop Virus Influenza terdapat duri glikoprotein Hemaglutinin (HA) dan Neuraminidase (NA). Fungsi Hemaglutinin (HA) adalah...',
-      options: [
-        'Menempel pada sel saluran pernapasan inang',
-        'Melindungi materi genetik DNA untai ganda',
-        'Memecah dinding sel bakteri dengan lisozim'
-      ],
-      correctAnswer: '0',
-      explanation: 'Hemaglutinin (HA) berfungsi menempel pada sel saluran pernapasan, sedangkan Neuraminidase (NA) membantu pelepasan virus baru dari sel inang.',
-      points: 2
-    },
-    {
-      type: 'mcq',
-      stem: 'Mencuci tangan memakai sabun minimal 20 detik atau menggunakan hand sanitizer beralkohol minimal 60% efektif mencegah penularan Virus Influenza dan SARS-CoV-2 karena...',
-      options: [
-        'Memperbanyak jumlah sel darah merah di kulit',
-        'Merusak lapisan lipid amplop (selubung) virus sehingga virus menjadi tidak aktif',
-        'Mengubah RNA virus menjadi DNA inang'
-      ],
-      correctAnswer: '1',
-      explanation: 'Sabun dan alkohol minimal 60% bekerja melarutkan dan merusak lapisan lipid amplop pelindung luar virus.',
+      explanation: 'Jika ditulis tangan, nama ilmiah diberi garis bawah terpisah per kata; untuk tiga kata, kata kedua dan ketiga digabung atau dihubungkan tanda hubung.',
       points: 2
     },
 
-    // --- 5 Soal Esai x 10 poin = 50 ---
+    // Kisi 11: Ciri-Ciri Virus (37-39)
+    {
+      type: 'mcq',
+      stem: 'Virus berada di perbatasan antara benda mati dan makhluk hidup (metaorganisme). Ciri utama virus bersifat aseluler berarti virus...',
+      options: [
+        'Memiliki dinding sel dan inti sejati',
+        'Tidak memiliki struktur sel (tanpa sitoplasma, membran sel, ribosom, maupun inti sel)',
+        'Mampu melakukan fotosintesis sendiri di luar sel inang',
+        'Memiliki DNA dan RNA sekaligus dalam satu virion',
+        'Berukuran lebih besar daripada sel bakteri'
+      ],
+      correctAnswer: '1',
+      explanation: 'Aseluler berarti virus bukan sel karena tidak memiliki sitoplasma, membran sel, ribosom, maupun inti sel.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Virus tergolong berukuran ultramikroskopis sekitar 20–300 nanometer sehingga hanya dapat diamati menggunakan...',
+      options: ['Lup biasa', 'Mikroskop cahaya monokuler', 'Mikroskop elektron', 'Teleskop refraktor', 'Stetoskop'],
+      correctAnswer: '2',
+      explanation: 'Virus berukuran 20–300 nm hanya dapat diamati dengan perbesaran tinggi mikroskop elektron.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Di luar sel inang yang hidup, virus berada dalam bentuk kristal mati yang disebut...',
+      options: ['Profage', 'Kapsomer', 'Lisozim', 'Virion', 'Plasmid'],
+      correctAnswer: '3',
+      explanation: 'Partikel virus lengkap di luar sel inang hidup berbentuk kristal mati yang disebut virion; materi genetiknya hanya DNA saja atau RNA saja.',
+      points: 2
+    },
+
+    // Kisi 12: Reproduksi Virus (40-41)
+    {
+      type: 'mcq',
+      stem: 'Urutan tahapan siklus litik pada reproduksi virus yang tepat adalah...',
+      options: [
+        'Penetrasi – Adsorpsi – Perakitan – Sintesis – Lisis',
+        'Adsorpsi – Penggabungan – Pembelahan – Perakitan – Lisis',
+        'Sintesis – Penetrasi – Adsorpsi – Perakitan – Lisis',
+        'Adsorpsi – Penetrasi – Sintesis – Lisis – Perakitan',
+        'Adsorpsi – Penetrasi – Sintesis – Perakitan – Lisis'
+      ],
+      correctAnswer: '4',
+      explanation: 'Urutan siklus litik adalah: 1. Adsorpsi, 2. Penetrasi (injeksi), 3. Sintesis (eklifase), 4. Perakitan, 5. Lisis (pemecahan sel inang dengan lisozim).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada siklus lisogenik, asam nukleat virus menyisip ke dalam kromosom sel inang tanpa langsung menghancurkannya sehingga membentuk...',
+      options: ['Profage', 'Virion baru', 'Enzim lisozim', 'Hemaglutinin', 'Kapsid kosong'],
+      correctAnswer: '0',
+      explanation: 'Materi genetik virus yang bergabung ke kromosom inang pada siklus lisogenik disebut profage, yang ikut tergandakan saat sel inang membelah.',
+      points: 2
+    },
+
+    // Kisi 13: Struktur Bakteriofage & Virus Influenza (42-43)
+    {
+      type: 'mcq',
+      stem: 'Pada struktur Bakteriofage (contoh: T4 Phage), bagian ekor memiliki serabut ekor yang berfungsi untuk...',
+      options: [
+        'Menyimpan materi genetik DNA untai ganda',
+        'Mengenali reseptor serta menempel pada dinding sel bakteri',
+        'Menghubungkan kepala dan lempeng dasar',
+        'Membentuk lapisan lipid dari membran sel',
+        'Membawa enzim RNA polimerase bersegmen'
+      ],
+      correctAnswer: '1',
+      explanation: 'Serabut ekor T4 Phage mengenali reseptor dan menempel pada dinding sel bakteri; DNA untai ganda tersimpan di kepala polihedral berkapsid.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada Virus Influenza, tonjolan glikoprotein duri (spike) terdiri atas Hemaglutinin (HA) dan Neuraminidase (NA) dengan materi genetik berupa...',
+      options: [
+        'DNA untai ganda melingkar',
+        'DNA dan RNA sekaligus',
+        'RNA untai tunggal bersegmen (8 segmen) beserta enzim RNA polimerase',
+        'Profage di dalam ribosom',
+        'Enzim lisozim kristal'
+      ],
+      correctAnswer: '2',
+      explanation: 'Virus Influenza memiliki amplop lipid, spike HA (menempel di saluran napas) dan NA (pelepasan virus baru), serta inti berisi RNA untai tunggal 8 segmen dan RNA polimerase.',
+      points: 2
+    },
+
+    // Kisi 14: Protokol Kesehatan (44-45)
+    {
+      type: 'mcq',
+      stem: 'Mencuci tangan memakai sabun minimal 20 detik atau hand sanitizer beralkohol minimal 60% efektif memutus penularan Virus Influenza dan SARS-CoV-2 karena...',
+      options: [
+        'Mengubah RNA virus menjadi DNA sel kulit',
+        'Mempercepat pembelahan profage di kulit',
+        'Menghasilkan antibodi secara instan di permukaan tangan',
+        'Merusak lapisan lipid amplop pelindung virus sehingga virus hancur',
+        'Menghancurkan dinding sel peptidoglikan virus'
+      ],
+      correctAnswer: '3',
+      explanation: 'Sabun dan alkohol >= 60% merusak lapisan lipid amplop virus sehingga virus tidak aktif lagi.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Salah satu langkah protokol kesehatan adalah mengikuti program vaksinasi, yang bertujuan utama untuk...',
+      options: [
+        'Mengganti masker kain saat batuk',
+        'Menggantikan fungsi mencuci tangan pakai sabun',
+        'Membunuh langsung seluruh droplet di udara ruangan tertutup',
+        'Menurunkan suhu tubuh secara mendadak',
+        'Membentuk kekebalan spesifik (antibodi) terhadap virus di dalam tubuh'
+      ],
+      correctAnswer: '4',
+      explanation: 'Menjaga daya tahan tubuh dan vaksinasi bertujuan membentuk kekebalan spesifik (antibodi) terhadap virus.',
+      points: 2
+    },
+
+    // --- 5 Soal Esai x 2 poin = 10 ---
     {
       type: 'essay',
-      stem: 'Jelaskan perbedaan antara keanekaragaman tingkat gen, tingkat jenis (spesies), dan tingkat ekosistem, serta tuliskan masing-masing 1 contohnya!',
+      stem: 'Jelaskan perbedaan keanekaragaman tingkat gen, tingkat jenis (spesies), dan tingkat ekosistem, serta jelaskan pengertian spesies!',
       options: [],
       correctAnswer:
-        'Tingkat gen adalah variasi gen dalam satu spesies sama (contoh: kelapa gading, kelapa hijau, kelapa kopyor). Tingkat jenis adalah variasi antarspesies berbeda dalam satu famili/genus (contoh: harimau, singa, kucing dalam Felidae atau kacang tanah dan kedelai). Tingkat ekosistem adalah variasi interaksi komponen biotik dan abiotik (contoh: hutan hujan tropis, terumbu karang, savana).',
+        'Tingkat gen adalah variasi susunan gen dalam satu spesies sama (contoh: kelapa gading, kelapa hijau, kelapa kopyor). Tingkat jenis adalah variasi antarspesies berbeda dalam satu famili atau genus (contoh: Felidae atau Fabaceae). Tingkat ekosistem adalah variasi interaksi komponen biotik dan abiotik (contoh: hutan hujan tropis, terumbu karang). Spesies adalah kelompok organisme mirip ciri morfologi, anatomi, fisiologi yang mampu kawin alami (interbreeding) dan menghasilkan keturunan fertil (subur).',
       explanation:
-        'Keanekaragaman terbagi menjadi tingkat gen (dalam 1 spesies), jenis (antarspesies satu famili/genus), dan ekosistem (interaksi biotik-abiotik).',
-      points: 10
+        'Tiga tingkat keanekaragaman hayati mencakup gen, jenis, dan ekosistem; spesies ditandai interbreeding yang menghasilkan keturunan fertil.',
+      points: 2
     },
     {
       type: 'essay',
-      stem: 'Jelaskan perbedaan konservasi In Situ dan Ex Situ beserta masing-masing 2 contohnya di Indonesia!',
+      stem: 'Sebutkan 2 dampak negatif ekologi jika spesies endemik punah, serta jelaskan perbedaan konservasi In Situ dan Ex Situ beserta contohnya!',
       options: [],
       correctAnswer:
-        'Konservasi In Situ adalah pelestarian langsung di dalam habitat aslinya tanpa memindahkannya (contoh: Taman Nasional Ujung Kulon, Taman Nasional Komodo, Cagar Alam, Suaka Margasatwa). Konservasi Ex Situ adalah pelestarian di luar habitat aslinya dengan lingkungan buatan (contoh: Kebun Raya Bogor, Taman Safari, Kebun Binatang, Bank Biji).',
+        'Dampak kepunahan: terputusnya rantai dan jaring-jaring makanan, terganggunya keseimbangan ekosistem, hilangnya plasma nutfah (sumber daya genetik), dan menurunnya daya lenting lingkungan. Konservasi In Situ adalah pelestarian langsung di habitat aslinya (contoh: Taman Nasional Ujung Kulon, TN Komodo, Cagar Alam, Suaka Margasatwa). Konservasi Ex Situ adalah pelestarian di luar habitat asli dengan lingkungan buatan (contoh: Kebun Raya Bogor, Taman Safari, Bank Biji).',
       explanation:
-        'In Situ menjaga organisme tetap di habitat alamiahnya, sedangkan Ex Situ memeliharanya di luar habitat asli untuk penangkaran dan edukasi.',
-      points: 10
+        'Kepunahan memutus jaring makanan dan menghilangkan plasma nutfah; In Situ menjaga di habitat asli sedangkan Ex Situ di luar habitat asli.',
+      points: 2
     },
     {
       type: 'essay',
-      stem: 'Tuliskan 4 aturan penulisan nama ilmiah menurut sistem Binomial Nomenklatur (Carolus Linnaeus) dan perbaiki penulisan nama ilmiah harimau berikut: "panthera Tigris"!',
+      stem: 'Jelaskan pembagian 3 zona fauna Indonesia menurut Garis Wallace dan Weber (beserta contoh hewannya) dan tuliskan 4 aturan penulisan Binomial Nomenklatur Carolus Linnaeus!',
       options: [],
       correctAnswer:
-        'Aturan Binomial Nomenklatur: 1) Terdiri atas dua kata Latin/dilatinkan, 2) Kata pertama adalah Genus diawali huruf kapital, 3) Kata kedua adalah penunjuk spesies ditulis huruf kecil semua, 4) Dicetak miring jika diketik atau digarisbawahi terpisah per kata jika ditulis tangan. Perbaikan yang benar: Panthera tigris (cetak miring atau digarisbawahi terpisah).',
+        'Tiga zona fauna: Asiatis/Oriental di Indonesia barat (gajah sumatra, harimau sumatra, badak bercula satu, orangutan), Peralihan/Wallacea di tengah (anoa, babirusa, komodo, maleo, tarsius), Australis di timur (kanguru pohon, walabi, cenderawasih, kasuari). Aturan Binomial Nomenklatur: 1) Dua kata Latin/dilatinkan, 2) Kata pertama Genus diawali huruf kapital, 3) Kata kedua penunjuk spesies huruf kecil semua, 4) Dicetak miring jika diketik atau digarisbawahi terpisah per kata jika ditulis tangan.',
       explanation:
-        'Penulisan benar adalah Panthera tigris (P kapital, t kecil, cetak miring/garis bawah terpisah).',
-      points: 10
+        'Fauna Indonesia terbagi menjadi Asiatis, Peralihan, dan Australis; tata nama ganda Carolus Linnaeus mengatur Genus kapital, spesies kecil, dan cetak miring/garis bawah terpisah.',
+      points: 2
     },
     {
       type: 'essay',
-      stem: 'Jelaskan perbedaan utama antara Siklus Litik dan Siklus Lisogenik pada reproduksi virus, serta jelaskan peran enzim lisozim dan profage!',
+      stem: 'Jelaskan 5 tahap Siklus Litik pada reproduksi virus, perbedaan utamanya dengan Siklus Lisogenik (profage), serta bagian penting Bakteriofage dan Virus Influenza!',
       options: [],
       correctAnswer:
-        'Siklus Litik berlangsung cepat dan menghancurkan (memecah/lisis) sel inang melalui tahap adsorpsi, penetrasi, sintesis, perakitan, dan lisis menggunakan enzim lisozim untuk merusak dinding sel inang. Siklus Lisogenik tidak langsung menghancurkan sel inang karena asam nukleat virus menyisip ke kromosom inang membentuk profage dan ikut tergandakan saat sel inang membelah.',
+        'Tahap Siklus Litik: 1. Adsorpsi, 2. Penetrasi (injeksi), 3. Sintesis (eklifase), 4. Perakitan, 5. Lisis dengan enzim lisozim yang memecah sel inang. Siklus Lisogenik tidak langsung merusak sel inang karena DNA virus menyisip ke kromosom inang membentuk profage. Bakteriofage memiliki kepala kapsid (DNA untai ganda), leher, dan ekor dengan serabut ekor. Virus Influenza memiliki amplop lipid, duri Hemaglutinin (HA) dan Neuraminidase (NA), kapsid, dan RNA untai tunggal 8 segmen.',
       explanation:
-        'Litik memecah sel inang dengan lisozim di akhir siklus, sedangkan Lisogenik menyisipkan DNA virus menjadi profage di kromosom inang.',
-      points: 10
+        'Litik berakhir dengan pecahnya sel inang oleh lisozim, sedangkan Lisogenik membentuk profage; T4 Phage memiliki kapsid DNA dan serabut ekor, Influenza memiliki amplop lipid dan spike HA/NA.',
+      points: 2
     },
     {
       type: 'essay',
-      stem: 'Sebutkan 4 langkah protokol kesehatan untuk mencegah penularan virus saluran pernapasan (seperti Influenza dan SARS-CoV-2) beserta alasan ilmiah masing-masing!',
+      stem: 'Jelaskan 4 langkah protokol kesehatan pencegahan virus saluran pernapasan beserta mekanisme kerjanya (sabun/alkohol 60%, masker, jarak 1–2 meter, vaksinasi)!',
       options: [],
       correctAnswer:
-        '1. Memakai masker untuk menahan percikan droplet dan aerosol. 2. Mencuci tangan dengan sabun minimal 20 detik atau hand sanitizer alkohol minimal 60% untuk merusak lapisan lipid amplop virus. 3. Menjaga jarak aman 1–2 meter dan menghindari kerumunan guna mencegah paparan droplet saat batuk/bersin/berbicara. 4. Vaksinasi dan menjaga daya tahan tubuh untuk membentuk kekebalan spesifik (antibodi) terhadap virus.',
+        '1. Memakai masker untuk menahan percikan droplet dan aerosol. 2. Mencuci tangan dengan sabun minimal 20 detik atau hand sanitizer alkohol minimal 60% untuk merusak lapisan lipid amplop virus. 3. Menjaga jarak aman 1–2 meter dan menjauhi kerumunan guna menghindari paparan droplet saat batuk/bersin/berbicara. 4. Vaksinasi dan menjaga daya tahan tubuh untuk membentuk kekebalan spesifik (antibodi) terhadap virus.',
       explanation:
-        'Protokol kesehatan memutus penularan lewat penghalang droplet (masker, jarak), perusakan amplop lipid virus (sabun/alkohol), serta pembentukan antibodi (vaksinasi).',
-      points: 10
+        'Protokol kesehatan memutus rantai penularan dengan menahan droplet, merusak lapisan lipid amplop virus, menjaga jarak, dan membentuk antibodi lewat vaksinasi.',
+      points: 2
     }
   ];
 
@@ -2837,6 +3164,704 @@ if (!store.quizzes.some((q) => q.id === BIOLOGI_X_ID)) {
     store.questions.push({
       id: `q_bio_x_${idx + 1}`,
       quizId: BIOLOGI_X_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 120 : 60,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
+
+const SOSIOLOGI_X_ID = 'quiz_sosiologi_sma_x';
+if (!store.quizzes.some((q) => q.id === SOSIOLOGI_X_ID)) {
+  const now = new Date(Date.now() + 7000).toISOString();
+  store.quizzes.unshift({
+    id: SOSIOLOGI_X_ID,
+    title: 'Soal Sosiologi Kelas X',
+    subject: 'Sosiologi',
+    grade: 'Kelas X SMA',
+    description:
+      'Materi Sosiologi Bab 2 Kelas X SMA (45 Pilihan Ganda A-E & 5 Esai): Lembaga Sosial, Keluarga, Pendidikan, Politik, Ekonomi, dan Agama.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const sosiologiXQuestions = [
+    // --- 45 Pilihan Ganda (A-E) x 2 poin = 90 ---
+    // Poin 1: Proses Pertumbuhan Lembaga Sosial (1-6)
+    {
+      type: 'mcq',
+      stem: 'Cara makan yang berbunyi di meja makan sehingga penyimpangannya hanya mendapat celaan ringan termasuk dalam tingkatan norma...',
+      options: [
+        'Cara (Usage)',
+        'Kebiasaan (Folkways)',
+        'Tata kelakuan (Mores)',
+        'Adat istiadat (Custom)',
+        'Hukum tertulis'
+      ],
+      correctAnswer: '0',
+      explanation: 'Usage (cara) adalah perbuatan individual yang penyimpangannya hanya mendapat celaan ringan.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Memberi salam kepada orang tua saat hendak berangkat sekolah merupakan perbuatan yang diulang-ulang dalam bentuk sama karena dianggap baik. Hal ini termasuk norma...',
+      options: [
+        'Cara (Usage)',
+        'Kebiasaan (Folkways)',
+        'Tata kelakuan (Mores)',
+        'Adat istiadat (Custom)',
+        'Hukum adat waris'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kebiasaan (Folkways) adalah perbuatan yang diulang-ulang dalam bentuk yang sama karena dianggap baik oleh masyarakat.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Larangan mencuri merupakan kebiasaan yang diterima sebagai norma pengatur dan pengawas sehingga pelanggarannya mendapat sanksi berat. Tingkatan norma ini disebut...',
+      options: [
+        'Cara (Usage)',
+        'Kebiasaan (Folkways)',
+        'Tata kelakuan (Mores)',
+        'Internalisasi',
+        'Subsidiary'
+      ],
+      correctAnswer: '2',
+      explanation: 'Tata kelakuan (Mores) berfungsi sebagai norma pengatur dan pengawas yang pelanggarannya diberi sanksi berat.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Hukum adat pembagian warisan yang telah menyatu kuat dengan pola perilaku masyarakat dan bersanksi adat keras jika dilanggar merupakan contoh dari...',
+      options: [
+        'Usage',
+        'Folkways',
+        'Pelembagaan',
+        'Adat istiadat (Custom)',
+        'Subsidiary'
+      ],
+      correctAnswer: '3',
+      explanation: 'Adat istiadat (Custom) adalah tata kelakuan yang menyatu kuat dengan pola perilaku masyarakat serta bersanksi adat yang keras.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Proses ketika norma-norma masyarakat mulai dikenal, diakui, dihargai, dan ditaati oleh masyarakat dalam kehidupan sehari-hari disebut...',
+      options: [
+        'Internalisasi (Internalization)',
+        'Sosialisasi sekunder',
+        'Akomodasi',
+        'Stratifikasi',
+        'Pelembagaan (Institutionalization)'
+      ],
+      correctAnswer: '4',
+      explanation: 'Pelembagaan (Institutionalization) adalah proses ketika norma dikenal, diakui, dihargai, dan ditaati dalam kehidupan sehari-hari.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tahap paling mendalam dalam pertumbuhan lembaga sosial ketika norma sudah mendarah daging dalam kepribadian individu sehingga dipatuhi atas kesadaran sendiri tanpa diawasi disebut...',
+      options: [
+        'Internalisasi (Internalization)',
+        'Pelembagaan (Institutionalization)',
+        'Tata kelakuan (Mores)',
+        'Kebiasaan (Folkways)',
+        'Legitimasi hukum'
+      ],
+      correctAnswer: '0',
+      explanation: 'Internalisasi terjadi saat norma sudah mendarah daging dalam diri individu dan dipatuhi atas kesadaran sendiri tanpa pengawasan.',
+      points: 2
+    },
+
+    // Poin 2: Jenis-Jenis Lembaga Sosial Gillin & Gillin (7-13)
+    {
+      type: 'mcq',
+      stem: 'Menurut klasifikasi John Lewis Gillin dan John Philip Gillin, lembaga yang tumbuh tidak sengaja dari adat istiadat masyarakat (seperti hak milik, perkawinan, dan agama) disebut...',
+      options: [
+        'Enacted Institutions',
+        'Crescive Institutions',
+        'Subsidiary Institutions',
+        'Operative Institutions',
+        'Regulative Institutions'
+      ],
+      correctAnswer: '1',
+      explanation: 'Crescive Institutions tumbuh tidak sengaja dari adat istiadat, sedangkan Enacted Institutions sengaja dibentuk untuk tujuan tertentu.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Lembaga pendidikan dan lembaga perbankan sengaja dibentuk oleh masyarakat untuk mencapai tujuan tertentu. Menurut proses perkembangannya, kedua lembaga tersebut termasuk...',
+      options: [
+        'Crescive Institutions',
+        'Subsidiary Institutions',
+        'Enacted Institutions',
+        'Restricted Institutions',
+        'Unsanctioned Institutions'
+      ],
+      correctAnswer: '2',
+      explanation: 'Enacted Institutions adalah lembaga yang sengaja dibentuk untuk mencapai tujuan tertentu, seperti pendidikan dan perbankan.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Lembaga keluarga, sekolah, dan negara dianggap sangat penting untuk memelihara tata tertib masyarakat sehingga diklasifikasikan sebagai...',
+      options: [
+        'Subsidiary Institutions',
+        'Restricted Institutions',
+        'Unsanctioned Institutions',
+        'Basic Institutions',
+        'Operative Institutions'
+      ],
+      correctAnswer: '3',
+      explanation: 'Berdasarkan sistem nilai, Basic Institutions sangat penting untuk memelihara tata tertib masyarakat (contoh: keluarga, sekolah, negara).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Lembaga rekreasi dianggap kurang penting atau bersifat sekunder dibandingkan keluarga dan sekolah. Dalam klasifikasi sistem nilai, lembaga rekreasi termasuk...',
+      options: [
+        'Basic Institutions',
+        'Approved Institutions',
+        'General Institutions',
+        'Regulative Institutions',
+        'Subsidiary Institutions'
+      ],
+      correctAnswer: '4',
+      explanation: 'Subsidiary Institutions adalah lembaga sosial yang dianggap kurang penting atau sekunder, seperti lembaga rekreasi.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Sindikat kejahatan dan perjudian ilegal merupakan bentuk kelompok/lembaga yang ditolak oleh masyarakat meski terkadang tetap ada. Dalam klasifikasi penerimaan masyarakat disebut...',
+      options: [
+        'Unsanctioned Institutions',
+        'Approved Institutions',
+        'General Institutions',
+        'Basic Institutions',
+        'Enacted Institutions'
+      ],
+      correctAnswer: '0',
+      explanation: 'Unsanctioned Institutions ditolak oleh masyarakat (kebalikan dari Approved Institutions yang diterima seperti sekolah dan perusahaan dagang).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Berdasarkan penyebarannya, agama secara umum dikenal dan ada di hampir seluruh dunia (General Institutions), sedangkan agama tertentu seperti Islam, Kristen, atau Hindu yang dianut kelompok masyarakat tertentu disebut...',
+      options: [
+        'Approved Institutions',
+        'Restricted Institutions',
+        'Crescive Institutions',
+        'Subsidiary Institutions',
+        'Regulative Institutions'
+      ],
+      correctAnswer: '1',
+      explanation: 'Restricted Institutions hanya dikenal oleh masyarakat tertentu saja, sedangkan General Institutions dikenal hampir di seluruh dunia.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perbedaan antara Operative Institutions dan Regulative Institutions menurut fungsinya adalah...',
+      options: [
+        'Operative tumbuh tidak sengaja dari adat, sedangkan Regulative sengaja dibentuk pemerintah',
+        'Operative ditolak oleh masyarakat, sedangkan Regulative diterima secara luas',
+        'Operative menghimpun pola/tata cara untuk mencapai tujuan tertentu (seperti industri), sedangkan Regulative mengawasi adat istiadat dan tata kelakuan (seperti kejaksaan dan pengadilan)',
+        'Operative bersifat sekunder, sedangkan Regulative bersifat primer dalam keluarga',
+        'Operative hanya dikenal daerah tertentu, sedangkan Regulative dikenal di seluruh dunia'
+      ],
+      correctAnswer: '2',
+      explanation: 'Operative Institutions menghimpun tata cara untuk mencapai tujuan tertentu (contoh: lembaga industri), sedangkan Regulative Institutions mengawasi tata kelakuan (contoh: kejaksaan, pengadilan).',
+      points: 2
+    },
+
+    // Poin 3: Lembaga Keluarga (14-15)
+    {
+      type: 'mcq',
+      stem: 'Unit sosial terkecil dalam masyarakat yang terbentuk melalui ikatan perkawinan sah (agama dan hukum), hubungan darah, atau adopsi adalah...',
+      options: [
+        'Lembaga politik',
+        'Lembaga pendidikan formal',
+        'Lembaga ekonomi',
+        'Lembaga keluarga',
+        'Lembaga regulatif'
+      ],
+      correctAnswer: '3',
+      explanation: 'Lembaga keluarga merupakan unit sosial terkecil yang terbentuk melalui perkawinan sah, hubungan darah, atau adopsi.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam proses perkembangan seorang individu, lembaga keluarga berperan sangat penting karena menjadi...',
+      options: [
+        'Lembaga pengawas hukum tertulis tingkat negara',
+        'Wadah pendidikan nonformal khusus pelatihan industri',
+        'Penentu harga pasar melalui mekanisme penawaran',
+        'Sumber wewenang karismatik pemimpin negara',
+        'Tempat pertama kali individu mengalami proses sosialisasi nilai dan norma dasar'
+      ],
+      correctAnswer: '4',
+      explanation: 'Keluarga merupakan agen sosialisasi pertama tempat individu belajar mengenai nilai serta norma dasar.',
+      points: 2
+    },
+
+    // Poin 4: Bentuk-Bentuk Perkawinan (16-19)
+    {
+      type: 'mcq',
+      stem: 'Bentuk perkawinan antara satu laki-laki dengan satu perempuan pada waktu yang sama disebut...',
+      options: ['Monogami', 'Poligini', 'Poliandri', 'Endogami', 'Eksogami'],
+      correctAnswer: '0',
+      explanation: 'Monogami adalah perkawinan antara satu laki-laki dengan satu perempuan pada waktu yang sama.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perkawinan antara satu orang dengan lebih daripada satu pasangan pada waktu yang sama disebut poligami. Apabila satu laki-laki menikahi lebih dari satu perempuan disebut...',
+      options: ['Poliandri', 'Poligini', 'Monogami', 'Bilokal', 'Patrilokal'],
+      correctAnswer: '1',
+      explanation: 'Poligini adalah satu laki-laki menikahi lebih dari satu perempuan; kebalikannya adalah poliandri.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika seorang perempuan menikahi lebih dari satu laki-laki pada waktu yang sama, bentuk perkawinan tersebut disebut...',
+      options: ['Monogami', 'Poligini', 'Poliandri', 'Endogami', 'Eksogami'],
+      correctAnswer: '2',
+      explanation: 'Poliandri adalah bentuk poligami ketika satu perempuan menikahi lebih dari satu laki-laki pada waktu yang sama.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perbedaan antara aturan perkawinan Endogami dan Eksogami berdasarkan asal pasangan adalah...',
+      options: [
+        'Endogami menikah di luar klan sendiri, sedangkan Eksogami menikah dengan saudara sepupu',
+        'Endogami menikah lebih dari satu pasangan, sedangkan Eksogami hanya satu pasangan',
+        'Endogami tinggal di rumah suami, sedangkan Eksogami tinggal di rumah istri',
+        'Endogami mengharuskan mencari pasangan di dalam lingkungan sosial/suku/marga sendiri, sedangkan Eksogami di luar lingkungan/marga sendiri',
+        'Endogami bersifat informal, sedangkan Eksogami bersifat formal oleh negara'
+      ],
+      correctAnswer: '3',
+      explanation: 'Endogami mencari pasangan di dalam lingkungan sosial sendiri (satu suku, kasta, atau marga), sedangkan Eksogami di luar lingkungan sosial sendiri (berbeda marga/klan).',
+      points: 2
+    },
+
+    // Poin 5: Pola Menetap Sesudah Perkawinan (20-24)
+    {
+      type: 'mcq',
+      stem: 'Setelah menikah, pasangan pengantin baru tinggal di sekitar lingkungan kerabat pihak suami. Pola menetap ini disebut...',
+      options: ['Matrilokal (Uxorilokal)', 'Bilokal', 'Neolokal', 'Avunkulokal', 'Patrilokal (Virilokal)'],
+      correctAnswer: '4',
+      explanation: 'Patrilokal (Virilokal) adalah aturan tempat tinggal di sekitar lingkungan kerabat pihak suami.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pasangan yang setelah menikah memilih menetap di sekitar lingkungan kerabat pihak istri menganut pola...',
+      options: [
+        'Matrilokal (Uxorilokal)',
+        'Patrilokal (Virilokal)',
+        'Natolokal',
+        'Neolokal',
+        'Avunkulokal'
+      ],
+      correctAnswer: '0',
+      explanation: 'Matrilokal (Uxorilokal) adalah pola menetap pasangan di sekitar lingkungan kerabat pihak istri.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pasangan yang tinggal secara bergantian antara lingkungan kerabat suami dan lingkungan kerabat istri mengikuti pola menetap...',
+      options: ['Neolokal', 'Bilokal', 'Natolokal', 'Avunkulokal', 'Patrilokal'],
+      correctAnswer: '1',
+      explanation: 'Bilokal berarti pasangan tinggal bergantian antara lingkungan kerabat suami dan kerabat istri.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pasangan suami istri yang memilih tinggal di tempat baru yang terpisah secara mandiri (baik dari kerabat suami maupun istri) menganut pola...',
+      options: ['Patrilokal', 'Matrilokal', 'Neolokal', 'Avunkulokal', 'Natolokal'],
+      correctAnswer: '2',
+      explanation: 'Neolokal adalah pola menetap mandiri di tempat baru yang terpisah dari kerabat kedua belah pihak.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perbedaan antara pola menetap Avunkulokal dan Natolokal adalah...',
+      options: [
+        'Avunkulokal tinggal di pihak istri, sedangkan Natolokal tinggal di pihak suami',
+        'Avunkulokal tinggal mandiri di kota, sedangkan Natolokal tinggal bergantian tiap bulan',
+        'Avunkulokal tinggal bersama kakek pihak istri, sedangkan Natolokal tinggal bersama sepupu',
+        'Avunkulokal tinggal di dekat kediaman paman (saudara laki-laki ibu pihak suami), sedangkan Natolokal suami-istri tetap tinggal terpisah di rumah kerabat masing-masing',
+        'Avunkulokal hanya berlaku pada poligini, sedangkan Natolokal pada poliandri'
+      ],
+      correctAnswer: '3',
+      explanation: 'Avunkulokal tinggal dekat saudara laki-laki ibu pihak suami, sedangkan Natolokal suami dan istri tetap tinggal terpisah di rumah kerabat masing-masing.',
+      points: 2
+    },
+
+    // Poin 6: Lembaga Pendidikan (25-26)
+    {
+      type: 'mcq',
+      stem: 'Institusi sosial yang berfungsi menyelenggarakan proses belajar-mengajar secara terencana dan sistematis untuk mewariskan ilmu pengetahuan, keterampilan, dan nilai budaya disebut...',
+      options: [
+        'Lembaga politik',
+        'Lembaga ekonomi',
+        'Lembaga regulatif',
+        'Lembaga agama',
+        'Lembaga pendidikan'
+      ],
+      correctAnswer: '4',
+      explanation: 'Lembaga pendidikan bertugas menyelenggarakan belajar-mengajar terencana dan sistematis guna mewariskan ilmu, keterampilan, dan budaya.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Kursus komputer dan bimbingan belajar (bimbel) merupakan contoh jalur lembaga pendidikan...',
+      options: ['Nonformal', 'Formal', 'Informal', 'Tradisional', 'Komando'],
+      correctAnswer: '0',
+      explanation: 'Jalur pendidikan dibagi menjadi formal (sekolah/universitas), nonformal (kursus/bimbel), dan informal (pendidikan di keluarga).',
+      points: 2
+    },
+
+    // Poin 7: Fungsi Lembaga Pendidikan Horton & Hunt (27-30)
+    {
+      type: 'mcq',
+      stem: 'Menurut sosiolog Horton dan Hunt, fungsi lembaga pendidikan dibagi menjadi dua kategori utama, yaitu...',
+      options: [
+        'Fungsi vertikal dan horizontal',
+        'Fungsi manifes dan fungsi laten',
+        'Fungsi primer dan tersier',
+        'Fungsi tradisional dan karismatik',
+        'Fungsi crescive dan enacted'
+      ],
+      correctAnswer: '1',
+      explanation: 'Horton dan Hunt membagi fungsi pendidikan menjadi Fungsi Manifes (nyata/disadari) dan Fungsi Laten (tersembunyi/tidak disadari).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Berikut ini yang merupakan contoh fungsi manifes (nyata/disadari) dari lembaga pendidikan menurut Horton dan Hunt adalah...',
+      options: [
+        'Mengurangi pengendalian orang tua terhadap aktivitas anak',
+        'Memperpanjang masa remaja dengan menunda masuk ke dunia kerja',
+        'Mempersiapkan anggota masyarakat untuk mencari nafkah melalui bekal keterampilan kerja',
+        'Mempertahankan sistem kelas sosial melalui sekolah elit tertentu',
+        'Menyediakan sarana untuk membangkang terhadap tatanan lama'
+      ],
+      correctAnswer: '2',
+      explanation: 'Fungsi manifes pendidikan meliputi bekal mencari nafkah, mengembangkan bakat, melestarikan kebudayaan, dan partisipasi demokrasi.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Anak lebih banyak menghabiskan waktu bersama guru dan teman sebaya sehingga pengendalian langsung dari orang tua berkurang. Menurut Horton dan Hunt, hal ini termasuk...',
+      options: [
+        'Fungsi manifes ekonomi',
+        'Fungsi pelestarian budaya',
+        'Fungsi regulatif negara',
+        'Fungsi laten pendidikan',
+        'Fungsi partisipasi demokrasi'
+      ],
+      correctAnswer: '3',
+      explanation: 'Mengurangi pengendalian orang tua adalah salah satu fungsi laten (tidak disadari/tersembunyi) lembaga pendidikan.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Sekolah tertentu dengan biaya tinggi cenderung memperkuat status sosial kelompok kaya, serta adanya penundaan usia masuk kerja sehingga memperpanjang masa remaja. Kedua hal tersebut merupakan contoh...',
+      options: [
+        'Fungsi manifes pengembangan bakat pribadi',
+        'Fungsi primer sektor agraris',
+        'Fungsi sosialisasi dasar keluarga',
+        'Fungsi wewenang legal-rasional',
+        'Fungsi laten lembaga pendidikan'
+      ],
+      correctAnswer: '4',
+      explanation: 'Mempertahankan sistem kelas sosial dan memperpanjang masa remaja merupakan bagian dari fungsi laten pendidikan menurut Horton dan Hunt.',
+      points: 2
+    },
+
+    // Poin 8: Lembaga Politik Arti (31)
+    {
+      type: 'mcq',
+      stem: 'Keseluruhan tata nilai, norma, dan institusi yang mengatur penyelenggaraan kekuasaan dan wewenang secara sah demi kepentingan umum serta ketertiban sosial adalah...',
+      options: [
+        'Lembaga politik',
+        'Lembaga keluarga',
+        'Lembaga ekonomi',
+        'Lembaga agama',
+        'Lembaga rekreasi'
+      ],
+      correctAnswer: '0',
+      explanation: 'Lembaga politik mengatur penyelenggaraan kekuasaan dan wewenang agar keputusan kepentingan umum dapat dijalankan secara sah.',
+      points: 2
+    },
+
+    // Poin 9: Bentuk Negara (32-33)
+    {
+      type: 'mcq',
+      stem: 'Negara yang berdaulat penuh dengan satu pemerintahan pusat sebagai pemegang kekuasaan tertinggi, sementara pemerintah daerah hanya menjalankan wewenang limpahan dari pusat (seperti Indonesia dan Jepang), adalah bentuk negara...',
+      options: [
+        'Serikat (Federasi)',
+        'Kesatuan (Unitarisme)',
+        'Oligarki',
+        'Konfederasi',
+        'Komando'
+      ],
+      correctAnswer: '1',
+      explanation: 'Negara Kesatuan (Unitarisme) hanya memiliki satu pemerintah pusat pemegang kekuasaan tertinggi, contohnya Indonesia dan Jepang.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada Negara Serikat atau Federasi (seperti Amerika Serikat dan Malaysia), pembagian wewenang yang benar adalah...',
+      options: [
+        'Pemerintah pusat memegang seluruh peraturan daerah tanpa otonomi negara bagian',
+        'Setiap kota bebas menentukan mata uang serta kebijakan luar negerinya masing-masing',
+        'Negara bagian memiliki kedaulatan internal (undang-undang & kepala negara bagian), sedangkan urusan luar negeri, pertahanan, dan moneter dipegang pemerintah federal/pusat',
+        'Kepala negara dijabat oleh raja secara turun-temurun di setiap provinsi',
+        'Kekuasaan dipegang penuh oleh segelintir elit militer'
+      ],
+      correctAnswer: '2',
+      explanation: 'Dalam Negara Serikat (Federasi), negara bagian memiliki kedaulatan internal sendiri, sedangkan urusan luar negeri, pertahanan, dan moneter dipegang pemerintah federal.',
+      points: 2
+    },
+
+    // Poin 10: Bentuk Pemerintahan (34-36)
+    {
+      type: 'mcq',
+      stem: 'Bentuk pemerintahan yang kepala negaranya adalah seorang raja, ratu, atau kaisar dengan kekuasaan turun-temurun dan menjabat seumur hidup disebut...',
+      options: ['Republik', 'Demokrasi', 'Oligarki', 'Monarki (Kerajaan)', 'Federasi'],
+      correctAnswer: '3',
+      explanation: 'Monarki dipimpin oleh raja, ratu, atau kaisar yang memperoleh kekuasaan secara turun-temurun dan menjabat seumur hidup.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pemerintahan yang dikendalikan oleh segelintir kelompok elit berdasarkan kekayaan, keluarga, atau kekuatan militer disebut...',
+      options: ['Demokrasi', 'Republik', 'Unitarisme', 'Monarki', 'Oligarki'],
+      correctAnswer: '4',
+      explanation: 'Oligarki adalah pemerintahan yang dikendalikan oleh segelintir kelompok elit tertentu.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perbedaan antara Republik dan Demokrasi dalam bentuk pemerintahan adalah...',
+      options: [
+        'Republik merujuk pada kepala negara presiden pilihan rakyat/perwakilan dengan batas masa jabatan, sedangkan Demokrasi bermakna pemerintahan dari, oleh, dan untuk rakyat melalui pemilu',
+        'Republik dipimpin oleh raja turun-temurun, sedangkan Demokrasi dipimpin oleh segelintir elit kaya',
+        'Republik tidak mengenal pemilihan umum, sedangkan Demokrasi melarang adanya undang-undang',
+        'Republik hanya ada di negara serikat, sedangkan Demokrasi hanya di negara kesatuan',
+        'Republik melarang adanya partai politik, sedangkan Demokrasi mewajibkan satu tokoh revolusioner'
+      ],
+      correctAnswer: '0',
+      explanation: 'Republik dikepalai seorang presiden dengan masa jabatan dibatasi undang-undang, sedangkan Demokrasi menempatkan kekuasaan tertinggi di tangan rakyat lewat pemilu.',
+      points: 2
+    },
+
+    // Poin 11: Bentuk Kekuasaan Max Weber (37-39)
+    {
+      type: 'mcq',
+      stem: 'Menurut sosiolog Max Weber, kekuasaan sah yang bersumber dari tradisi atau adat istiadat turun-temurun yang dianggap suci (contoh: raja atau kepala suku) adalah...',
+      options: [
+        'Wewenang Karismatik',
+        'Wewenang Tradisional',
+        'Wewenang Legal-Rasional',
+        'Wewenang Birokratik',
+        'Wewenang Konstitusional'
+      ],
+      correctAnswer: '1',
+      explanation: 'Max Weber membagi wewenang sah menjadi Tradisional (adat turun-temurun), Karismatik (daya tarik pribadi luar biasa), dan Legal-Rasional (hukum tertulis).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Seorang tokoh revolusioner atau pemuka agama besar dipatuhi secara sukarela oleh pengikutnya karena daya tarik pribadi dan kewibawaan luar biasa. Wewenang tersebut menurut Max Weber disebut...',
+      options: [
+        'Wewenang Tradisional',
+        'Wewenang Legal-Rasional',
+        'Wewenang Karismatik',
+        'Wewenang Operatif',
+        'Wewenang Monarki'
+      ],
+      correctAnswer: '2',
+      explanation: 'Wewenang Karismatik bersumber pada daya tarik pribadi, kewibawaan luar biasa, atau kemampuan khusus pemimpin.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pengangkatan presiden, menteri, atau hakim sesuai prosedur hukum tertulis dan konstitusi yang berlaku sah merupakan contoh...',
+      options: [
+        'Wewenang Tradisional',
+        'Wewenang Karismatik',
+        'Wewenang Feodal',
+        'Wewenang Legal-Rasional',
+        'Wewenang Adat'
+      ],
+      correctAnswer: '3',
+      explanation: 'Wewenang Legal-Rasional bersumber pada aturan hukum tertulis dan konstitusi yang berlaku sah.',
+      points: 2
+    },
+
+    // Poin 12: Fungsi Lembaga Politik (40)
+    {
+      type: 'mcq',
+      stem: 'Menyelenggarakan pemilihan umum untuk pergantian kepemimpinan secara damai dan konstitusional merupakan fungsi lembaga politik dalam hal...',
+      options: [
+        'Menjaga keamanan dari ancaman asing',
+        'Memelihara ketertiban dalam negeri lewat polisi',
+        'Menyediakan fasilitas pasar bebas',
+        'Mengatur hubungan vertikal dengan Tuhan',
+        'Mengatur proses politik'
+      ],
+      correctAnswer: '4',
+      explanation: 'Fungsi lembaga politik meliputi memelihara ketertiban dalam negeri, menjaga keamanan luar negeri, mengusahakan kesejahteraan umum, dan mengatur proses politik (pemilu).',
+      points: 2
+    },
+
+    // Poin 13: Lembaga Ekonomi (41)
+    {
+      type: 'mcq',
+      stem: 'Lembaga ekonomi mengatur pemenuhan kebutuhan pokok (sandang, pangan, papan) melalui tiga kegiatan utama secara berurutan, yaitu...',
+      options: [
+        'Produksi (menghasilkan), distribusi (menyalurkan), dan konsumsi (menggunakan)',
+        'Produksi, regulasi, dan internalisasi',
+        'Konsumsi, pelembagaan, dan sosialisasi',
+        'Distribusi, ekologi, dan reklamasi',
+        'Agraris, demokrasi, dan konsumsi'
+      ],
+      correctAnswer: '0',
+      explanation: 'Tiga kegiatan utama lembaga ekonomi adalah produksi, distribusi, dan konsumsi barang/jasa.',
+      points: 2
+    },
+
+    // Poin 14: Pola-Pola Politik Ekonomi (42-43)
+    {
+      type: 'mcq',
+      stem: 'Sistem ekonomi yang menyerahkan seluruh sumber daya dan alat produksi kepada negara demi pemerataan, di mana pemerintah pusat menentukan jenis, jumlah, dan harga barang, disebut...',
+      options: [
+        'Kapitalisme (Liberal)',
+        'Sosialisme (Komando/Terpusat)',
+        'Ekonomi Campuran',
+        'Ekonomi Pasar Bebas',
+        'Ekonomi Tersier'
+      ],
+      correctAnswer: '1',
+      explanation: 'Sosialisme (Komando/Terpusat) dikuasai penuh oleh negara untuk menentukan jenis, jumlah, dan harga produksi demi pemerataan.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Indonesia menganut sistem Ekonomi Campuran karena...',
+      options: [
+        'Menyerahkan seluruh harga sepenuhnya kepada pasar tanpa campur tangan negara',
+        'Melarang pihak swasta memiliki usaha atau modal pribadi sama sekali',
+        'Memberi kebebasan berusaha kepada swasta sambil negara menguasai cabang produksi yang menyangkut hajat hidup orang banyak',
+        'Menghapus seluruh sektor perdagangan jasa perbankan dan ritel',
+        'Hanya mengandalkan ekspor bahan mentah pertanian tanpa industri'
+      ],
+      correctAnswer: '2',
+      explanation: 'Ekonomi Campuran menggabungkan kebebasan usaha swasta dengan intervensi dan penguasaan negara pada sektor penting bagi hajat hidup orang banyak.',
+      points: 2
+    },
+
+    // Poin 15: Struktur Lembaga Ekonomi (44)
+    {
+      type: 'mcq',
+      stem: 'Dalam struktur lembaga ekonomi, kegiatan pertanian, perikanan, dan pertambangan termasuk Sektor Agraris (Primer); pabrik pengolahan bahan mentah menjadi barang jadi termasuk Sektor Industri (Sekunder); sedangkan perbankan, transportasi, dan ritel termasuk...',
+      options: [
+        'Sektor Agraris (Primer)',
+        'Sektor Manufaktur (Sekunder)',
+        'Sektor Ekstraktif',
+        'Sektor Perdagangan dan Jasa (Tersier)',
+        'Sektor Komando Pusat'
+      ],
+      correctAnswer: '3',
+      explanation: 'Sektor Perdagangan dan Jasa (Tersier) menyalurkan hasil produksi serta menyediakan layanan non-barang seperti perbankan, transportasi, asuransi, dan ritel.',
+      points: 2
+    },
+
+    // Poin 16: Lembaga Agama (45)
+    {
+      type: 'mcq',
+      stem: 'Sebagai sistem keyakinan dan praktik keagamaan yang telah dibakukan, peran utama lembaga agama dalam masyarakat adalah mengatur...',
+      options: [
+        'Mekanisme permintaan dan penawaran harga barang di pasar',
+        'Pola menetap pasangan pengantin baru sesudah menikah',
+        'Pembagian kewenangan antara pemerintah pusat dan negara bagian',
+        'Penyediaan bekal keterampilan kerja di industri manufaktur',
+        'Hubungan vertikal manusia dengan Tuhan serta hubungan horizontal antarumat manusia melalui ajaran moral suci'
+      ],
+      correctAnswer: '4',
+      explanation: 'Lembaga agama mengatur hubungan vertikal manusia dengan Tuhan (kekuatan adikodrati) sekaligus hubungan horizontal antarumat manusia.',
+      points: 2
+    },
+
+    // --- 5 Soal Esai x 2 poin = 10 ---
+    {
+      type: 'essay',
+      stem: 'Sebutkan dan jelaskan 4 tingkatan kekuatan mengikat norma masyarakat (Usage, Folkways, Mores, Custom) beserta contohnya masing-masing, serta bedakan Pelembagaan dengan Internalisasi!',
+      options: [],
+      correctAnswer:
+        '1. Cara (Usage): perbuatan individual bersanksi celaan ringan (contoh: makan berbunyi). 2. Kebiasaan (Folkways): perbuatan berulang yang dianggap baik (contoh: memberi salam kepada orang tua). 3. Tata kelakuan (Mores): norma pengatur/pengawas bersanksi berat (contoh: larangan mencuri). 4. Adat istiadat (Custom): menyatu kuat dengan perilaku dan bersanksi adat keras (contoh: hukum adat pembagian warisan). Pelembagaan adalah saat norma dikenal, diakui, dan ditaati; Internalisasi adalah saat norma mendarah daging menjadi kesadaran sendiri tanpa diawasi.',
+      explanation:
+        'Norma tumbuh dari Usage, Folkways, Mores, hingga Custom, lalu melalui Pelembagaan dan Internalisasi.',
+      points: 2
+    },
+    {
+      type: 'essay',
+      stem: 'Jelaskan klasifikasi lembaga sosial menurut Gillin dan Gillin untuk pasangan berikut: (a) Crescive vs Enacted Institutions, (b) Basic vs Subsidiary Institutions, dan (c) Operative vs Regulative Institutions!',
+      options: [],
+      correctAnswer:
+        '(a) Crescive tumbuh tidak sengaja dari adat istiadat (perkawinan, agama), sedangkan Enacted sengaja dibentuk untuk tujuan tertentu (sekolah, perbankan). (b) Basic sangat penting memelihara tata tertib (keluarga, sekolah, negara), sedangkan Subsidiary dianggap sekunder (lembaga rekreasi). (c) Operative menghimpun tata cara untuk tujuan tertentu (industri), sedangkan Regulative mengawasi tata kelakuan/adat (kejaksaan, pengadilan).',
+      explanation:
+        'Gillin dan Gillin mengklasifikasikan lembaga berdasarkan pertumbuhan, sistem nilai, penerimaan, penyebaran, dan fungsinya.',
+      points: 2
+    },
+    {
+      type: 'essay',
+      stem: 'Jelaskan perbedaan bentuk perkawinan Poligini, Poliandri, Endogami, dan Eksogami, serta jelaskan 3 pola menetap sesudah perkawinan (Patrilokal, Matrilokal, Neolokal)!',
+      options: [],
+      correctAnswer:
+        'Poligini adalah satu laki-laki menikahi lebih dari satu perempuan; Poliandri adalah satu perempuan menikahi lebih dari satu laki-laki. Endogami mencari pasangan di dalam lingkungan/suku/marga sendiri, sedangkan Eksogami di luar lingkungan/marga sendiri. Patrilokal tinggal di sekitar kerabat suami, Matrilokal tinggal di sekitar kerabat istri, dan Neolokal tinggal di tempat baru secara mandiri.',
+      explanation:
+        'Bentuk perkawinan dibedakan berdasarkan jumlah pasangan dan asal lingkungan sosial; pola menetap mencakup Patrilokal, Matrilokal, Bilokal, Neolokal, Avunkulokal, dan Natolokal.',
+      points: 2
+    },
+    {
+      type: 'essay',
+      stem: 'Jelaskan perbedaan Fungsi Manifes dan Fungsi Laten lembaga pendidikan menurut Horton dan Hunt (berikan masing-masing 2 contoh), serta sebutkan 3 bentuk wewenang menurut Max Weber!',
+      options: [],
+      correctAnswer:
+        'Fungsi manifes adalah fungsi nyata/disadari seperti bekal mencari nafkah, mengembangkan bakat, melestarikan budaya, dan partisipasi demokrasi. Fungsi laten adalah fungsi tersembunyi/tidak disadari seperti mengurangi pengendalian orang tua, sarana berpikir kritis/membangkang, mempertahankan kelas sosial, dan memperpanjang masa remaja. Tiga wewenang Max Weber: Tradisional (adat/raja), Karismatik (wibawa pribadi tokoh), dan Legal-Rasional (hukum tertulis/konstitusi).',
+      explanation:
+        'Horton dan Hunt membagi fungsi nyata (manifes) dan tersembunyi (laten); Max Weber membagi wewenang Tradisional, Karismatik, dan Legal-Rasional.',
+      points: 2
+    },
+    {
+      type: 'essay',
+      stem: 'Bandingkan 3 pola politik ekonomi (Kapitalisme, Sosialisme, Ekonomi Campuran) serta jelaskan 3 sektor dalam struktur lembaga ekonomi (Primer, Sekunder, Tersier)!',
+      options: [],
+      correctAnswer:
+        'Kapitalisme (Liberal) mengutamakan kebebasan swasta dan mekanisme pasar dengan campur tangan pemerintah minimal. Sosialisme (Komando) menyerahkan seluruh alat produksi dan penentuan harga kepada negara. Ekonomi Campuran menggabungkan kebebasan swasta dengan penguasaan negara atas cabang produksi hajat hidup orang banyak. Struktur ekonomi terdiri dari Sektor Agraris/Primer (mengolah SDA langsung), Sektor Industri/Sekunder (mengolah bahan mentah menjadi barang jadi), dan Sektor Perdagangan & Jasa/Tersier (menyalurkan barang & layanan non-barang).',
+      explanation:
+        'Pola politik ekonomi terdiri atas Kapitalisme, Sosialisme, dan Ekonomi Campuran; struktur ekonomi meliputi Primer, Sekunder, dan Tersier.',
+      points: 2
+    }
+  ];
+
+  sosiologiXQuestions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_sos_x_${idx + 1}`,
+      quizId: SOSIOLOGI_X_ID,
       sortOrder: idx,
       type: q.type,
       stem: q.stem,

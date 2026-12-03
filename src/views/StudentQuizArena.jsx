@@ -688,7 +688,13 @@ export function StudentQuizArena({ token }) {
         {/* Answer Input by Question Type */}
         {activeQuestion.type === 'mcq' && (
           <div
-            className={`options-grid ${(activeQuestion.options || []).length === 3 ? 'options-grid--three' : ''}`}
+            className={`options-grid ${
+              (activeQuestion.options || []).length === 3
+                ? 'options-grid--three'
+                : (activeQuestion.options || []).length >= 5
+                ? 'options-grid--five'
+                : ''
+            }`}
             role="radiogroup"
             aria-label="Pilihan jawaban"
           >
