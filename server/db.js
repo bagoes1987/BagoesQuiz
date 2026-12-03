@@ -61,7 +61,8 @@ const BUILTIN_IDS = [
   'quiz_ttq_part1_sd2',
   'quiz_ttq_part2_sd2',
   'quiz_arab_buah_sd2',
-  'quiz_arab_warna_sd2'
+  'quiz_arab_warna_sd2',
+  'quiz_biologi_sma_x'
 ];
 
 let builtinQuizzesSnapshot = [];
@@ -305,7 +306,16 @@ const SYNONYM_GROUPS = [
   ['dhommah', 'dammah', 'dhomah'],
   ['fathatain', 'an'],
   ['kasrohtain', 'in'],
-  ['dhommatain', 'un']
+  ['dhommatain', 'un'],
+  ['fertil', 'subur'],
+  ['miring', 'italic'],
+  ['kapital', 'besar'],
+  ['antibodi', 'kekebalan', 'imun'],
+  ['sabun', 'alkohol', 'sanitizer'],
+  ['lipid', 'lemak', 'amplop'],
+  ['asli', 'habitat', 'alamiah'],
+  ['buatan', 'penangkaran'],
+  ['lisis', 'pecah', 'hancur']
 ];
 
 const SYNONYM_MAP = new Map();
@@ -2493,6 +2503,349 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
       explanation: q.explanation,
       points: q.points,
       timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
+
+const BIOLOGI_X_ID = 'quiz_biologi_sma_x';
+if (!store.quizzes.some((q) => q.id === BIOLOGI_X_ID)) {
+  const now = new Date(Date.now() + 6000).toISOString();
+  store.quizzes.unshift({
+    id: BIOLOGI_X_ID,
+    title: 'latihan Biologi Kelas X',
+    subject: 'Biologi',
+    grade: 'Kelas X SMA',
+    description:
+      'Latihan Persiapan Ujian Biologi SMA Kelas X sesuai 14 Poin Kisi-Kisi (25 Pilihan Ganda A-C & 5 Esai): Keanekaragaman Hayati, Klasifikasi, Virus, dan Protokol Kesehatan.',
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  const biologiXQuestions = [
+    // --- 25 Pilihan Ganda (A-C) x 2 poin = 50 ---
+    {
+      type: 'mcq',
+      stem: 'Variasi kelapa gading, kelapa hijau, dan kelapa kopyor merupakan contoh keanekaragaman hayati tingkat...',
+      options: ['Gen', 'Jenis (spesies)', 'Ekosistem'],
+      correctAnswer: '0',
+      explanation: 'Ketiga variasi kelapa tersebut masih berada dalam satu spesies yang sama sehingga menunjukkan keanekaragaman tingkat gen.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Harimau, singa, macan tutul, dan kucing rumah berada dalam satu famili Felidae. Variasi antarhewan tersebut termasuk keanekaragaman tingkat...',
+      options: ['Gen', 'Jenis (spesies)', 'Ekosistem'],
+      correctAnswer: '1',
+      explanation: 'Variasi antarspesies berbeda dalam satu famili atau genus yang sama (seperti Felidae atau Fabaceae) merupakan keanekaragaman tingkat jenis.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Dua individu dikelompokkan dalam satu spesies yang sama apabila mampu melakukan perkawinan secara alami (interbreeding) dan menghasilkan keturunan yang...',
+      options: ['Steril (mandul)', 'Fertil (subur)', 'Hibrida'],
+      correctAnswer: '1',
+      explanation: 'Syarat utama satu spesies adalah kemiripan ciri morfologi, anatomi, fisiologi, serta mampu kawin alami dan menghasilkan keturunan fertil (mampu berkembang biak kembali).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pasangan hewan endemik Indonesia beserta daerah asalnya yang tepat adalah...',
+      options: [
+        'Badak bercula satu (Rhinoceros sondaicus) di Ujung Kulon, Banten',
+        'Anoa (Bubalus depressicornis) di Kalimantan',
+        'Jalak Bali (Leucopsar rothschildi) di Papua'
+      ],
+      correctAnswer: '0',
+      explanation: 'Badak bercula satu adalah fauna endemik Ujung Kulon, Banten; Anoa berasal dari Sulawesi; dan Jalak Bali berasal dari Bali.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tumbuhan endemik khas Bengkulu yang terkenal sebagai bunga padma raksasa memiliki nama ilmiah...',
+      options: [
+        'Amorphophallus titanum',
+        'Rafflesia arnoldii',
+        'Coelogyne pandurata'
+      ],
+      correctAnswer: '1',
+      explanation: 'Padma raksasa di Bengkulu adalah Rafflesia arnoldii, sedangkan Amorphophallus titanum adalah bunga bangkai raksasa di Sumatra dan Coelogyne pandurata adalah anggrek hitam Kalimantan.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Apabila satu spesies predator puncak endemik mengalami kepunahan di habitat aslinya, dampak langsung terhadap rantai makanan adalah...',
+      options: [
+        'Populasi mangsanya meningkat tak terkendali dan keseimbangan ekosistem terganggu',
+        'Keanekaragaman plasma nutfah bertambah pesat',
+        'Daya lenting lingkungan menjadi lebih kuat terhadap perubahan iklim'
+      ],
+      correctAnswer: '0',
+      explanation: 'Kepunahan spesies memutus jaring-jaring makanan: populasi mangsa meledak dan keseimbangan serta daya lenting lingkungan menurun.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Kepunahan spesies endemik mengakibatkan hilangnya informasi genetik unik yang tidak dapat digantikan oleh spesies lain. Dampak tersebut dikenal sebagai...',
+      options: [
+        'Hilangnya plasma nutfah (sumber daya genetik)',
+        'Meningkatnya penyerbukan alami',
+        'Terjadinya suksesi primer'
+      ],
+      correctAnswer: '0',
+      explanation: 'Hilangnya spesies endemik berarti hilangnya plasma nutfah atau sumber daya genetik unik secara permanen.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Ekosistem perairan dangkal dan jernih dengan suhu 25–30 °C yang didominasi hewan karang (Cnidaria) bersimbiosis dengan alga Zooxanthellae adalah...',
+      options: ['Ekosistem mangrove', 'Ekosistem pantai', 'Ekosistem terumbu karang'],
+      correctAnswer: '2',
+      explanation: 'Terumbu karang berada di laut dangkal jernih hangat agar cahaya matahari menembus dasar bagi simbiosis karang dan alga Zooxanthellae.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Tumbuhan pada ekosistem mangrove (seperti Rhizophora dan Avicennia) beradaptasi pada tanah berlumpur miskin oksigen dengan memiliki...',
+      options: [
+        'Daun berduri untuk mengurangi penguapan',
+        'Akar napas (pneumatofor) dan akar tunjang',
+        'Tumbuhan epifit dan kanopi sangat rapat'
+      ],
+      correctAnswer: '1',
+      explanation: 'Tumbuhan mangrove hidup di air payau dengan tanah miskin oksigen sehingga memiliki akar napas (pneumatofor) dan akar tunjang.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Ekosistem yang ditandai curah hujan sangat tinggi (> 2.000 mm/tahun), berkanopi rapat, dasar hutan lembap, serta banyak tumbuhan epifit (anggrek) dan liana (rotan) adalah...',
+      options: ['Hutan hujan tropis', 'Savana (sabana)', 'Ekosistem pantai'],
+      correctAnswer: '0',
+      explanation: 'Hutan hujan tropis memiliki keanekaragaman hayati tertinggi dengan curah hujan > 2.000 mm/tahun, kanopi rapat, epifit, dan liana.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Berdasarkan Garis Wallace dan Weber, fauna Indonesia Tipe Peralihan (Wallacea) mencakup wilayah Sulawesi, Nusa Tenggara, dan Maluku bagian barat. Contoh hewannya adalah...',
+      options: [
+        'Gajah sumatra, harimau sumatra, orangutan',
+        'Anoa, babirusa, komodo, maleo, tarsius',
+        'Kanguru pohon, kasuari, burung cenderawasih'
+      ],
+      correctAnswer: '1',
+      explanation: 'Anoa, babirusa, komodo, maleo, dan tarsius adalah fauna endemik khas zona Peralihan (Wallacea).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Hewan berkantung seperti kanguru pohon dan walabi serta burung berwarna cerah seperti cenderawasih dan kasuari merupakan ciri khas zona biogeografi...',
+      options: [
+        'Tipe Asiatis (Oriental)',
+        'Tipe Peralihan (Wallacea)',
+        'Tipe Australis'
+      ],
+      correctAnswer: '2',
+      explanation: 'Zona Australis meliputi Papua dan Kepulauan Aru dengan ciri mamalia berkantung serta burung berwarna cerah seperti cenderawasih dan kasuari.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Flora Indonesia Dataran Sunda (Sumatra, Jawa, Kalimantan) didominasi oleh pohon berkayu keras dari famili...',
+      options: ['Dipterocarpaceae (meranti, keruing, kapur)', 'Eucalyptus dan sagu', 'Sabana cendana dan lontar'],
+      correctAnswer: '0',
+      explanation: 'Flora Dataran Sunda (Asiatis) didominasi famili Dipterocarpaceae seperti meranti, keruing, dan kapur.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Kayu eboni (Diospyros celebica) dan pohon cendana (Santalum album) merupakan contoh flora khas dari zona...',
+      options: [
+        'Dataran Sunda (Asiatis)',
+        'Daerah Peralihan (Wallacea)',
+        'Dataran Sahul (Australis)'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kayu eboni, cendana, lontar, cengkih, dan pala adalah flora khas Daerah Peralihan (Wallacea), sedangkan sagu dan matoa khas Dataran Sahul.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pelestarian makhluk hidup di luar habitat aslinya melalui Kebun Raya Bogor, Taman Safari, atau Bank Biji disebut konservasi...',
+      options: ['In situ', 'Ex situ', 'Reboisasi'],
+      correctAnswer: '1',
+      explanation: 'Konservasi Ex Situ dilakukan di luar habitat asli (seperti Kebun Raya dan Bank Biji), sedangkan In Situ langsung di habitat aslinya (seperti Taman Nasional).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Cabang ilmu biologi yang mempelajari pengelompokan dan pengkategorian makhluk hidup secara sistematis ke dalam tingkatan takson disebut...',
+      options: ['Ekologi', 'Taksonomi', 'Virologi'],
+      correctAnswer: '1',
+      explanation: 'Ilmu yang mempelajari klasifikasi makhluk hidup ke dalam tingkatan takson disebut Taksonomi.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Menurut aturan Binomial Nomenklatur yang diperkenalkan oleh Carolus Linnaeus, penulisan nama ilmiah padi yang benar saat diketik adalah...',
+      options: ['oryza Sativa', 'Oryza sativa (dicetak miring)', 'ORYZA SATIVA'],
+      correctAnswer: '1',
+      explanation: 'Kata pertama (Genus) diawali huruf kapital, kata kedua (penunjuk spesies) huruf kecil semua, dan dicetak miring (italic) jika diketik.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika penunjuk spesies terdiri atas tiga kata seperti pada bunga kembang sepatu (varietas/subspesies) saat ditulis tangan, aturan yang benar adalah...',
+      options: [
+        'Kata kedua dan ketiga digabung atau diberi tanda hubung, serta digarisbawahi terpisah per kata',
+        'Semua kata ditulis dengan huruf kapital dan tanpa garis bawah',
+        'Kata pertama dan kedua digabung tanpa spasi'
+      ],
+      correctAnswer: '0',
+      explanation: 'Pada Hibiscus rosa-sinensis, kata kedua dan ketiga dihubungkan dengan tanda hubung (atau digabung) dan digarisbawahi terpisah per kata bila ditulis tangan.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Virus disebut bersifat aseluler dan merupakan parasit obligat intraseluler karena...',
+      options: [
+        'Memiliki dinding sel peptidoglikan dan hidup bebas di air',
+        'Tidak memiliki struktur sel dan hanya dapat memperbanyak diri di dalam sel inang hidup',
+        'Memiliki DNA dan RNA sekaligus di dalam inti sel sejati'
+      ],
+      correctAnswer: '1',
+      explanation: 'Virus tidak memiliki organel sel (aseluler), hanya punya DNA saja atau RNA saja, dan di luar sel inang berbentuk kristal mati (virion).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Ukuran virus sangat kecil (ultramikroskopis) sekitar 20–300 nanometer sehingga hanya dapat diamati menggunakan...',
+      options: ['Lup (kaca pembesar)', 'Mikroskop cahaya biasa', 'Mikroskop elektron'],
+      correctAnswer: '2',
+      explanation: 'Karena berukuran 20–300 nm, struktur virus hanya dapat dilihat menggunakan mikroskop elektron.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Urutan tahapan siklus litik pada reproduksi virus yang benar adalah...',
+      options: [
+        'Adsorpsi – Penetrasi – Sintesis – Perakitan – Lisis',
+        'Penetrasi – Adsorpsi – Pembelahan – Perakitan – Lisis',
+        'Adsorpsi – Penggabungan – Pembelahan – Sintesis – Lisis'
+      ],
+      correctAnswer: '0',
+      explanation: 'Tahapan siklus litik secara berurutan: Adsorpsi (menempel), Penetrasi (injeksi genetik), Sintesis (eklifase), Perakitan, dan Lisis (pecahnya sel inang oleh enzim lisozim).',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Perbedaan utama siklus lisogenik dibanding siklus litik adalah pada siklus lisogenik terjadi fase penggabungan yang membentuk...',
+      options: ['Virion bebas', 'Profage (asam nukleat virus menyisip ke kromosom inang)', 'Enzim lisozim'],
+      correctAnswer: '1',
+      explanation: 'Pada siklus lisogenik, materi genetik virus menyisip ke kromosom sel inang membentuk profage dan ikut mengganda saat sel inang membelah tanpa langsung merusak sel.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada struktur Bakteriofage (T4 Phage), bagian yang berfungsi mengenali reseptor serta menempel pada dinding sel bakteri adalah...',
+      options: ['Kapsid kepala', 'Serabut ekor', 'Leher'],
+      correctAnswer: '1',
+      explanation: 'Serabut ekor bakteriofage berperan mengenali reseptor spesifik dan menempel pada dinding sel bakteri saat tahap adsorpsi.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada permukaan amplop Virus Influenza terdapat duri glikoprotein Hemaglutinin (HA) dan Neuraminidase (NA). Fungsi Hemaglutinin (HA) adalah...',
+      options: [
+        'Menempel pada sel saluran pernapasan inang',
+        'Melindungi materi genetik DNA untai ganda',
+        'Memecah dinding sel bakteri dengan lisozim'
+      ],
+      correctAnswer: '0',
+      explanation: 'Hemaglutinin (HA) berfungsi menempel pada sel saluran pernapasan, sedangkan Neuraminidase (NA) membantu pelepasan virus baru dari sel inang.',
+      points: 2
+    },
+    {
+      type: 'mcq',
+      stem: 'Mencuci tangan memakai sabun minimal 20 detik atau menggunakan hand sanitizer beralkohol minimal 60% efektif mencegah penularan Virus Influenza dan SARS-CoV-2 karena...',
+      options: [
+        'Memperbanyak jumlah sel darah merah di kulit',
+        'Merusak lapisan lipid amplop (selubung) virus sehingga virus menjadi tidak aktif',
+        'Mengubah RNA virus menjadi DNA inang'
+      ],
+      correctAnswer: '1',
+      explanation: 'Sabun dan alkohol minimal 60% bekerja melarutkan dan merusak lapisan lipid amplop pelindung luar virus.',
+      points: 2
+    },
+
+    // --- 5 Soal Esai x 10 poin = 50 ---
+    {
+      type: 'essay',
+      stem: 'Jelaskan perbedaan antara keanekaragaman tingkat gen, tingkat jenis (spesies), dan tingkat ekosistem, serta tuliskan masing-masing 1 contohnya!',
+      options: [],
+      correctAnswer:
+        'Tingkat gen adalah variasi gen dalam satu spesies sama (contoh: kelapa gading, kelapa hijau, kelapa kopyor). Tingkat jenis adalah variasi antarspesies berbeda dalam satu famili/genus (contoh: harimau, singa, kucing dalam Felidae atau kacang tanah dan kedelai). Tingkat ekosistem adalah variasi interaksi komponen biotik dan abiotik (contoh: hutan hujan tropis, terumbu karang, savana).',
+      explanation:
+        'Keanekaragaman terbagi menjadi tingkat gen (dalam 1 spesies), jenis (antarspesies satu famili/genus), dan ekosistem (interaksi biotik-abiotik).',
+      points: 10
+    },
+    {
+      type: 'essay',
+      stem: 'Jelaskan perbedaan konservasi In Situ dan Ex Situ beserta masing-masing 2 contohnya di Indonesia!',
+      options: [],
+      correctAnswer:
+        'Konservasi In Situ adalah pelestarian langsung di dalam habitat aslinya tanpa memindahkannya (contoh: Taman Nasional Ujung Kulon, Taman Nasional Komodo, Cagar Alam, Suaka Margasatwa). Konservasi Ex Situ adalah pelestarian di luar habitat aslinya dengan lingkungan buatan (contoh: Kebun Raya Bogor, Taman Safari, Kebun Binatang, Bank Biji).',
+      explanation:
+        'In Situ menjaga organisme tetap di habitat alamiahnya, sedangkan Ex Situ memeliharanya di luar habitat asli untuk penangkaran dan edukasi.',
+      points: 10
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan 4 aturan penulisan nama ilmiah menurut sistem Binomial Nomenklatur (Carolus Linnaeus) dan perbaiki penulisan nama ilmiah harimau berikut: "panthera Tigris"!',
+      options: [],
+      correctAnswer:
+        'Aturan Binomial Nomenklatur: 1) Terdiri atas dua kata Latin/dilatinkan, 2) Kata pertama adalah Genus diawali huruf kapital, 3) Kata kedua adalah penunjuk spesies ditulis huruf kecil semua, 4) Dicetak miring jika diketik atau digarisbawahi terpisah per kata jika ditulis tangan. Perbaikan yang benar: Panthera tigris (cetak miring atau digarisbawahi terpisah).',
+      explanation:
+        'Penulisan benar adalah Panthera tigris (P kapital, t kecil, cetak miring/garis bawah terpisah).',
+      points: 10
+    },
+    {
+      type: 'essay',
+      stem: 'Jelaskan perbedaan utama antara Siklus Litik dan Siklus Lisogenik pada reproduksi virus, serta jelaskan peran enzim lisozim dan profage!',
+      options: [],
+      correctAnswer:
+        'Siklus Litik berlangsung cepat dan menghancurkan (memecah/lisis) sel inang melalui tahap adsorpsi, penetrasi, sintesis, perakitan, dan lisis menggunakan enzim lisozim untuk merusak dinding sel inang. Siklus Lisogenik tidak langsung menghancurkan sel inang karena asam nukleat virus menyisip ke kromosom inang membentuk profage dan ikut tergandakan saat sel inang membelah.',
+      explanation:
+        'Litik memecah sel inang dengan lisozim di akhir siklus, sedangkan Lisogenik menyisipkan DNA virus menjadi profage di kromosom inang.',
+      points: 10
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 4 langkah protokol kesehatan untuk mencegah penularan virus saluran pernapasan (seperti Influenza dan SARS-CoV-2) beserta alasan ilmiah masing-masing!',
+      options: [],
+      correctAnswer:
+        '1. Memakai masker untuk menahan percikan droplet dan aerosol. 2. Mencuci tangan dengan sabun minimal 20 detik atau hand sanitizer alkohol minimal 60% untuk merusak lapisan lipid amplop virus. 3. Menjaga jarak aman 1–2 meter dan menghindari kerumunan guna mencegah paparan droplet saat batuk/bersin/berbicara. 4. Vaksinasi dan menjaga daya tahan tubuh untuk membentuk kekebalan spesifik (antibodi) terhadap virus.',
+      explanation:
+        'Protokol kesehatan memutus penularan lewat penghalang droplet (masker, jarak), perusakan amplop lipid virus (sabun/alkohol), serta pembentukan antibodi (vaksinasi).',
+      points: 10
+    }
+  ];
+
+  biologiXQuestions.forEach((q, idx) => {
+    store.questions.push({
+      id: `q_bio_x_${idx + 1}`,
+      quizId: BIOLOGI_X_ID,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 120 : 60,
       diagramHint: ''
     });
   });
