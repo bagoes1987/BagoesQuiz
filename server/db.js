@@ -570,7 +570,7 @@ if (!store.seeded) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -773,7 +773,7 @@ if (!store.quizzes.some((q) => q.id === HADIS_QUIZ_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -1210,7 +1210,7 @@ if (!store.quizzes.some((q) => q.id === SAS_HADIST_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -1766,7 +1766,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART1_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -2029,7 +2029,7 @@ if (!store.quizzes.some((q) => q.id === TTQ_PART2_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -2270,7 +2270,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_BUAH_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -2515,7 +2515,7 @@ if (!store.quizzes.some((q) => q.id === ARAB_WARNA_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -3179,7 +3179,7 @@ if (!store.quizzes.some((q) => q.id === BIOLOGI_X_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -3877,7 +3877,7 @@ if (!store.quizzes.some((q) => q.id === SOSIOLOGI_X_ID)) {
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -3911,7 +3911,7 @@ function seedBuiltinQuiz({ id, offsetMs, title, subject, grade, description, idP
       sortOrder: idx,
       type: q.type,
       stem: q.stem,
-      imageUrl: '',
+      imageUrl: q.imageUrl || '',
       options: q.options,
       correctAnswer: q.correctAnswer,
       explanation: q.explanation,
@@ -3937,7 +3937,8 @@ seedBuiltinQuiz({
     // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
     {
       type: 'mcq',
-      stem: 'Lambang negara Indonesia adalah...',
+      imageUrl: '/soal-img/pnc_garuda.png',
+      stem: 'Perhatikan gambar di bawah ini! Lambang negara Indonesia tersebut adalah...',
       options: ['Garuda Pancasila', 'Pohon beringin', 'Bintang emas'],
       correctAnswer: '0',
       explanation: 'Garuda Pancasila merupakan lambang negara Republik Indonesia.',
@@ -3953,7 +3954,8 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Simbol-simbol sila Pancasila terdapat pada bagian ... burung Garuda Pancasila.',
+      imageUrl: '/soal-img/pnc_garuda.png',
+      stem: 'Perhatikan gambar Garuda Pancasila di bawah ini! Simbol-simbol sila Pancasila terdapat pada bagian...',
       options: ['Sayap', 'Ekor', 'Perisai di dada'],
       correctAnswer: '2',
       explanation: 'Kelima simbol sila Pancasila terletak pada perisai di dada Garuda Pancasila.',
@@ -3985,15 +3987,17 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Simbol sila pertama Pancasila yang terletak di tengah perisai Garuda Pancasila adalah...',
-      options: ['Tali rantai', 'Kepala banteng', 'Bintang emas'],
+      imageUrl: '/soal-img/pnc_sila1_bintang.png',
+      stem: 'Perhatikan gambar simbol bintang emas berikut! Gambar tersebut merupakan simbol Pancasila sila...',
+      options: ['Kedua', 'Ketiga', 'Pertama'],
       correctAnswer: '2',
       explanation: 'Simbol sila pertama Pancasila adalah bintang emas berlatar belakang hitam.',
       points: 3
     },
     {
       type: 'mcq',
-      stem: 'Warna latar belakang pada simbol bintang emas sila pertama adalah...',
+      imageUrl: '/soal-img/pnc_sila1_bintang.png',
+      stem: 'Perhatikan gambar simbol bintang emas sila pertama berikut! Warna latar belakang pada simbol tersebut adalah...',
       options: ['Hitam', 'Merah', 'Putih'],
       correctAnswer: '0',
       explanation: 'Simbol bintang emas memiliki latar belakang berwarna hitam yang melambangkan warna alam sebagai berkah Tuhan.',
@@ -4001,7 +4005,8 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Bintang berwarna kuning keemasan pada simbol sila pertama melambangkan...',
+      imageUrl: '/soal-img/pnc_sila1_bintang.png',
+      stem: 'Perhatikan gambar simbol sila pertama berikut! Bintang berwarna kuning keemasan melambangkan...',
       options: [
         'Sikap berani membela negara',
         'Cahaya Tuhan sebagai cahaya bagi rohani manusia',
@@ -4013,15 +4018,17 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Simbol sila kedua Pancasila adalah...',
-      options: ['Bintang emas', 'Pohon beringin', 'Tali rantai'],
+      imageUrl: '/soal-img/pnc_sila2_rantai.png',
+      stem: 'Perhatikan gambar simbol tali rantai di bawah ini! Gambar tersebut adalah simbol Pancasila sila...',
+      options: ['Pertama', 'Ketiga', 'Kedua'],
       correctAnswer: '2',
       explanation: 'Sila kedua "Kemanusiaan yang Adil dan Beradab" dilambangkan dengan tali rantai.',
       points: 3
     },
     {
       type: 'mcq',
-      stem: 'Jumlah mata rantai pada simbol sila kedua Pancasila seluruhnya ada...',
+      imageUrl: '/soal-img/pnc_sila2_rantai.png',
+      stem: 'Perhatikan gambar simbol sila kedua berikut! Jumlah seluruh mata rantai pada gambar tersebut ada...',
       options: ['17', '10', '12'],
       correctAnswer: '0',
       explanation: 'Total tali rantai pada sila kedua ada tujuh belas, terdiri dari 8 mata rantai kotak dan 9 mata rantai lingkaran.',
@@ -4029,6 +4036,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila2_rantai.png',
       stem: 'Pada simbol tali rantai sila kedua, mata rantai berbentuk kotak melambangkan..., sedangkan berbentuk lingkaran melambangkan...',
       options: [
         'Perempuan dan laki-laki',
@@ -4041,6 +4049,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila2_rantai.png',
       stem: 'Simbol sila kedua memiliki latar belakang berwarna merah yang melambangkan sikap...',
       options: ['Sabar', 'Sucinya hati', 'Berani'],
       correctAnswer: '2',
@@ -4049,14 +4058,16 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Simbol sila ketiga Pancasila yang memiliki daun rimbun, sulur gantung, dan akar tunjang kokoh adalah...',
-      options: ['Pohon beringin', 'Kapas dan padi', 'Kepala banteng'],
+      imageUrl: '/soal-img/pnc_sila3_beringin.png',
+      stem: 'Perhatikan gambar simbol pohon beringin berikut! Pohon yang memiliki daun rimbun, sulur gantung, dan akar tunjang kokoh tersebut adalah simbol sila...',
+      options: ['Ketiga', 'Keempat', 'Pertama'],
       correctAnswer: '0',
-      explanation: 'Sila ketiga Pancasila dilambangkan dengan pohon beringin.',
+      explanation: 'Sila ketiga Pancasila ("Persatuan Indonesia") dilambangkan dengan pohon beringin.',
       points: 3
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila3_beringin.png',
       stem: 'Banyaknya akar dan sulur yang terhubung pada satu pohon beringin melambangkan...',
       options: [
         'Kekayaan hasil panen petani',
@@ -4069,6 +4080,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila3_beringin.png',
       stem: 'Latar belakang berwarna putih pada simbol sila ketiga dan sila kelima melambangkan...',
       options: [
         'Kejayaan dan keagungan',
@@ -4081,14 +4093,16 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Simbol sila keempat Pancasila adalah...',
-      options: ['Kepala banteng', 'Bintang emas', 'Pohon beringin'],
+      imageUrl: '/soal-img/pnc_sila4_banteng.png',
+      stem: 'Perhatikan gambar simbol kepala banteng berikut! Gambar tersebut melambangkan Pancasila sila...',
+      options: ['Keempat', 'Kedua', 'Ketiga'],
       correctAnswer: '0',
       explanation: 'Sila keempat "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan" dilambangkan kepala banteng.',
       points: 3
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila4_banteng.png',
       stem: 'Banteng dipilih sebagai simbol sila keempat karena banteng adalah hewan yang gemar...',
       options: [
         'Hidup menyendiri di hutan',
@@ -4109,14 +4123,16 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Simbol sila kelima Pancasila adalah...',
-      options: ['Kapas dan padi', 'Tali rantai', 'Kepala banteng'],
+      imageUrl: '/soal-img/pnc_sila5_padi_kapas.png',
+      stem: 'Perhatikan gambar simbol kapas dan padi berikut! Gambar tersebut melambangkan Pancasila sila...',
+      options: ['Kelima', 'Ketiga', 'Kedua'],
       correctAnswer: '0',
       explanation: 'Sila kelima "Keadilan Sosial bagi Seluruh Rakyat Indonesia" dilambangkan dengan kapas dan padi.',
       points: 3
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila5_padi_kapas.png',
       stem: 'Pada simbol sila kelima, kapas melambangkan kebutuhan ... dan padi melambangkan kebutuhan ...',
       options: [
         'Pangan dan sandang',
@@ -4139,7 +4155,8 @@ seedBuiltinQuiz({
     },
     {
       type: 'essay',
-      stem: 'Tuliskan simbol sila pertama sampai sila kelima Pancasila secara berurutan!',
+      imageUrl: '/soal-img/pnc_garuda.png',
+      stem: 'Perhatikan perisai pada gambar Garuda Pancasila di bawah ini! Tuliskan simbol sila pertama sampai sila kelima Pancasila secara berurutan!',
       options: [],
       correctAnswer:
         '1. Bintang emas, 2. Tali rantai, 3. Pohon beringin, 4. Kepala banteng, 5. Kapas dan padi.',
@@ -4148,6 +4165,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'essay',
+      imageUrl: '/soal-img/pnc_sila2_rantai.png',
       stem: 'Apa makna dari simbol tali rantai pada sila kedua Pancasila?',
       options: [],
       correctAnswer:
@@ -4166,6 +4184,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'essay',
+      imageUrl: '/soal-img/pnc_sila5_padi_kapas.png',
       stem: 'Apa yang dilambangkan oleh kapas dan padi pada simbol sila kelima Pancasila?',
       options: [],
       correctAnswer:
@@ -4197,6 +4216,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila1_bintang.png',
       stem: 'Berikut ini yang merupakan contoh penerapan sila pertama Pancasila di rumah adalah...',
       options: [
         'Menonton pertunjukan daerah',
@@ -4237,6 +4257,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila3_beringin.png',
       stem: 'Jika anggota keluarga memiliki hobi yang berbeda, sikap sesuai sila ketiga di rumah adalah...',
       options: [
         'Mengejek hobi anggota keluarga lain',
@@ -4249,6 +4270,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila4_banteng.png',
       stem: 'Saat keluarga ingin memutuskan sesuatu bersama di rumah, sikap yang sesuai sila keempat Pancasila adalah...',
       options: [
         'Bermusyawarah dan mendengarkan pendapat anggota keluarga',
@@ -4273,6 +4295,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila5_padi_kapas.png',
       stem: 'Contoh penerapan sila kelima Pancasila di lingkungan rumah adalah...',
       options: [
         'Membuang makanan yang tidak disukai',
@@ -4305,6 +4328,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila1_bintang.png',
       stem: 'Di kelas ada teman yang sedang berpuasa. Sikap sesuai sila pertama Pancasila di sekolah adalah...',
       options: [
         'Makan dan minum di depan teman tersebut',
@@ -4329,6 +4353,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila2_rantai.png',
       stem: 'Tiba-tiba temanmu terjatuh saat pelajaran olahraga di lapangan. Sikap sesuai sila kedua adalah...',
       options: [
         'Menertawakannya bersama teman lain',
@@ -4349,6 +4374,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila3_beringin.png',
       stem: 'Di sekolah kita memiliki teman dari berbagai suku bangsa dan bahasa daerah. Penerapan sila ketiga adalah...',
       options: [
         'Bermain dengan semua teman tanpa membeda-bedakan suku dan budaya',
@@ -4373,6 +4399,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila4_banteng.png',
       stem: 'Saat memilih ketua kelas, kegiatan yang mencerminkan sila keempat Pancasila adalah...',
       options: [
         'Menunjuk teman paling dekat tanpa diskusi',
@@ -4385,6 +4412,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_sila5_padi_kapas.png',
       stem: 'Ketika teman menunjukkan hasil karyanya di sekolah, sikap sesuai sila kelima Pancasila adalah...',
       options: [
         'Memuji dan menghargai hasil karya teman',
@@ -4407,6 +4435,7 @@ seedBuiltinQuiz({
     // --- 5 Soal Esai x 8 poin = 40 ---
     {
       type: 'essay',
+      imageUrl: '/soal-img/pnc_sila1_bintang.png',
       stem: 'Tuliskan 2 contoh penerapan sila pertama Pancasila di rumah!',
       options: [],
       correctAnswer:
@@ -4416,6 +4445,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'essay',
+      imageUrl: '/soal-img/pnc_sila2_rantai.png',
       stem: 'Tuliskan 2 contoh penerapan sila kedua Pancasila di sekolah!',
       options: [],
       correctAnswer:
@@ -4425,6 +4455,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'essay',
+      imageUrl: '/soal-img/pnc_sila3_beringin.png',
       stem: 'Bagaimana cara menerapkan sila ketiga Pancasila terhadap teman di sekolah yang berbeda suku dan budaya?',
       options: [],
       correctAnswer:
@@ -4434,6 +4465,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'essay',
+      imageUrl: '/soal-img/pnc_sila4_banteng.png',
       stem: 'Sebutkan 2 cara bermusyawarah yang baik sesuai sila keempat saat berdiskusi di kelas!',
       options: [],
       correctAnswer:
@@ -4443,6 +4475,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'essay',
+      imageUrl: '/soal-img/pnc_sila5_padi_kapas.png',
       stem: 'Sebutkan 2 contoh penerapan sila kelima Pancasila di lingkungan sekolah!',
       options: [],
       correctAnswer:
@@ -4598,6 +4631,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
+      imageUrl: '/soal-img/pnc_garuda.png',
       stem: 'Pancasila disusun pada masa persiapan kemerdekaan Indonesia karena Indonesia memerlukan...',
       options: ['Lagu daerah', 'Dasar negara', 'Nama kota baru'],
       correctAnswer: '1',
