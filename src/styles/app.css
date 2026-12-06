@@ -595,6 +595,13 @@
   max-width: 100%;
 }
 
+.tab-strip--wrap {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  overflow-x: visible;
+}
+
 .tab-btn {
   display: inline-flex;
   align-items: center;
@@ -744,7 +751,7 @@
 .arena-wrap {
   max-width: 880px;
   margin-inline: auto;
-  padding-bottom: var(--space-3xl);
+  padding-bottom: calc(var(--space-3xl) + 4rem);
 }
 
 .arena-nav-bar {

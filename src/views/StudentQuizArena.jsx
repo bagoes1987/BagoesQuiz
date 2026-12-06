@@ -610,7 +610,7 @@ export function StudentQuizArena({ token }) {
       )}
 
       {/* Question Navigation Strip */}
-      <div className="tab-strip" aria-label="Pilih nomor soal">
+      <div className="tab-strip tab-strip--wrap" aria-label="Pilih nomor soal">
         {questions.map((q, idx) => {
           const isAnswered =
             answers[q.id] !== undefined && String(answers[q.id]).trim() !== '';
