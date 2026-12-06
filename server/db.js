@@ -4237,10 +4237,10 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Kakak suka menggambar sedangkan adik suka bermain musik. Sikap sesuai sila ketiga di rumah adalah...',
+      stem: 'Jika anggota keluarga memiliki hobi yang berbeda, sikap sesuai sila ketiga di rumah adalah...',
       options: [
-        'Mengejek hobi adik',
-        'Memaksa adik menggambar juga',
+        'Mengejek hobi anggota keluarga lain',
+        'Memaksa semua memiliki hobi yang sama',
         'Menghargai perbedaan hobi anggota keluarga'
       ],
       correctAnswer: '2',
@@ -4249,7 +4249,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Saat keluarga ingin memutuskan tujuan liburan bersama, sikap yang sesuai sila keempat Pancasila adalah...',
+      stem: 'Saat keluarga ingin memutuskan sesuatu bersama di rumah, sikap yang sesuai sila keempat Pancasila adalah...',
       options: [
         'Bermusyawarah dan mendengarkan pendapat anggota keluarga',
         'Memaksakan kehendak sendiri',
@@ -4341,7 +4341,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Mengantre kamar mandi sekolah dengan tertib merupakan contoh sikap adil sesuai Pancasila sila...',
+      stem: 'Mengantre kamar mandi sekolah dengan tertib merupakan contoh penerapan Pancasila sila...',
       options: ['Pertama', 'Ketiga', 'Kedua'],
       correctAnswer: '2',
       explanation: 'Antre kamar mandi dengan tertib dan mengumpulkan sumbangan termasuk contoh penerapan sila kedua di sekolah.',
@@ -4385,10 +4385,10 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Saat teman memenangkan lomba menggambar di sekolah, sikap sesuai sila kelima Pancasila adalah...',
+      stem: 'Ketika teman menunjukkan hasil karyanya di sekolah, sikap sesuai sila kelima Pancasila adalah...',
       options: [
         'Memuji dan menghargai hasil karya teman',
-        'Mencoret-coret gambar teman',
+        'Mengejek hasil karya teman',
         'Merasa iri dan tidak mau berteman'
       ],
       correctAnswer: '0',
@@ -4490,7 +4490,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Gotong royong membersihkan tempat ibadah merupakan penerapan yang sesuai dengan Pancasila sila...',
+      stem: 'Kegiatan gotong royong yang dilakukan untuk ibadah kepada Tuhan sesuai dengan nilai Pancasila sila...',
       options: ['Pertama', 'Keempat', 'Kelima'],
       correctAnswer: '0',
       explanation: 'Gotong royong untuk kepentingan ibadah kepada Tuhan sesuai dengan nilai sila pertama.',
@@ -4775,14 +4775,14 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Jika melihat televisi menyala tetapi tidak ada yang menonton, sesuai perintah ibu sebaiknya kita...',
+      stem: 'Menurut aturan umum yang berlaku di rumah, apabila orang tua memberikan nasihat, sikap kita sebaiknya...',
       options: [
-        'Meninggalkan ruangan tanpa peduli',
-        'Membesarkan suaranya',
-        'Mematikan televisi tersebut'
+        'Membantahnya karena merasa paling benar',
+        'Mengabaikannya sambil terus bermain',
+        'Mematuhi nasihat orang tua'
       ],
       correctAnswer: '2',
-      explanation: 'Mematikan peralatan elektronik yang tidak digunakan adalah contoh mematuhi aturan di rumah.',
+      explanation: 'Mematuhi nasihat orang tua merupakan salah satu aturan umum yang berlaku di lingkungan rumah.',
       points: 3
     },
     {
@@ -5072,11 +5072,11 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Saat guru sedang menjelaskan pelajaran dan kita ingin bertanya, aturan berbicara yang baik adalah...',
+      stem: 'Saat guru sedang menjelaskan pelajaran dan kita ingin bertanya atau berpendapat, aturan berbicara yang baik adalah...',
       options: [
         'Berteriak agar cepat didengar',
         'Langsung memotong pembicaraan guru',
-        'Mengangkat tangan dan meminta izin sebelum berbicara'
+        'Meminta izin sebelum berbicara dengan bahasa yang santun'
       ],
       correctAnswer: '2',
       explanation: 'Aturan saat berbicara di sekolah meliputi meminta izin sebelum berbicara dan memakai bahasa yang santun.',
@@ -5188,7 +5188,7 @@ seedBuiltinQuiz({
     },
     {
       type: 'mcq',
-      stem: 'Jika kamu perlu keluar kelas saat jam pelajaran atau ingin meminjam pensil milik teman, kamu wajib...',
+      stem: 'Jika kamu perlu keluar kelas saat jam pelajaran atau ingin meminjam barang milik teman, kamu wajib...',
       options: [
         'Meminta izin terlebih dahulu kepada guru atau teman',
         'Langsung keluar dan mengambil barangnya',
