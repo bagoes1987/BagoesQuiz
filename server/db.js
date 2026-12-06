@@ -66,10 +66,19 @@ const BUILTIN_IDS = [
   'quiz_sosiologi_sma_x',
   'quiz_pancasila_bab1_p1_sd2',
   'quiz_pancasila_bab1_p2_sd2',
-  'quiz_pancasila_bab1_p3_sd2',
   'quiz_pancasila_bab2_p1_sd2',
   'quiz_pancasila_bab2_p2_sd2'
 ];
+
+const RETIRED_BUILTIN_IDS = ['quiz_pancasila_bab1_p3_sd2'];
+
+function pruneRetiredBuiltins() {
+  if (!RETIRED_BUILTIN_IDS.length) return;
+  store.quizzes = store.quizzes.filter((q) => !RETIRED_BUILTIN_IDS.includes(q.id));
+  store.questions = store.questions.filter((q) => !RETIRED_BUILTIN_IDS.includes(q.quizId));
+}
+
+pruneRetiredBuiltins();
 
 let builtinQuizzesSnapshot = [];
 let builtinQuestionsSnapshot = [];
@@ -114,6 +123,7 @@ export async function ensureRemoteHydrated({ force = false } = {}) {
         store.media = remote.media || store.media;
 
         // Keep newly deployed built-in quizzes even if remote store was created earlier
+        pruneRetiredBuiltins();
         for (const bq of builtinQuizzes) {
           if (!store.quizzes.some((q) => q.id === bq.id)) store.quizzes.unshift(bq);
         }
@@ -4481,268 +4491,6 @@ seedBuiltinQuiz({
       correctAnswer:
         'Memuji hasil karya teman, menyisihkan uang jajan untuk ditabung, atau belajar bersama teman untuk meraih prestasi.',
       explanation: 'Menghargai karya teman, berhemat/menabung, dan tekun belajar sesuai sila kelima.',
-      points: 8
-    }
-  ]
-});
-
-seedBuiltinQuiz({
-  id: 'quiz_pancasila_bab1_p3_sd2',
-  offsetMs: 10000,
-  title: 'Soal Pancasila Bab 1 Bagian 3',
-  subject: 'Pendidikan Pancasila',
-  grade: 'Kelas 2 SD',
-  description:
-    'Bab 1 Bagian 3 (20 Pilihan Ganda A-C & 5 Esai): Gotong Royong di Sekitar Rumah dan Sekolah serta Tokoh & Sikap Teladan Perumus Pancasila.',
-  idPrefix: 'q_pnc_b1p3',
-  questions: [
-    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
-    {
-      type: 'mcq',
-      stem: 'Kegiatan yang dilakukan bersama-sama untuk mencapai tujuan bersama disebut...',
-      options: ['Gotong royong', 'Kompetisi', 'Berlibur'],
-      correctAnswer: '0',
-      explanation: 'Gotong royong adalah kegiatan yang dilakukan bersama untuk mencapai tujuan bersama maupun menolong orang lain.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Gotong royong dilakukan secara sukarela tanpa mengharapkan...',
-      options: ['Kebersamaan', 'Imbalan', 'Pertolongan'],
-      correctAnswer: '1',
-      explanation: 'Gotong royong dilakukan dengan ikhlas/sukarela tanpa mengharapkan imbalan, dilandasi keinginan saling menolong.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Dalam gotong royong perlu diadakan musyawarah dan pembagian tugas secara adil. Pembagian tugas secara adil sesuai dengan sila...',
-      options: ['Ketiga', 'Keempat', 'Kelima'],
-      correctAnswer: '2',
-      explanation: 'Musyawarah sesuai sila keempat, sedangkan pembagian tugas secara adil dalam gotong royong sesuai sila kelima.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Kegiatan gotong royong yang dilakukan untuk ibadah kepada Tuhan sesuai dengan nilai Pancasila sila...',
-      options: ['Pertama', 'Keempat', 'Kelima'],
-      correctAnswer: '0',
-      explanation: 'Gotong royong untuk kepentingan ibadah kepada Tuhan sesuai dengan nilai sila pertama.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Orang-orang yang tinggal di sekitar rumah kita dan pertama kali dapat membantu jika kita butuh bantuan adalah...',
-      options: ['Turis', 'Tetangga', 'Penjaga toko jauh'],
-      correctAnswer: '1',
-      explanation: 'Tetangga tinggal di sekitar rumah kita dan menjadi orang pertama yang membantu saat kita membutuhkan bantuan.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Membawakan oleh-oleh untuk tetangga setelah pulang dari kampung halaman adalah salah satu cara...',
-      options: [
-        'Memamerkan kekayaan',
-        'Menghindari kerja bakti',
-        'Menjaga hubungan baik dengan tetangga'
-      ],
-      correctAnswer: '2',
-      explanation: 'Membawakan oleh-oleh dan bersikap ramah merupakan cara menjaga hubungan baik dengan tetangga.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Salah satu kegiatan gotong royong menjaga keamanan lingkungan di sekitar rumah adalah melaksanakan...',
-      options: ['Siskamling', 'Piket kelas', 'Ulangan harian'],
-      correctAnswer: '0',
-      explanation: 'Siskamling adalah singkatan dari sistem keamanan lingkungan untuk menjaga keamanan sekitar rumah.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Singkatan dari "siskamling" adalah...',
-      options: [
-        'Sistem kebersihan rumah keliling',
-        'Sistem keamanan lingkungan',
-        'Sikap kami saling menolong'
-      ],
-      correctAnswer: '1',
-      explanation: 'Siskamling adalah singkatan dari sistem keamanan lingkungan.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Selain kegiatan fisik seperti menanam tanaman dan kerja bakti, gotong royong sosial di sekitar rumah contohnya...',
-      options: [
-        'Bermain video game sendirian',
-        'Memagari rumah agar tertutup',
-        'Merencanakan sumbangan untuk membantu warga yang mendapat musibah'
-      ],
-      correctAnswer: '2',
-      explanation: 'Gotong royong juga berupa kegiatan sosial seperti merencanakan sumbangan untuk warga yang terkena musibah.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Manfaat menerapkan gotong royong di sekolah adalah membuat pekerjaan...',
-      options: [
-        'Terasa lebih ringan dan cepat selesai',
-        'Menjadi semakin berat dan lama',
-        'Hanya dikerjakan oleh ketua kelas'
-      ],
-      correctAnswer: '0',
-      explanation: 'Gotong royong di sekolah membuat pekerjaan menjadi ringan, cepat selesai, dan mempererat pertemanan.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Membersihkan lingkungan sekolah saat kerja bakti sebaiknya dilakukan oleh...',
-      options: [
-        'Petugas kebersihan saja',
-        'Seluruh siswa di sekolah bersama-sama',
-        'Siswa kelas tinggi saja'
-      ],
-      correctAnswer: '1',
-      explanation: 'Kerja bakti membersihkan sekolah diikuti semua siswa sehingga saling mengenal dengan siswa dari kelas lain.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Saat merayakan acara ulang tahun sekolah, siswa bergotong royong dengan cara...',
-      options: [
-        'Pulang lebih awal sebelum acara',
-        'Mencoret dinding sekolah',
-        'Menghias sekolah dan menampilkan kesenian bersama'
-      ],
-      correctAnswer: '2',
-      explanation: 'Bergotong royong menghias sekolah dan menampilkan kesenian bersama membuat acara ulang tahun sekolah meriah dan cepat selesai.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Ketika ada teman sekolah yang tertimpa musibah, kegiatan gotong royong yang tepat dilakukan adalah...',
-      options: [
-        'Mengumpulkan sumbangan untuk meringankan beban mereka',
-        'Membiarkannya mengurus sendiri',
-        'Menertawakan musibah yang dialaminya'
-      ],
-      correctAnswer: '0',
-      explanation: 'Mengumpulkan sumbangan untuk teman yang tertimpa musibah membantu meringankan beban mereka.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      imageUrl: '/soal-img/pnc_garuda.png',
-      stem: 'Pancasila disusun pada masa persiapan kemerdekaan Indonesia karena Indonesia memerlukan...',
-      options: ['Lagu daerah', 'Dasar negara', 'Nama kota baru'],
-      correctAnswer: '1',
-      explanation: 'Sebagai negara yang sedang mempersiapkan kemerdekaan, Indonesia membutuhkan dasar negara yaitu Pancasila.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Tiga tokoh pahlawan nasional pengusul gagasan dasar negara Indonesia adalah...',
-      options: [
-        'Ki Hajar Dewantara, Kartini, dan Pattimura',
-        'Diponegoro, Imam Bonjol, dan Cut Nyak Dien',
-        'Sukarno, Soepomo, dan Mohammad Yamin'
-      ],
-      correctAnswer: '2',
-      explanation: 'Tokoh perumus gagasan dasar negara adalah Sukarno, Soepomo, dan Mohammad Yamin.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Usulan dasar negara dari Sukarno dimusyawarahkan dalam kelompok kecil yang terdiri atas 9 orang tokoh, yang disebut...',
-      options: ['Panitia Sembilan', 'Kelompok Kerja Bakti', 'Dewan Sekolah'],
-      correctAnswer: '0',
-      explanation: 'Kelompok kecil berisi sembilan tokoh perumus dasar negara tersebut bernama Panitia Sembilan.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Dalam Panitia Sembilan, tokoh yang menjabat sebagai Ketua adalah ... dan Wakil Ketua adalah ...',
-      options: [
-        'Mohammad Yamin dan Soepomo',
-        'Sukarno dan Mohammad Hatta',
-        'H. Agus Salim dan Achmad Soebardjo'
-      ],
-      correctAnswer: '1',
-      explanation: 'Ketua Panitia Sembilan adalah Sukarno dan Wakil Ketuanya adalah Mohammad Hatta.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Para perumus Pancasila meneladankan sikap menempatkan kepentingan negara di atas...',
-      options: [
-        'Persatuan bangsa',
-        'Kemerdekaan rakyat',
-        'Kepentingan pribadi atau kelompok'
-      ],
-      correctAnswer: '2',
-      explanation: 'Para pahlawan bersatu demi kemajuan bangsa dan menempatkan kepentingan negara di atas kepentingan pribadi atau kelompok.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Membeli dan memakai barang buatan Indonesia adalah contoh meneladani sikap perumus Pancasila berupa...',
-      options: ['Cinta Tanah Air', 'Pantang Menyerah', 'Toleransi'],
-      correctAnswer: '0',
-      explanation: 'Membeli barang buatan Indonesia merupakan perwujudan sikap Cinta Tanah Air.',
-      points: 3
-    },
-    {
-      type: 'mcq',
-      stem: 'Mau mengakui kesalahan apabila berbuat salah adalah contoh sikap teladan berupa...',
-      options: ['Kebangsaan', 'Bertanggung Jawab', 'Keberanian berbicara'],
-      correctAnswer: '1',
-      explanation: 'Mau mengakui kesalahan menunjukkan sikap Bertanggung Jawab (selain sikap Berkata jujur = Keberanian, dan Semangat belajar = Pantang Menyerah).',
-      points: 3
-    },
-
-    // --- 5 Soal Esai x 8 poin = 40 ---
-    {
-      type: 'essay',
-      stem: 'Mengapa kita harus menjaga hubungan baik dengan tetangga di sekitar rumah?',
-      options: [],
-      correctAnswer:
-        'Karena tetangga adalah orang pertama yang dapat membantu jika kita membutuhkan bantuan agar lingkungan terasa nyaman dan aman.',
-      explanation: 'Tetangga tinggal paling dekat dengan kita dan menjaga hubungan baik menciptakan lingkungan aman dan nyaman.',
-      points: 8
-    },
-    {
-      type: 'essay',
-      stem: 'Sebutkan 2 contoh kegiatan gotong royong di lingkungan sekitar rumah!',
-      options: [],
-      correctAnswer:
-        'Menanami lingkungan sekitar rumah dengan tanaman, melaksanakan siskamling menjaga keamanan, atau mengumpulkan sumbangan bagi warga yang terkena musibah.',
-      explanation: 'Gotong royong sekitar rumah bisa berbentuk kerja bakti menanam tanaman, siskamling, menolong warga sakit, maupun sumbangan sosial.',
-      points: 8
-    },
-    {
-      type: 'essay',
-      stem: 'Sebutkan 2 contoh kegiatan gotong royong di lingkungan sekolah!',
-      options: [],
-      correctAnswer:
-        'Kerja bakti membersihkan sekolah bersama seluruh siswa, menghias sekolah saat ulang tahun sekolah, atau mengumpulkan sumbangan untuk teman yang terkena musibah.',
-      explanation: 'Gotong royong di sekolah membuat pekerjaan terasa ringan dan mempererat kebersamaan.',
-      points: 8
-    },
-    {
-      type: 'essay',
-      stem: 'Siapa saja 3 tokoh pahlawan nasional yang mengusulkan gagasan dasar negara Indonesia, dan siapa ketua Panitia Sembilan?',
-      options: [],
-      correctAnswer:
-        'Sukarno, Soepomo, dan Mohammad Yamin. Ketua Panitia Sembilan adalah Sukarno (dengan wakil ketua Mohammad Hatta).',
-      explanation: 'Ketiga pengusul gagasan dasar negara adalah Sukarno, Soepomo, dan Mohammad Yamin, dan Sukarno mengetuai Panitia Sembilan.',
-      points: 8
-    },
-    {
-      type: 'essay',
-      stem: 'Sebutkan 3 sikap perumus Pancasila yang perlu kita teladani dalam kehidupan sehari-hari!',
-      options: [],
-      correctAnswer:
-        'Kebangsaan (tolong-menolong), Cinta Tanah Air (membeli barang buatan Indonesia), Pantang Menyerah (semangat belajar), Bertanggung Jawab (mengakui kesalahan), Toleransi (berteman tanpa membeda-bedakan), dan Keberanian (berkata jujur).',
-      explanation: 'Keenam sikap teladan perumus Pancasila adalah Kebangsaan, Cinta Tanah Air, Pantang Menyerah, Bertanggung Jawab, Toleransi, dan Keberanian.',
       points: 8
     }
   ]
