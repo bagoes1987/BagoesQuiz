@@ -63,7 +63,12 @@ const BUILTIN_IDS = [
   'quiz_arab_buah_sd2',
   'quiz_arab_warna_sd2',
   'quiz_biologi_sma_x',
-  'quiz_sosiologi_sma_x'
+  'quiz_sosiologi_sma_x',
+  'quiz_pancasila_bab1_p1_sd2',
+  'quiz_pancasila_bab1_p2_sd2',
+  'quiz_pancasila_bab1_p3_sd2',
+  'quiz_pancasila_bab2_p1_sd2',
+  'quiz_pancasila_bab2_p2_sd2'
 ];
 
 let builtinQuizzesSnapshot = [];
@@ -321,7 +326,14 @@ const SYNONYM_GROUPS = [
   ['sekunder', 'industri', 'manufaktur'],
   ['tersier', 'jasa', 'perdagangan'],
   ['liberal', 'kapitalisme', 'pasar'],
-  ['komando', 'terpusat', 'sosialisme']
+  ['komando', 'terpusat', 'sosialisme'],
+  ['musyawarah', 'mufakat', 'bermusyawarah', 'diskusi'],
+  ['pangan', 'makanan', 'beras', 'nasi'],
+  ['sandang', 'pakaian', 'baju'],
+  ['siskamling', 'ronda', 'keamanan'],
+  ['sukarno', 'soekarno'],
+  ['tertib', 'teratur', 'rapi', 'nyaman'],
+  ['sopan', 'santun']
 ];
 
 const SYNONYM_MAP = new Map();
@@ -3877,6 +3889,1412 @@ if (!store.quizzes.some((q) => q.id === SOSIOLOGI_X_ID)) {
 
   saveStore();
 }
+
+function seedBuiltinQuiz({ id, offsetMs, title, subject, grade, description, idPrefix, questions }) {
+  if (store.quizzes.some((q) => q.id === id)) return;
+  const now = new Date(Date.now() + offsetMs).toISOString();
+  store.quizzes.unshift({
+    id,
+    title,
+    subject,
+    grade,
+    description,
+    deletedAt: null,
+    createdAt: now,
+    updatedAt: now
+  });
+
+  questions.forEach((q, idx) => {
+    store.questions.push({
+      id: `${idPrefix}_${idx + 1}`,
+      quizId: id,
+      sortOrder: idx,
+      type: q.type,
+      stem: q.stem,
+      imageUrl: '',
+      options: q.options,
+      correctAnswer: q.correctAnswer,
+      explanation: q.explanation,
+      points: q.points,
+      timeLimit: q.type === 'essay' ? 90 : 45,
+      diagramHint: ''
+    });
+  });
+
+  saveStore();
+}
+
+seedBuiltinQuiz({
+  id: 'quiz_pancasila_bab1_p1_sd2',
+  offsetMs: 8000,
+  title: 'Soal Pancasila Bab 1 Bagian 1',
+  subject: 'Pendidikan Pancasila',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 1 Bagian 1 (20 Pilihan Ganda A-C & 5 Esai): Arti Pancasila, Bunyi Sila 1–5, Simbol pada Perisai Garuda Pancasila, dan Makna Simbol Sila-Sila Pancasila.',
+  idPrefix: 'q_pnc_b1p1',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Lambang negara Indonesia adalah...',
+      options: ['Garuda Pancasila', 'Pohon beringin', 'Bintang emas'],
+      correctAnswer: '0',
+      explanation: 'Garuda Pancasila merupakan lambang negara Republik Indonesia.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kata Pancasila berasal dari kata panca dan sila. Arti kata "Pancasila" adalah...',
+      options: ['Lima lambang', 'Lima dasar', 'Lima aturan'],
+      correctAnswer: '1',
+      explanation: 'Panca artinya lima dan sila artinya dasar, jadi Pancasila artinya lima dasar.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Simbol-simbol sila Pancasila terdapat pada bagian ... burung Garuda Pancasila.',
+      options: ['Sayap', 'Ekor', 'Perisai di dada'],
+      correctAnswer: '2',
+      explanation: 'Kelima simbol sila Pancasila terletak pada perisai di dada Garuda Pancasila.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Sila pertama Pancasila berbunyi...',
+      options: [
+        'Ketuhanan Yang Maha Esa',
+        'Kemanusiaan yang adil dan beradab',
+        'Persatuan Indonesia'
+      ],
+      correctAnswer: '0',
+      explanation: 'Sila pertama Pancasila berbunyi "Ketuhanan Yang Maha Esa".',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bunyi sila ketiga Pancasila adalah...',
+      options: [
+        'Kemanusiaan yang adil dan beradab',
+        'Persatuan Indonesia',
+        'Keadilan sosial bagi seluruh rakyat Indonesia'
+      ],
+      correctAnswer: '1',
+      explanation: 'Sila ketiga Pancasila berbunyi "Persatuan Indonesia".',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Simbol sila pertama Pancasila yang terletak di tengah perisai Garuda Pancasila adalah...',
+      options: ['Tali rantai', 'Kepala banteng', 'Bintang emas'],
+      correctAnswer: '2',
+      explanation: 'Simbol sila pertama Pancasila adalah bintang emas berlatar belakang hitam.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Warna latar belakang pada simbol bintang emas sila pertama adalah...',
+      options: ['Hitam', 'Merah', 'Putih'],
+      correctAnswer: '0',
+      explanation: 'Simbol bintang emas memiliki latar belakang berwarna hitam yang melambangkan warna alam sebagai berkah Tuhan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bintang berwarna kuning keemasan pada simbol sila pertama melambangkan...',
+      options: [
+        'Sikap berani membela negara',
+        'Cahaya Tuhan sebagai cahaya bagi rohani manusia',
+        'Persatuan dalam keragaman budaya'
+      ],
+      correctAnswer: '1',
+      explanation: 'Cahaya bintang dapat menerangi langit malam yang gelap, melambangkan cahaya petunjuk Tuhan bagi rohani manusia.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Simbol sila kedua Pancasila adalah...',
+      options: ['Bintang emas', 'Pohon beringin', 'Tali rantai'],
+      correctAnswer: '2',
+      explanation: 'Sila kedua "Kemanusiaan yang Adil dan Beradab" dilambangkan dengan tali rantai.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Jumlah mata rantai pada simbol sila kedua Pancasila seluruhnya ada...',
+      options: ['17', '10', '12'],
+      correctAnswer: '0',
+      explanation: 'Total tali rantai pada sila kedua ada tujuh belas, terdiri dari 8 mata rantai kotak dan 9 mata rantai lingkaran.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada simbol tali rantai sila kedua, mata rantai berbentuk kotak melambangkan..., sedangkan berbentuk lingkaran melambangkan...',
+      options: [
+        'Perempuan dan laki-laki',
+        'Laki-laki dan perempuan',
+        'Sandang dan pangan'
+      ],
+      correctAnswer: '1',
+      explanation: 'Tali rantai kotak melambangkan laki-laki dan tali rantai lingkaran melambangkan perempuan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Simbol sila kedua memiliki latar belakang berwarna merah yang melambangkan sikap...',
+      options: ['Sabar', 'Sucinya hati', 'Berani'],
+      correctAnswer: '2',
+      explanation: 'Latar belakang berwarna merah pada simbol rantai dan kepala banteng melambangkan sikap berani.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Simbol sila ketiga Pancasila yang memiliki daun rimbun, sulur gantung, dan akar tunjang kokoh adalah...',
+      options: ['Pohon beringin', 'Kapas dan padi', 'Kepala banteng'],
+      correctAnswer: '0',
+      explanation: 'Sila ketiga Pancasila dilambangkan dengan pohon beringin.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Banyaknya akar dan sulur yang terhubung pada satu pohon beringin melambangkan...',
+      options: [
+        'Kekayaan hasil panen petani',
+        'Keragaman agama, suku bangsa, dan budaya yang tetap bersatu',
+        'Keberanian dalam menghadapi bahaya'
+      ],
+      correctAnswer: '1',
+      explanation: 'Akar dan sulur pohon beringin melambangkan keragaman agama, suku bangsa, dan budaya Indonesia yang tetap bersatu.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Latar belakang berwarna putih pada simbol sila ketiga dan sila kelima melambangkan...',
+      options: [
+        'Kejayaan dan keagungan',
+        'Sikap berani',
+        'Kesucian dan kemurnian'
+      ],
+      correctAnswer: '2',
+      explanation: 'Latar belakang putih pada simbol pohon beringin dan kapas-padi melambangkan kesucian dan kemurnian.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Simbol sila keempat Pancasila adalah...',
+      options: ['Kepala banteng', 'Bintang emas', 'Pohon beringin'],
+      correctAnswer: '0',
+      explanation: 'Sila keempat "Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan" dilambangkan kepala banteng.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Banteng dipilih sebagai simbol sila keempat karena banteng adalah hewan yang gemar...',
+      options: [
+        'Hidup menyendiri di hutan',
+        'Hidup berkelompok dan berkumpul',
+        'Berpindah tempat setiap malam'
+      ],
+      correctAnswer: '1',
+      explanation: 'Banteng gemar hidup berkelompok, melambangkan bangsa Indonesia yang suka berkumpul menyelesaikan masalah bersama (musyawarah).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Keputusan bersama yang dihasilkan dari kegiatan musyawarah disebut...',
+      options: ['Aturan tertulis', 'Sanksi', 'Mufakat'],
+      correctAnswer: '2',
+      explanation: 'Musyawarah membahas masalah bersama untuk mencapai keputusan yang disebut mufakat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Simbol sila kelima Pancasila adalah...',
+      options: ['Kapas dan padi', 'Tali rantai', 'Kepala banteng'],
+      correctAnswer: '0',
+      explanation: 'Sila kelima "Keadilan Sosial bagi Seluruh Rakyat Indonesia" dilambangkan dengan kapas dan padi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada simbol sila kelima, kapas melambangkan kebutuhan ... dan padi melambangkan kebutuhan ...',
+      options: [
+        'Pangan dan sandang',
+        'Sandang (pakaian) dan pangan (makanan)',
+        'Rumah dan sekolah'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kapas bahan pembuat pakaian (sandang), sedangkan padi diolah menjadi beras/nasi sebagai makanan utama (pangan).',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Apa arti dari kata "Pancasila"?',
+      options: [],
+      correctAnswer: 'Lima dasar (panca artinya lima, sila artinya dasar).',
+      explanation: 'Pancasila berasal dari kata panca (lima) dan sila (dasar).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan simbol sila pertama sampai sila kelima Pancasila secara berurutan!',
+      options: [],
+      correctAnswer:
+        '1. Bintang emas, 2. Tali rantai, 3. Pohon beringin, 4. Kepala banteng, 5. Kapas dan padi.',
+      explanation: 'Urutan simbol Pancasila pada perisai adalah bintang, rantai, pohon beringin, kepala banteng, serta kapas dan padi.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa makna dari simbol tali rantai pada sila kedua Pancasila?',
+      options: [],
+      correctAnswer:
+        'Bangsa Indonesia saling bantu dan tolong-menolong (hubungan timbal balik antara laki-laki dan perempuan).',
+      explanation: 'Tali rantai kotak (laki-laki) dan lingkaran (perempuan) saling terhubung melambangkan sikap saling tolong-menolong.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa yang dimaksud dengan musyawarah dan apa sebutan untuk hasil keputusannya?',
+      options: [],
+      correctAnswer:
+        'Musyawarah adalah membahas masalah untuk mencapai keputusan bersama, dan hasilnya disebut mufakat.',
+      explanation: 'Sesuai makna sila keempat, musyawarah dilakukan bersama untuk mencapai mufakat.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa yang dilambangkan oleh kapas dan padi pada simbol sila kelima Pancasila?',
+      options: [],
+      correctAnswer:
+        'Kapas melambangkan sandang (pakaian) dan padi melambangkan pangan (makanan pokok) agar seluruh rakyat hidup sejahtera.',
+      explanation: 'Kapas melambangkan sandang dan padi melambangkan pangan.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pancasila_bab1_p2_sd2',
+  offsetMs: 9000,
+  title: 'Soal Pancasila Bab 1 Bagian 2',
+  subject: 'Pendidikan Pancasila',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 1 Bagian 2 (20 Pilihan Ganda A-C & 5 Esai): Penerapan Sila-Sila Pancasila di Lingkungan Rumah dan di Lingkungan Sekolah.',
+  idPrefix: 'q_pnc_b1p2',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Menerapkan Pancasila di lingkungan rumah dapat membuat seluruh anggota keluarga hidup...',
+      options: ['Rukun', 'Bertengkar', 'Berebutan'],
+      correctAnswer: '0',
+      explanation: 'Menerapkan nilai-nilai Pancasila di rumah membuat kita dan anggota keluarga hidup rukun.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Berikut ini yang merupakan contoh penerapan sila pertama Pancasila di rumah adalah...',
+      options: [
+        'Menonton pertunjukan daerah',
+        'Berdoa bersama sebelum makan',
+        'Membantu adik mengambil mainan'
+      ],
+      correctAnswer: '1',
+      explanation: 'Berdoa sebelum makan dan beribadah bersama keluarga adalah penerapan sila pertama di rumah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat ada anggota keluarga yang sedang beribadah di rumah, sikap kita sebaiknya...',
+      options: [
+        'Menyalakan musik dengan keras',
+        'Mengajaknya berbicara terus-menerus',
+        'Mengecilkan suara televisi'
+      ],
+      correctAnswer: '2',
+      explanation: 'Mengecilkan suara televisi agar tidak mengganggu anggota keluarga yang beribadah sesuai dengan sila pertama.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Menolong ibu membersihkan kamar yang sedang kerepotan termasuk penerapan sila ... di rumah.',
+      options: ['Kedua', 'Ketiga', 'Keempat'],
+      correctAnswer: '0',
+      explanation: 'Saling menolong antaranggota keluarga (seperti menolong ayah/ibu atau membantu adik) sesuai sila kedua Pancasila.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Sikap menyayangi semua anggota keluarga tanpa membeda-bedakan mencerminkan sila...',
+      options: ['Pertama', 'Kedua', 'Keempat'],
+      correctAnswer: '1',
+      explanation: 'Menyayangi semua anggota keluarga tanpa membedakan merupakan penerapan sila kedua.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kakak suka menggambar sedangkan adik suka bermain musik. Sikap sesuai sila ketiga di rumah adalah...',
+      options: [
+        'Mengejek hobi adik',
+        'Memaksa adik menggambar juga',
+        'Menghargai perbedaan hobi anggota keluarga'
+      ],
+      correctAnswer: '2',
+      explanation: 'Menghargai perbedaan hobi di dalam keluarga dan menonton pertunjukan daerah bersama adalah penerapan sila ketiga di rumah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat keluarga ingin memutuskan tujuan liburan bersama, sikap yang sesuai sila keempat Pancasila adalah...',
+      options: [
+        'Bermusyawarah dan mendengarkan pendapat anggota keluarga',
+        'Memaksakan kehendak sendiri',
+        'Marah jika pendapatnya ditolak'
+      ],
+      correctAnswer: '0',
+      explanation: 'Bermusyawarah, menyampaikan pendapat dengan santun, dan menerima hasil keputusan bersama sesuai sila keempat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika pendapat kita belum diterima dalam musyawarah keluarga, sikap kita sebaiknya...',
+      options: [
+        'Membantah keputusan keluarga',
+        'Menerima hasil keputusan dengan lapang dada',
+        'Pergi meninggalkan diskusi'
+      ],
+      correctAnswer: '1',
+      explanation: 'Hasil keputusan musyawarah harus kita terima dan hormati dengan lapang dada.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh penerapan sila kelima Pancasila di lingkungan rumah adalah...',
+      options: [
+        'Membuang makanan yang tidak disukai',
+        'Menuntut hadiah yang mahal',
+        'Mengajak anggota keluarga berhemat dan bersikap adil'
+      ],
+      correctAnswer: '2',
+      explanation: 'Bersikap adil, berhemat, menghindari gaya hidup mewah, serta memuji karya keluarga adalah penerapan sila kelima di rumah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Belajar bersama kakak dan adik di rumah agar berprestasi di sekolah merupakan contoh penerapan sila...',
+      options: ['Kelima', 'Pertama', 'Keempat'],
+      correctAnswer: '0',
+      explanation: 'Belajar tekun bersama kakak dan adik agar berprestasi termasuk penerapan sila kelima Pancasila di rumah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Berikut ini yang bukan termasuk warga sekolah adalah...',
+      options: [
+        'Guru dan petugas kebersihan',
+        'Tetangga di sekitar rumah',
+        'Penjaga sekolah dan penjual di kantin'
+      ],
+      correctAnswer: '1',
+      explanation: 'Warga sekolah terdiri dari guru, siswa, penjaga sekolah, petugas kebersihan, dan penjual makanan di kantin.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Di kelas ada teman yang sedang berpuasa. Sikap sesuai sila pertama Pancasila di sekolah adalah...',
+      options: [
+        'Makan dan minum di depan teman tersebut',
+        'Mengolok-olok teman yang berpuasa',
+        'Tidak makan di depan teman yang sedang berpuasa'
+      ],
+      correctAnswer: '2',
+      explanation: 'Tidak makan di depan teman yang berpuasa serta memberi kesempatan teman beribadah sesuai sila pertama.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Ketika ada teman yang sakit meskipun berbeda agama, sikap sesuai sila pertama Pancasila adalah...',
+      options: [
+        'Menjenguk dan mendoakannya',
+        'Membiarkannya saja',
+        'Tidak mau menyapanya'
+      ],
+      correctAnswer: '0',
+      explanation: 'Menjenguk teman yang sakit meskipun berbeda agama adalah wujud toleransi sesuai sila pertama.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tiba-tiba temanmu terjatuh saat pelajaran olahraga di lapangan. Sikap sesuai sila kedua adalah...',
+      options: [
+        'Menertawakannya bersama teman lain',
+        'Segera menolong teman tersebut',
+        'Berlari meninggalkannya'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menolong teman yang membutuhkan pertolongan (misalnya saat terjatuh) adalah penerapan sila kedua.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Mengantre kamar mandi sekolah dengan tertib merupakan contoh sikap adil sesuai Pancasila sila...',
+      options: ['Pertama', 'Ketiga', 'Kedua'],
+      correctAnswer: '2',
+      explanation: 'Antre kamar mandi dengan tertib dan mengumpulkan sumbangan termasuk contoh penerapan sila kedua di sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Di sekolah kita memiliki teman dari berbagai suku bangsa dan bahasa daerah. Penerapan sila ketiga adalah...',
+      options: [
+        'Bermain dengan semua teman tanpa membeda-bedakan suku dan budaya',
+        'Hanya bermain dengan teman satu daerah saja',
+        'Malu membawa makanan tradisional ke sekolah'
+      ],
+      correctAnswer: '0',
+      explanation: 'Bermain dengan semua teman tanpa memandang perbedaan bahasa, suku bangsa, dan budaya mencerminkan sila ketiga.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selain berteman tanpa membeda-bedakan, contoh lain penerapan sila ketiga di sekolah adalah...',
+      options: [
+        'Berdebat keras saat diskusi kelas',
+        'Belajar tari daerah dan memakai produk dalam negeri',
+        'Menyisihkan uang jajan untuk ditabung'
+      ],
+      correctAnswer: '1',
+      explanation: 'Memakai produk dalam negeri, membawa makanan tradisional, serta belajar tari/musik daerah di sekolah sesuai sila ketiga.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat memilih ketua kelas, kegiatan yang mencerminkan sila keempat Pancasila adalah...',
+      options: [
+        'Menunjuk teman paling dekat tanpa diskusi',
+        'Memilih dengan cara bertengkar',
+        'Memilih melalui musyawarah atau voting dan menerima hasilnya'
+      ],
+      correctAnswer: '2',
+      explanation: 'Memilih ketua kelas dengan musyawarah atau voting serta menerima hasilnya dengan lapang dada sesuai sila keempat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat teman memenangkan lomba menggambar di sekolah, sikap sesuai sila kelima Pancasila adalah...',
+      options: [
+        'Memuji dan menghargai hasil karya teman',
+        'Mencoret-coret gambar teman',
+        'Merasa iri dan tidak mau berteman'
+      ],
+      correctAnswer: '0',
+      explanation: 'Menghargai dan memuji hasil karya teman merupakan penerapan sila kelima Pancasila di sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Membawa bekal dari rumah agar bisa menghemat dan menabung uang jajan termasuk penerapan sila ... di sekolah.',
+      options: ['Ketiga', 'Kelima', 'Keempat'],
+      correctAnswer: '1',
+      explanation: 'Menyisihkan uang jajan untuk ditabung, jajan secukupnya, dan tidak bergaya mewah sesuai dengan sila kelima.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Tuliskan 2 contoh penerapan sila pertama Pancasila di rumah!',
+      options: [],
+      correctAnswer:
+        'Beribadah bersama anggota keluarga, berdoa sebelum makan, atau mengecilkan suara televisi saat keluarga beribadah.',
+      explanation: 'Beribadah bersama, berdoa sebelum makan, dan jujur kepada keluarga merupakan contoh sila pertama di rumah.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan 2 contoh penerapan sila kedua Pancasila di sekolah!',
+      options: [],
+      correctAnswer:
+        'Menolong teman yang membutuhkan pertolongan, mengumpulkan sumbangan, atau antre kamar mandi dengan tertib.',
+      explanation: 'Saling menolong, menyayangi teman tanpa membedakan, dan antre tertib mencerminkan sila kedua.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Bagaimana cara menerapkan sila ketiga Pancasila terhadap teman di sekolah yang berbeda suku dan budaya?',
+      options: [],
+      correctAnswer:
+        'Bermain dengan semua teman tanpa membedakan suku, bahasa, dan budaya, serta menghargai budaya daerah.',
+      explanation: 'Perbedaan suku dan budaya adalah kekayaan bangsa yang tidak menghalangi kita berteman.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 cara bermusyawarah yang baik sesuai sila keempat saat berdiskusi di kelas!',
+      options: [],
+      correctAnswer:
+        'Menyampaikan pendapat dengan santun, mendengarkan pendapat teman, dan menerima hasil keputusan dengan lapang dada.',
+      explanation: 'Dalam musyawarah kita harus santun berbicara, mendengarkan orang lain, dan menerima keputusan bersama.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 contoh penerapan sila kelima Pancasila di lingkungan sekolah!',
+      options: [],
+      correctAnswer:
+        'Memuji hasil karya teman, menyisihkan uang jajan untuk ditabung, atau belajar bersama teman untuk meraih prestasi.',
+      explanation: 'Menghargai karya teman, berhemat/menabung, dan tekun belajar sesuai sila kelima.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pancasila_bab1_p3_sd2',
+  offsetMs: 10000,
+  title: 'Soal Pancasila Bab 1 Bagian 3',
+  subject: 'Pendidikan Pancasila',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 1 Bagian 3 (20 Pilihan Ganda A-C & 5 Esai): Gotong Royong di Sekitar Rumah dan Sekolah serta Tokoh & Sikap Teladan Perumus Pancasila.',
+  idPrefix: 'q_pnc_b1p3',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Kegiatan yang dilakukan bersama-sama untuk mencapai tujuan bersama disebut...',
+      options: ['Gotong royong', 'Kompetisi', 'Berlibur'],
+      correctAnswer: '0',
+      explanation: 'Gotong royong adalah kegiatan yang dilakukan bersama untuk mencapai tujuan bersama maupun menolong orang lain.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Gotong royong dilakukan secara sukarela tanpa mengharapkan...',
+      options: ['Kebersamaan', 'Imbalan', 'Pertolongan'],
+      correctAnswer: '1',
+      explanation: 'Gotong royong dilakukan dengan ikhlas/sukarela tanpa mengharapkan imbalan, dilandasi keinginan saling menolong.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam gotong royong perlu diadakan musyawarah dan pembagian tugas secara adil. Pembagian tugas secara adil sesuai dengan sila...',
+      options: ['Ketiga', 'Keempat', 'Kelima'],
+      correctAnswer: '2',
+      explanation: 'Musyawarah sesuai sila keempat, sedangkan pembagian tugas secara adil dalam gotong royong sesuai sila kelima.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Gotong royong membersihkan tempat ibadah merupakan penerapan yang sesuai dengan Pancasila sila...',
+      options: ['Pertama', 'Keempat', 'Kelima'],
+      correctAnswer: '0',
+      explanation: 'Gotong royong untuk kepentingan ibadah kepada Tuhan sesuai dengan nilai sila pertama.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Orang-orang yang tinggal di sekitar rumah kita dan pertama kali dapat membantu jika kita butuh bantuan adalah...',
+      options: ['Turis', 'Tetangga', 'Penjaga toko jauh'],
+      correctAnswer: '1',
+      explanation: 'Tetangga tinggal di sekitar rumah kita dan menjadi orang pertama yang membantu saat kita membutuhkan bantuan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Membawakan oleh-oleh untuk tetangga setelah pulang dari kampung halaman adalah salah satu cara...',
+      options: [
+        'Memamerkan kekayaan',
+        'Menghindari kerja bakti',
+        'Menjaga hubungan baik dengan tetangga'
+      ],
+      correctAnswer: '2',
+      explanation: 'Membawakan oleh-oleh dan bersikap ramah merupakan cara menjaga hubungan baik dengan tetangga.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Salah satu kegiatan gotong royong menjaga keamanan lingkungan di sekitar rumah adalah melaksanakan...',
+      options: ['Siskamling', 'Piket kelas', 'Ulangan harian'],
+      correctAnswer: '0',
+      explanation: 'Siskamling adalah singkatan dari sistem keamanan lingkungan untuk menjaga keamanan sekitar rumah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Singkatan dari "siskamling" adalah...',
+      options: [
+        'Sistem kebersihan rumah keliling',
+        'Sistem keamanan lingkungan',
+        'Sikap kami saling menolong'
+      ],
+      correctAnswer: '1',
+      explanation: 'Siskamling adalah singkatan dari sistem keamanan lingkungan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selain kegiatan fisik seperti menanam tanaman dan kerja bakti, gotong royong sosial di sekitar rumah contohnya...',
+      options: [
+        'Bermain video game sendirian',
+        'Memagari rumah agar tertutup',
+        'Merencanakan sumbangan untuk membantu warga yang mendapat musibah'
+      ],
+      correctAnswer: '2',
+      explanation: 'Gotong royong juga berupa kegiatan sosial seperti merencanakan sumbangan untuk warga yang terkena musibah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Manfaat menerapkan gotong royong di sekolah adalah membuat pekerjaan...',
+      options: [
+        'Terasa lebih ringan dan cepat selesai',
+        'Menjadi semakin berat dan lama',
+        'Hanya dikerjakan oleh ketua kelas'
+      ],
+      correctAnswer: '0',
+      explanation: 'Gotong royong di sekolah membuat pekerjaan menjadi ringan, cepat selesai, dan mempererat pertemanan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Membersihkan lingkungan sekolah saat kerja bakti sebaiknya dilakukan oleh...',
+      options: [
+        'Petugas kebersihan saja',
+        'Seluruh siswa di sekolah bersama-sama',
+        'Siswa kelas tinggi saja'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kerja bakti membersihkan sekolah diikuti semua siswa sehingga saling mengenal dengan siswa dari kelas lain.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat merayakan acara ulang tahun sekolah, siswa bergotong royong dengan cara...',
+      options: [
+        'Pulang lebih awal sebelum acara',
+        'Mencoret dinding sekolah',
+        'Menghias sekolah dan menampilkan kesenian bersama'
+      ],
+      correctAnswer: '2',
+      explanation: 'Bergotong royong menghias sekolah dan menampilkan kesenian bersama membuat acara ulang tahun sekolah meriah dan cepat selesai.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Ketika ada teman sekolah yang tertimpa musibah, kegiatan gotong royong yang tepat dilakukan adalah...',
+      options: [
+        'Mengumpulkan sumbangan untuk meringankan beban mereka',
+        'Membiarkannya mengurus sendiri',
+        'Menertawakan musibah yang dialaminya'
+      ],
+      correctAnswer: '0',
+      explanation: 'Mengumpulkan sumbangan untuk teman yang tertimpa musibah membantu meringankan beban mereka.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Pancasila disusun pada masa persiapan kemerdekaan Indonesia karena Indonesia memerlukan...',
+      options: ['Lagu daerah', 'Dasar negara', 'Nama kota baru'],
+      correctAnswer: '1',
+      explanation: 'Sebagai negara yang sedang mempersiapkan kemerdekaan, Indonesia membutuhkan dasar negara yaitu Pancasila.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tiga tokoh pahlawan nasional pengusul gagasan dasar negara Indonesia adalah...',
+      options: [
+        'Ki Hajar Dewantara, Kartini, dan Pattimura',
+        'Diponegoro, Imam Bonjol, dan Cut Nyak Dien',
+        'Sukarno, Soepomo, dan Mohammad Yamin'
+      ],
+      correctAnswer: '2',
+      explanation: 'Tokoh perumus gagasan dasar negara adalah Sukarno, Soepomo, dan Mohammad Yamin.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Usulan dasar negara dari Sukarno dimusyawarahkan dalam kelompok kecil yang terdiri atas 9 orang tokoh, yang disebut...',
+      options: ['Panitia Sembilan', 'Kelompok Kerja Bakti', 'Dewan Sekolah'],
+      correctAnswer: '0',
+      explanation: 'Kelompok kecil berisi sembilan tokoh perumus dasar negara tersebut bernama Panitia Sembilan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam Panitia Sembilan, tokoh yang menjabat sebagai Ketua adalah ... dan Wakil Ketua adalah ...',
+      options: [
+        'Mohammad Yamin dan Soepomo',
+        'Sukarno dan Mohammad Hatta',
+        'H. Agus Salim dan Achmad Soebardjo'
+      ],
+      correctAnswer: '1',
+      explanation: 'Ketua Panitia Sembilan adalah Sukarno dan Wakil Ketuanya adalah Mohammad Hatta.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Para perumus Pancasila meneladankan sikap menempatkan kepentingan negara di atas...',
+      options: [
+        'Persatuan bangsa',
+        'Kemerdekaan rakyat',
+        'Kepentingan pribadi atau kelompok'
+      ],
+      correctAnswer: '2',
+      explanation: 'Para pahlawan bersatu demi kemajuan bangsa dan menempatkan kepentingan negara di atas kepentingan pribadi atau kelompok.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Membeli dan memakai barang buatan Indonesia adalah contoh meneladani sikap perumus Pancasila berupa...',
+      options: ['Cinta Tanah Air', 'Pantang Menyerah', 'Toleransi'],
+      correctAnswer: '0',
+      explanation: 'Membeli barang buatan Indonesia merupakan perwujudan sikap Cinta Tanah Air.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Mau mengakui kesalahan apabila berbuat salah adalah contoh sikap teladan berupa...',
+      options: ['Kebangsaan', 'Bertanggung Jawab', 'Keberanian berbicara'],
+      correctAnswer: '1',
+      explanation: 'Mau mengakui kesalahan menunjukkan sikap Bertanggung Jawab (selain sikap Berkata jujur = Keberanian, dan Semangat belajar = Pantang Menyerah).',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Mengapa kita harus menjaga hubungan baik dengan tetangga di sekitar rumah?',
+      options: [],
+      correctAnswer:
+        'Karena tetangga adalah orang pertama yang dapat membantu jika kita membutuhkan bantuan agar lingkungan terasa nyaman dan aman.',
+      explanation: 'Tetangga tinggal paling dekat dengan kita dan menjaga hubungan baik menciptakan lingkungan aman dan nyaman.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 contoh kegiatan gotong royong di lingkungan sekitar rumah!',
+      options: [],
+      correctAnswer:
+        'Menanami lingkungan sekitar rumah dengan tanaman, melaksanakan siskamling menjaga keamanan, atau mengumpulkan sumbangan bagi warga yang terkena musibah.',
+      explanation: 'Gotong royong sekitar rumah bisa berbentuk kerja bakti menanam tanaman, siskamling, menolong warga sakit, maupun sumbangan sosial.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 contoh kegiatan gotong royong di lingkungan sekolah!',
+      options: [],
+      correctAnswer:
+        'Kerja bakti membersihkan sekolah bersama seluruh siswa, menghias sekolah saat ulang tahun sekolah, atau mengumpulkan sumbangan untuk teman yang terkena musibah.',
+      explanation: 'Gotong royong di sekolah membuat pekerjaan terasa ringan dan mempererat kebersamaan.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Siapa saja 3 tokoh pahlawan nasional yang mengusulkan gagasan dasar negara Indonesia, dan siapa ketua Panitia Sembilan?',
+      options: [],
+      correctAnswer:
+        'Sukarno, Soepomo, dan Mohammad Yamin. Ketua Panitia Sembilan adalah Sukarno (dengan wakil ketua Mohammad Hatta).',
+      explanation: 'Ketiga pengusul gagasan dasar negara adalah Sukarno, Soepomo, dan Mohammad Yamin, dan Sukarno mengetuai Panitia Sembilan.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 sikap perumus Pancasila yang perlu kita teladani dalam kehidupan sehari-hari!',
+      options: [],
+      correctAnswer:
+        'Kebangsaan (tolong-menolong), Cinta Tanah Air (membeli barang buatan Indonesia), Pantang Menyerah (semangat belajar), Bertanggung Jawab (mengakui kesalahan), Toleransi (berteman tanpa membeda-bedakan), dan Keberanian (berkata jujur).',
+      explanation: 'Keenam sikap teladan perumus Pancasila adalah Kebangsaan, Cinta Tanah Air, Pantang Menyerah, Bertanggung Jawab, Toleransi, dan Keberanian.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pancasila_bab2_p1_sd2',
+  offsetMs: 11000,
+  title: 'Soal Pancasila Bab 2 Bagian 1',
+  subject: 'Pendidikan Pancasila',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 2 Bagian 1 (20 Pilihan Ganda A-C & 5 Esai): Makna Aturan di Rumah, Macam Aturan di Rumah (Pagi, Siang, Sore, Malam), serta Contoh Sikap Toni & Bayu.',
+  idPrefix: 'q_pnc_b2p1',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Aturan di rumah dan di sekolah dibuat agar kehidupan berjalan...',
+      options: ['Tertib dan teratur', 'Kacau dan ribut', 'Lambat dan sulit'],
+      correctAnswer: '0',
+      explanation: 'Setiap keluarga dan sekolah memiliki aturan agar kehidupan berjalan tertib dan teratur.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Aturan yang ada di rumah dan di sekolah berisi...',
+      options: [
+        'Hadiah dan mainan saja',
+        'Perintah dan larangan',
+        'Cerita dan lagu'
+      ],
+      correctAnswer: '1',
+      explanation: 'Aturan di rumah maupun di sekolah berisi perintah dan larangan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Aturan di rumah biasanya dibuat dalam bentuk aturan...',
+      options: ['Tertulis di papan', 'Surat resmi kepala sekolah', 'Tidak tertulis'],
+      correctAnswer: '2',
+      explanation: 'Aturan di rumah dibuat untuk semua penghuni rumah dan biasanya berupa aturan tidak tertulis.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Aturan di rumah harus dipatuhi oleh...',
+      options: [
+        'Seluruh anggota keluarga',
+        'Anak-anak saja',
+        'Ayah dan ibu saja'
+      ],
+      correctAnswer: '0',
+      explanation: 'Aturan di rumah berlaku dan harus dipatuhi oleh seluruh anggota keluarga.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Apabila ada anggota keluarga yang melanggar aturan di rumah, biasanya akan diberi...',
+      options: ['Pujian', 'Sanksi', 'Hadiah'],
+      correctAnswer: '1',
+      explanation: 'Tidak mematuhi aturan membuat rumah tidak tertib dan pelanggarnya biasanya diberi sanksi atau teguran.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika melihat televisi menyala tetapi tidak ada yang menonton, sesuai perintah ibu sebaiknya kita...',
+      options: [
+        'Meninggalkan ruangan tanpa peduli',
+        'Membesarkan suaranya',
+        'Mematikan televisi tersebut'
+      ],
+      correctAnswer: '2',
+      explanation: 'Mematikan peralatan elektronik yang tidak digunakan adalah contoh mematuhi aturan di rumah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Membantu adik yang terjatuh di rumah merupakan bentuk pelaksanaan aturan berupa...',
+      options: [
+        'Kasih sayang kepada anggota keluarga',
+        'Persaingan antar saudara',
+        'Pelanggaran aturan rumah'
+      ],
+      correctAnswer: '0',
+      explanation: 'Menyayangi anggota keluarga termasuk aturan umum di rumah, seperti membantu adik yang terjatuh.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat ingin mengambil keputusan bersama di rumah, aturan yang baik adalah...',
+      options: [
+        'Menangis agar dituruti',
+        'Bermusyawarah dan menyampaikan pendapat dengan sopan',
+        'Memutuskan sendiri diam-diam'
+      ],
+      correctAnswer: '1',
+      explanation: 'Aturan umum di rumah mencakup bermusyawarah saat memutuskan sesuatu serta menyampaikan pendapat dengan sopan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Setelah bangun tidur di pagi hari, hal pertama yang sesuai aturan di pagi hari adalah...',
+      options: [
+        'Langsung bermain sepeda',
+        'Tidur kembali sampai siang',
+        'Merapikan tempat tidur'
+      ],
+      correctAnswer: '2',
+      explanation: 'Aturan di pagi hari: merapikan tempat tidur, mandi pagi, makan pagi, dan pamit kepada orang tua.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Sebelum berangkat ke sekolah pada pagi hari, sikap anak yang patuh aturan adalah...',
+      options: [
+        'Berpamitan kepada orang tua',
+        'Pergi diam-diam tanpa izin',
+        'Meninggalkan piring kotor di sofa'
+      ],
+      correctAnswer: '0',
+      explanation: 'Berpamitan kepada orang tua sebelum berangkat sekolah termasuk aturan di pagi hari.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat baru tiba di rumah sepulang sekolah pada siang hari, langkah yang benar saat akan masuk rumah adalah...',
+      options: [
+        'Langsung melempar tas ke kasur',
+        'Mengucapkan salam saat akan masuk rumah',
+        'Memakai sepatu masuk ke kamar tidur'
+      ],
+      correctAnswer: '1',
+      explanation: 'Aturan di siang hari saat pulang sekolah diawali dengan mengucapkan salam saat akan masuk rumah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Sesudah masuk rumah pada siang hari, sepatu sebaiknya diletakkan di...',
+      options: [
+        'Atas meja makan',
+        'Dalam lemari baju',
+        'Rak sepatu'
+      ],
+      correctAnswer: '2',
+      explanation: 'Meletakkan sepatu di rak sepatu menjaga rumah tetap rapi sepulang sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Setelah mengganti seragam dengan pakaian rumah dan makan siang, piring yang kotor sebaiknya...',
+      options: [
+        'Dicuci lalu disimpan di rak',
+        'Dibiarkan menumpuk di meja',
+        'Dibuang ke tempat sampah'
+      ],
+      correctAnswer: '0',
+      explanation: 'Salah satu aturan di siang hari adalah mencuci piring kotor, lalu menyimpannya di rak serta tidur siang.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Ketika ingin bermain di luar rumah bersama teman pada sore hari, aturan yang harus dilakukan pada pintu pagar adalah...',
+      options: [
+        'Membiarkan pagar terbuka lebar',
+        'Menutup pagar saat ingin bermain di luar rumah',
+        'Mengunci teman di luar pagar'
+      ],
+      correctAnswer: '1',
+      explanation: 'Aturan di sore hari antara lain mengerjakan tugas, membantu ibu, menutup pagar saat bermain di luar rumah, dan mandi sore.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Setelah selesai bermain di luar rumah pada sore hari, agar badan tetap bersih dan sehat kita harus...',
+      options: [
+        'Langsung tidur malam',
+        'Makan malam dengan tangan kotor',
+        'Mandi sore'
+      ],
+      correctAnswer: '2',
+      explanation: 'Setelah bermain di sore hari, jangan lupa membersihkan diri dengan cara mandi sore.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Salah satu aturan di malam hari sebelum makan bersama keluarga adalah...',
+      options: [
+        'Berdoa sebelum makan bersama keluarga',
+        'Menyalakan lampu kamar saat tidur',
+        'Menonton televisi sampai larut malam'
+      ],
+      correctAnswer: '0',
+      explanation: 'Pada malam hari kita berdoa sebelum makan bersama keluarga, menyiapkan buku pelajaran esok hari, menyikat gigi, lalu mematikan lampu dan berdoa sebelum tidur.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Agar buku pelajaran besok tidak ada yang tertinggal saat pagi hari, sebaiknya pada malam hari kita...',
+      options: [
+        'Menunggu ibu menyiapkan di pagi hari',
+        'Menyiapkan buku pelajaran untuk esok hari',
+        'Membaca komik hingga pagi'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menyiapkan buku pelajaran untuk esok hari dan mengulang pelajaran hari ini adalah aturan baik di malam hari.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada malam hari sebelum tidur, aturan untuk menjaga kebersihan gigi dan menghemat listrik adalah...',
+      options: [
+        'Makan permen dan menyalakan lampu terang',
+        'Bermain bola di kamar',
+        'Menyikat gigi, mematikan lampu, dan berdoa sebelum tidur'
+      ],
+      correctAnswer: '2',
+      explanation: 'Menyikat gigi sebelum tidur serta mematikan lampu dan berdoa sebelum tidur merupakan aturan di malam hari.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam cerita di rumah, Toni langsung bermain sepulang sekolah tanpa merapikan kamar, tidak istirahat, dan tidak izin ibu. Akibat yang dialami Toni adalah...',
+      options: [
+        'Toni mudah sakit, seragam kotor, dan membuat ibu sedih',
+        'Kamar Toni menjadi sangat rapi',
+        'Ibu semakin bangga kepada Toni'
+      ],
+      correctAnswer: '0',
+      explanation: 'Toni tidak mematuhi aturan rumah sehingga kurang istirahat (mudah sakit), seragamnya kotor, dan ibu sedih karena tidak santun.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Berbeda dengan Toni, Bayu meletakkan pakaian kotor di tempatnya, makan dan istirahat sepulang sekolah, serta izin ibu sebelum bermain. Manfaatnya bagi Bayu adalah...',
+      options: [
+        'Bayu dimarahi oleh ibu',
+        'Kesehatan Bayu terjaga dan ibu semakin menyayangi Bayu',
+        'Suasana rumah menjadi kacau'
+      ],
+      correctAnswer: '1',
+      explanation: 'Sikap Bayu yang patuh aturan membuat kesehatannya terjaga, ibu semakin menyayanginya, dan suasana rumah nyaman.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Apa perbedaan aturan di rumah dengan aturan di sekolah dalam hal sifat penulisannya, dan apa manfaat mematuhi aturan di rumah?',
+      options: [],
+      correctAnswer:
+        'Aturan di rumah biasanya tidak tertulis, sedangkan aturan di sekolah ada yang tertulis dan tidak tertulis. Manfaatnya membuat suasana rumah tertib, nyaman, dan hubungan keluarga akrab.',
+      explanation: 'Aturan rumah membuat suasana rumah tertib, nyaman, dan akrab.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 contoh aturan umum yang berlaku di rumah!',
+      options: [],
+      correctAnswer:
+        'Beribadah bersama anggota keluarga, mematuhi nasihat orang tua, menyayangi anggota keluarga, berbicara santun, dan bermusyawarah.',
+      explanation: 'Aturan umum di rumah meliputi beribadah bersama, patuh nasihat orang tua, menyayangi keluarga, santun berbicara, dan musyawarah.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan 3 kegiatan yang termasuk aturan di pagi hari sebelum berangkat ke sekolah!',
+      options: [],
+      correctAnswer:
+        'Merapikan tempat tidur, mandi pagi, makan pagi (sarapan), dan pamit kepada orang tua.',
+      explanation: 'Keempat aturan pagi hari membantu anak berangkat ke sekolah dengan rapi dan segar.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan 3 kegiatan aturan di siang hari sepulang sekolah!',
+      options: [],
+      correctAnswer:
+        'Mengucapkan salam saat masuk rumah, meletakkan sepatu di rak, mengganti seragam dengan pakaian rumah, makan siang, mencuci piring kotor, dan tidur siang.',
+      explanation: 'Aturan siang hari menjaga kebersihan rumah dan kesehatan tubuh setelah bersekolah.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Antara sikap Toni dan Bayu di rumah, sikap siapakah yang baik untuk kamu tiru dan mengapa?',
+      options: [],
+      correctAnswer:
+        'Sikap Bayu karena Bayu mematuhi aturan rumah seperti menjaga kerapian kamar, beristirahat, dan meminta izin kepada ibu sebelum bermain.',
+      explanation: 'Mematuhi aturan seperti Bayu menjaga kesehatan, membuat rumah nyaman, dan disayangi orang tua.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pancasila_bab2_p2_sd2',
+  offsetMs: 12000,
+  title: 'Soal Pancasila Bab 2 Bagian 2',
+  subject: 'Pendidikan Pancasila',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 2 Bagian 2 (20 Pilihan Ganda A-C & 5 Esai): Tata Tertib Sekolah, Aturan Berbicara, Aturan Berpakaian, Aturan Berperilaku, dan Contoh Sikap Dimas.',
+  idPrefix: 'q_pnc_b2p2',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Aturan yang berlaku di lingkungan sekolah disebut juga...',
+      options: [
+        'Tata tertib sekolah',
+        'Jadwal bermain',
+        'Aturan rumah tangga'
+      ],
+      correctAnswer: '0',
+      explanation: 'Aturan di sekolah disebut juga tata tertib sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tata tertib sekolah biasanya dibuat oleh ... atas persetujuan warga sekolah.',
+      options: ['Ketua kelas', 'Kepala sekolah', 'Penjaga kantin'],
+      correctAnswer: '1',
+      explanation: 'Tata tertib sekolah dibuat oleh kepala sekolah atas persetujuan warga sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tata tertib sekolah berlaku untuk...',
+      options: [
+        'Siswa baru saja',
+        'Guru piket saja',
+        'Seluruh warga sekolah'
+      ],
+      correctAnswer: '2',
+      explanation: 'Tata tertib sekolah berlaku untuk seluruh warga sekolah agar kegiatan sekolah berjalan tertib.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Salah satu akibat jika warga sekolah melanggar tata tertib sekolah adalah...',
+      options: [
+        'Mengganggu warga sekolah lain dan mendapat hukuman atau sanksi',
+        'Kegiatan belajar menjadi semakin tenang',
+        'Mendapat nilai tertinggi di kelas'
+      ],
+      correctAnswer: '0',
+      explanation: 'Pelanggaran tata tertib sekolah mengganggu warga sekolah lain dan pelanggarnya akan mendapat hukuman atau sanksi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Aturan sekolah mengatur siswa dalam tiga hal utama, yaitu cara...',
+      options: [
+        'Makan, tidur, dan bermain di rumah',
+        'Berbicara, berpakaian, dan berperilaku',
+        'Belanja, menonton TV, dan piknik'
+      ],
+      correctAnswer: '1',
+      explanation: 'Aturan di sekolah mengatur cara berbicara, cara berpakaian, dan cara berperilaku siswa.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat guru sedang menjelaskan pelajaran dan kita ingin bertanya, aturan berbicara yang baik adalah...',
+      options: [
+        'Berteriak agar cepat didengar',
+        'Langsung memotong pembicaraan guru',
+        'Mengangkat tangan dan meminta izin sebelum berbicara'
+      ],
+      correctAnswer: '2',
+      explanation: 'Aturan saat berbicara di sekolah meliputi meminta izin sebelum berbicara dan memakai bahasa yang santun.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika tidak setuju dengan pendapat teman saat berdiskusi di sekolah, kita harus menyatakannya dengan...',
+      options: [
+        'Santun dan menghormati pendapat yang berbeda',
+        'Marah dan mengejek teman',
+        'Pergi keluar kelas'
+      ],
+      correctAnswer: '0',
+      explanation: 'Kita harus menyatakan rasa tidak setuju dengan santun serta menghormati pendapat teman yang berbeda.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Melaksanakan aturan berbicara dengan santun dan jujur di sekolah akan membuat kita dan lawan bicara merasa...',
+      options: ['Kesal', 'Nyaman', 'Takut'],
+      correctAnswer: '1',
+      explanation: 'Mematuhi aturan saat berbicara membuat kita dan lawan bicara merasa nyaman.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Berikut ini yang termasuk kelengkapan seragam sekolah adalah...',
+      options: [
+        'Sepatu roda dan kacamata hitam',
+        'Jaket tidur dan sandal jepit',
+        'Dasi, topi, ikat pinggang, dan bet'
+      ],
+      correctAnswer: '2',
+      explanation: 'Dasi, topi, ikat pinggang, dan bet merupakan kelengkapan seragam sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Agar terlihat rapi sesuai aturan berpakaian di sekolah, baju seragam sebaiknya...',
+      options: [
+        'Dimasukkan ke dalam celana atau rok dan dikancingkan dengan rapi',
+        'Dikeluarkan dari celana atau rok',
+        'Digulung hingga ke siku dengan kancing terbuka'
+      ],
+      correctAnswer: '0',
+      explanation: 'Aturan berpakaian rapi meliputi memakai seragam sesuai jadwal, memasukkan baju ke celana/rok, dan mengancingkan baju dengan rapi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat berpapasan dengan guru di sekolah, perilaku yang sesuai aturan adalah...',
+      options: [
+        'Berlari menjauh tanpa menyapa',
+        'Menghormati guru dan mengucapkan salam dengan sopan',
+        'Menoleh ke arah lain'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menghormati guru (seperti menyapa "Selamat pagi. Permisi, Bu.") adalah aturan berperilaku di sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Agar ruang kelas selalu bersih dan nyaman dipakai belajar, siswa harus...',
+      options: [
+        'Membuang sampah di laci meja',
+        'Menunggu ibu guru menyapu kelas',
+        'Melaksanakan piket sesuai jadwal'
+      ],
+      correctAnswer: '2',
+      explanation: 'Melaksanakan piket sesuai jadwal dan menjaga kebersihan sekolah merupakan salah satu tata tertib sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat sedang mengerjakan ulangan di kelas, perilaku yang wajib kita terapkan adalah...',
+      options: [
+        'Mengerjakan ulangan dengan jujur dan tertib',
+        'Melihat jawaban teman di sebelah',
+        'Mengobrol keras dengan teman'
+      ],
+      correctAnswer: '0',
+      explanation: 'Mengerjakan ulangan dengan jujur dan tertib adalah contoh aturan berperilaku di sekolah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kapan siswa diperbolehkan jajan di kantin sekolah sesuai aturan?',
+      options: [
+        'Saat guru sedang mengajar di kelas',
+        'Hanya pada jam istirahat',
+        'Saat upacara bendera berlangsung'
+      ],
+      correctAnswer: '1',
+      explanation: 'Aturan berperilaku di sekolah mengatur siswa untuk jajan di kantin hanya pada jam istirahat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kapan waktu terbaik tiba di sekolah agar tidak terlambat?',
+      options: [
+        'Setelah bel pelajaran kedua berbunyi',
+        'Saat jam istirahat tiba',
+        'Sebelum bel masuk berbunyi'
+      ],
+      correctAnswer: '2',
+      explanation: 'Siswa harus tiba di sekolah sebelum bel masuk berbunyi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika kamu perlu keluar kelas saat jam pelajaran atau ingin meminjam pensil milik teman, kamu wajib...',
+      options: [
+        'Meminta izin terlebih dahulu kepada guru atau teman',
+        'Langsung keluar dan mengambil barangnya',
+        'Menunggu bel pulang baru bicara'
+      ],
+      correctAnswer: '0',
+      explanation: 'Aturan sekolah mewajibkan siswa meminta izin guru ketika keluar kelas dan meminta izin jika meminjam barang teman.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bagaimana sikap yang benar ketika mengikuti upacara bendera di sekolah?',
+      options: [
+        'Mengobrol dengan teman di barisan',
+        'Mengikuti upacara bendera dengan tertib',
+        'Duduk-duduk di kantin'
+      ],
+      correctAnswer: '1',
+      explanation: 'Siswa harus mengikuti upacara bendera dengan tertib tanpa mengobrol.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam cerita Dimas di sekolah, Dimas sering datang terlambat dan lupa memakai dasi. Akibatnya adalah...',
+      options: [
+        'Dimas mendapat hadiah dari guru',
+        'Kelas menjadi jauh lebih sunyi',
+        'Dimas ditegur guru, kegiatan belajar siswa lain terganggu, dan Dimas tidak belajar dengan tenang'
+      ],
+      correctAnswer: '2',
+      explanation: 'Datang terlambat dan tidak memakai seragam lengkap mengganggu kegiatan belajar siswa lain dan membuat Dimas tidak tenang belajar.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat upacara, Dimas sering mengobrol dengan temannya sehingga tidak tertib. Dampak sikap Dimas bagi teman di sebelahnya adalah...',
+      options: [
+        'Teman yang berdiri di sebelahnya merasa terganggu',
+        'Teman di sebelahnya semakin fokus',
+        'Upacara berlangsung lebih khidmat'
+      ],
+      correctAnswer: '0',
+      explanation: 'Mengobrol saat upacara mengganggu teman lain yang berdiri di sebelah kita.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Sekolah yang tertib akan menciptakan siswa-siswa yang...',
+      options: [
+        'Malas dan suka terlambat',
+        'Cerdas dan berbudi pekerti baik',
+        'Tidak saling mengenal'
+      ],
+      correctAnswer: '1',
+      explanation: 'Sekolah yang tertib menciptakan suasana belajar nyaman serta siswa-siswa yang cerdas dan berbudi pekerti baik.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Apa manfaat mematuhi tata tertib sekolah bagi kegiatan belajar?',
+      options: [],
+      correctAnswer:
+        'Kegiatan sekolah berjalan teratur, lancar, nyaman, hubungan antarwarga baik, dan menciptakan siswa cerdas serta berbudi pekerti baik.',
+      explanation: 'Tata tertib membuat suasana sekolah teratur, lancar, dan nyaman bagi seluruh warga sekolah.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 aturan saat berbicara di sekolah!',
+      options: [],
+      correctAnswer:
+        'Berbicara jujur, meminta izin sebelum berbicara, mendengarkan teman yang sedang berbicara, menyatakan tidak setuju dengan santun, dan menghormati pendapat teman.',
+      explanation: 'Aturan berbicara menjaga kenyamanan dan rasa saling menghargai saat berdiskusi di kelas.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 cara berpakaian yang rapi sesuai aturan sekolah beserta contoh kelengkapan seragam!',
+      options: [],
+      correctAnswer:
+        'Memakai seragam sesuai jadwal, memasukkan baju ke dalam celana atau rok dengan rapi, mengancingkan baju, dan memakai kelengkapan seperti dasi, topi, ikat pinggang, dan bet.',
+      explanation: 'Berpakaian seragam lengkap dan rapi menunjukkan sikap siswa yang patuh aturan sekolah.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 contoh aturan saat berperilaku di sekolah!',
+      options: [],
+      correctAnswer:
+        'Menghormati guru, melaksanakan piket sesuai jadwal, mengerjakan ulangan dengan jujur, jajan di kantin saat istirahat, tiba sebelum bel masuk, dan tertib mengikuti upacara.',
+      explanation: 'Berperilaku tertib membuat kegiatan belajar di sekolah berjalan lancar dan nyaman.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa akibat dari sikap Dimas yang sering datang terlambat dan mengobrol saat upacara bendera di sekolah?',
+      options: [],
+      correctAnswer:
+        'Dimas ditegur ibu guru, tidak dapat belajar dengan tenang, dan mengganggu teman atau siswa lain.',
+      explanation: 'Melanggar tata tertib seperti terlambat dan mengobrol saat upacara merugikan diri sendiri dan mengganggu teman lain.',
+      points: 8
+    }
+  ]
+});
 
 // Capture immutable snapshots of seeded built-in quizzes & questions after initial boot seeding
 builtinQuizzesSnapshot = store.quizzes.filter((q) => BUILTIN_IDS.includes(q.id));
