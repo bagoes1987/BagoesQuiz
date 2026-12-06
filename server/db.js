@@ -67,7 +67,10 @@ const BUILTIN_IDS = [
   'quiz_pancasila_bab1_p1_sd2',
   'quiz_pancasila_bab1_p2_sd2',
   'quiz_pancasila_bab2_p1_sd2',
-  'quiz_pancasila_bab2_p2_sd2'
+  'quiz_pancasila_bab2_p2_sd2',
+  'quiz_pai_bab2_sd2',
+  'quiz_pai_bab5_sd2',
+  'quiz_pai_bab6_sd2'
 ];
 
 const RETIRED_BUILTIN_IDS = ['quiz_pancasila_bab1_p3_sd2'];
@@ -5073,6 +5076,771 @@ seedBuiltinQuiz({
       correctAnswer:
         'Dimas ditegur ibu guru, tidak dapat belajar dengan tenang, dan mengganggu teman atau siswa lain.',
       explanation: 'Melanggar tata tertib seperti terlambat dan mengobrol saat upacara merugikan diri sendiri dan mengganggu teman lain.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pai_bab2_sd2',
+  offsetMs: 13000,
+  title: 'Soal PAI Bab 2 — Asmaulhusna',
+  subject: 'Pendidikan Agama Islam',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 2 Bagian 1 (20 Pilihan Ganda A-C & 5 Esai): Arti dan Pengamalan Asmaulhusna Al-Hafiz, Al-Waliy, Al-\'Alim, dan Al-Khabir.',
+  idPrefix: 'q_pai_b2',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Pada kisah pembuka Bab 2, saat terjadi gempa bumi semua warga selamat karena Allah Swt. memiliki sifat...',
+      options: ['Al-Khabir', 'Al-Waliy', 'Al-\'Alim'],
+      correctAnswer: '1',
+      explanation: 'Allah Swt. menyelamatkan warga dari gempa bumi karena memiliki sifat Al-Waliy yang artinya Maha Melindungi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari asmaulhusna Al-Hafiz adalah...',
+      options: [
+        'Maha Memelihara atau Maha Menjaga',
+        'Maha Melindungi dari bahaya',
+        'Maha Mengetahui segala sesuatu'
+      ],
+      correctAnswer: '0',
+      explanation: 'Al-Hafiz artinya Maha Memelihara dan juga berarti Maha Menjaga.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Allah Swt. memelihara segala sesuatu dari kerusakan serta menjaga manusia dari bencana dan keburukan karena bersifat...',
+      options: ['Al-\'Alim', 'Al-Khabir', 'Al-Hafiz'],
+      correctAnswer: '2',
+      explanation: 'Sifat Allah Swt. Al-Hafiz berarti memelihara semua yang ada di bumi dari kerusakan, bahaya, dan keburukan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafal Arab berikut: اَلْحَفِيْظُ . Lafal asmaulhusna tersebut dibaca...',
+      options: ['Al-Hafiz', 'Al-Waliy', 'Al-Khabir'],
+      correctAnswer: '0',
+      explanation: 'Lafal Arab اَلْحَفِيْظُ dibaca Al-Hafiz yang artinya Maha Memelihara.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Salah satu cara meneladani sifat Al-Hafiz dengan memelihara kesehatan badan adalah...',
+      options: [
+        'Tidur terlalu larut malam setiap hari',
+        'Rajin mandi, berolahraga, dan makan makanan bergizi',
+        'Jajan sembarangan di pinggir jalan'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kita mengamalkan Al-Hafiz dengan memelihara kesehatan badan seperti rajin mandi, berolahraga, dan makan makanan bergizi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Menjaga kelestarian lingkungan dan alam serta menjaga hati dari sifat iri, dengki, dan sombong mencerminkan sifat...',
+      options: ['Al-Khabir', 'Al-\'Alim', 'Al-Hafiz'],
+      correctAnswer: '2',
+      explanation: 'Menjaga kelestarian alam dan menjaga hati dari iri, dengki, serta sombong adalah cara mengamalkan Al-Hafiz.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari asmaulhusna Al-Waliy adalah...',
+      options: ['Maha Melindungi', 'Maha Mengetahui', 'Maha Teliti'],
+      correctAnswer: '0',
+      explanation: 'Allah Swt. memiliki sifat Al-Waliy yang artinya Maha Melindungi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selain melindungi manusia, hewan, dan tumbuhan di bumi, Allah Swt. juga melindungi ciptaan-Nya di langit seperti...',
+      options: [
+        'Rumah, gedung, dan jalan raya',
+        'Bulan, bintang, dan planet-planet',
+        'Kapal laut, kereta, dan mobil'
+      ],
+      correctAnswer: '1',
+      explanation: 'Allah Swt. melindungi ciptaan-Nya yang ada di langit seperti bulan, bintang, dan planet-planet.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh mengamalkan sifat Al-Waliy bersama teman di sekolah adalah...',
+      options: [
+        'Menertawakan teman yang sedang kesusahan',
+        'Membiarkan teman yang berselisih paham',
+        'Saling membantu, melindungi teman, dan mendamaikan yang berselisih'
+      ],
+      correctAnswer: '2',
+      explanation: 'Mengamalkan Al-Waliy dapat dilakukan dengan saling melindungi sesama teman dan mendamaikan teman yang berselisih.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selalu mendoakan keselamatan untuk keluarga dan senantiasa berlindung kepada Allah Swt. termasuk meneladani sifat...',
+      options: ['Al-Waliy', 'Al-Hafiz', 'Al-Khabir'],
+      correctAnswer: '0',
+      explanation: 'Mendoakan keselamatan keluarga dan selalu berlindung kepada Allah Swt. adalah contoh pengamalan Al-Waliy.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari asmaulhusna Al-\'Alim adalah...',
+      options: ['Maha Memelihara', 'Maha Mengetahui', 'Maha Melindungi'],
+      correctAnswer: '1',
+      explanation: 'Allah Swt. memiliki sifat Al-\'Alim yang artinya Maha Mengetahui.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafal Arab berikut: اَلْعَلِيْمُ . Lafal tersebut dibaca ... dan berarti Maha Mengetahui.',
+      options: ['Al-Hafiz', 'Al-Khabir', 'Al-\'Alim'],
+      correctAnswer: '2',
+      explanation: 'Lafal اَلْعَلِيْمُ dibaca Al-\'Alim yang artinya Maha Mengetahui.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Karena Allah Swt. bersifat Al-\'Alim yang mengetahui ucapan dan perbuatan manusia, kita harus selalu...',
+      options: [
+        'Rajin salat, menolong orang lain, serta berkata baik dan jujur',
+        'Malas membaca buku pelajaran di rumah',
+        'Merasa paling pintar dari teman sekelas'
+      ],
+      correctAnswer: '0',
+      explanation: 'Allah mengetahui semua perbuatan kita di darat, laut, dan udara, sehingga kita harus berbuat baik seperti salat dan berkata jujur.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bersungguh-sungguh dalam menuntut ilmu serta tidak malas membaca dan menulis adalah cara meneladani sifat...',
+      options: ['Al-Waliy', 'Al-\'Alim', 'Al-Hafiz'],
+      correctAnswer: '1',
+      explanation: 'Rajin membaca buku dan bersungguh-sungguh menuntut ilmu merupakan pengamalan sifat Al-\'Alim.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selain giat belajar, contoh lain mengamalkan sifat Al-\'Alim bersama teman adalah...',
+      options: [
+        'Menyembunyikan ilmu agar teman tidak tahu',
+        'Sombong jika mendapat nilai bagus',
+        'Rendah hati, menasihati teman yang salah, dan membantu memahami pelajaran'
+      ],
+      correctAnswer: '2',
+      explanation: 'Mengamalkan Al-\'Alim meliputi rendah hati, tidak sombong, menasihati teman yang salah, dan membantu memahami pelajaran.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari asmaulhusna Al-Khabir adalah...',
+      options: [
+        'Maha Teliti atau Maha Waspada',
+        'Maha Melindungi dari bahaya',
+        'Maha Memelihara alam semesta'
+      ],
+      correctAnswer: '0',
+      explanation: 'Al-Khabir artinya Maha Teliti, Maha Waspada, dan juga Maha Mengetahui secara mendalam.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Allah Swt. menciptakan makhluk paling besar hingga makhluk terkecil seperti bakteri atau virus dengan rinci karena bersifat...',
+      options: ['Al-Waliy', 'Al-Khabir', 'Al-Hafiz'],
+      correctAnswer: '1',
+      explanation: 'Penciptaan makhluk hingga yang sekecil bakteri dan virus menunjukkan Allah bersifat Al-Khabir (Maha Teliti).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan lafal Arab berikut: اَلْخَبِيْرُ . Lafal asmaulhusna tersebut dibaca...',
+      options: ['Al-Hafiz', 'Al-\'Alim', 'Al-Khabir'],
+      correctAnswer: '2',
+      explanation: 'Lafal اَلْخَبِيْرُ dibaca Al-Khabir yang berarti Maha Teliti / Maha Mengetahui secara mendalam.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Contoh mengamalkan sifat Al-Khabir saat mengikuti ulangan atau mengerjakan tugas di sekolah adalah...',
+      options: [
+        'Mengerjakan tugas dengan teliti dan memeriksa jawaban sebelum dikumpulkan',
+        'Tergesa-gesa mengumpulkan tanpa diperiksa kembali',
+        'Melihat jawaban milik teman di sebelah'
+      ],
+      correctAnswer: '0',
+      explanation: 'Mengamalkan sifat Al-Khabir antara lain teliti mengerjakan tugas dari guru dan memeriksa jawaban sebelum dikumpulkan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Menyiapkan perlengkapan sekolah dengan teliti sebelum berangkat dan memakai uang jajan dengan cermat mencerminkan sifat...',
+      options: ['Al-Waliy', 'Al-Khabir', 'Al-Hafiz'],
+      correctAnswer: '1',
+      explanation: 'Menyiapkan perlengkapan dengan teliti, menggunakan uang jajan dengan cermat, serta berpikir sebelum bertindak adalah pengamalan Al-Khabir.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Tuliskan arti dari keempat asmaulhusna pada Bab 2: Al-Hafiz, Al-Waliy, Al-\'Alim, dan Al-Khabir!',
+      options: [],
+      correctAnswer:
+        'Al-Hafiz artinya Maha Memelihara, Al-Waliy artinya Maha Melindungi, Al-\'Alim artinya Maha Mengetahui, dan Al-Khabir artinya Maha Teliti.',
+      explanation: 'Keempat asmaulhusna Bab 2 adalah Al-Hafiz (Maha Memelihara/Menjaga), Al-Waliy (Maha Melindungi), Al-\'Alim (Maha Mengetahui), dan Al-Khabir (Maha Teliti/Waspada).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 cara mengamalkan sifat Al-Hafiz dalam kehidupan sehari-hari!',
+      options: [],
+      correctAnswer:
+        'Memelihara kesehatan badan (rajin mandi, berolahraga, makan makanan bergizi), menjaga kelestarian lingkungan, menjaga diri dari perbuatan tidak baik, serta menjaga hati dari iri, dengki, dan sombong.',
+      explanation: 'Meneladani Al-Hafiz dilakukan dengan memelihara kesehatan, menjaga alam, serta menjaga perilaku dan hati.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 contoh meneladani sifat Al-Waliy terhadap diri sendiri, keluarga, atau teman!',
+      options: [],
+      correctAnswer:
+        'Berusaha melindungi diri sesuai kemampuan, saling membantu dan melindungi sesama teman, mendoakan keselamatan keluarga, berlindung kepada Allah Swt., serta mendamaikan teman yang berselisih.',
+      explanation: 'Sifat Al-Waliy diteladani dengan saling melindungi, mendoakan keselamatan keluarga, dan mendamaikan teman.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Bagaimana cara mengamalkan sifat Al-\'Alim dalam belajar dan berteman?',
+      options: [],
+      correctAnswer:
+        'Bersungguh-sungguh menuntut ilmu, tidak malas membaca dan menulis, mengamalkan ilmu, rendah hati, serta membantu teman memahami pelajaran.',
+      explanation: 'Pelajar Muslim mengamalkan Al-\'Alim dengan rajin membaca/menulis, berbuat baik, rendah hati, dan membantu teman.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 2 contoh perilaku mengamalkan sifat Al-Khabir!',
+      options: [],
+      correctAnswer:
+        'Teliti mengerjakan tugas guru, memeriksa jawaban sebelum dikumpulkan, menyiapkan perlengkapan sekolah dengan teliti, menggunakan uang jajan dengan cermat, dan berpikir sebelum melakukan sesuatu.',
+      explanation: 'Al-Khabir mendorong kita bersikap teliti, hati-hati, cermat, dan berpikir sebelum bertindak.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pai_bab5_sd2',
+  offsetMs: 14000,
+  title: 'Soal PAI Bab 5 — Kisah Nabi Idris A.S.',
+  subject: 'Pendidikan Agama Islam',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 5 Bagian 2 (20 Pilihan Ganda A-C & 5 Esai): Kisah Keteladanan Nabi Idris A.S., Dakwah kepada Bani Qabil, dan Sikap yang Diteladani.',
+  idPrefix: 'q_pai_b5',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Nabi Idris A.S. termasuk salah satu dari ... nabi yang diutus oleh Allah Swt.',
+      options: ['10', '25', '40'],
+      correctAnswer: '1',
+      explanation: 'Nabi Idris A.S. adalah salah satu dari 25 nabi yang diutus oleh Allah Swt.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Nabi Idris A.S. merupakan nabi yang ke-... setelah Nabi Adam A.S.',
+      options: ['Kedua', 'Ketiga', 'Kelima'],
+      correctAnswer: '0',
+      explanation: 'Nabi Idris A.S. adalah nabi kedua setelah Nabi Adam A.S.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam garis keturunan, Nabi Idris A.S. merupakan keturunan Nabi Adam A.S. yang ke-...',
+      options: ['Kedua', 'Keempat', 'Keenam'],
+      correctAnswer: '2',
+      explanation: 'Nabi Idris A.S. adalah keturunan Nabi Adam A.S. yang keenam.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tugas utama yang diberikan Allah Swt. kepada Nabi Idris A.S. adalah...',
+      options: [
+        'Mengajak manusia beribadah kepada Allah Swt.',
+        'Mencari harta benda sebanyak-banyaknya',
+        'Pergi menjauh dari kaumnya'
+      ],
+      correctAnswer: '0',
+      explanation: 'Nabi Idris A.S. diangkat menjadi nabi dan diberi tugas mengajak manusia beribadah kepada Allah Swt.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam kisah yang dipelajari pada Bab 5, Nabi Idris A.S. tinggal di negara...',
+      options: ['Palestina', 'Mesir', 'Yaman'],
+      correctAnswer: '1',
+      explanation: 'Nabi Idris A.S. tinggal di Mesir dan merupakan nabi yang saleh serta tekun beribadah setiap hari.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Nama "Idris" berasal dari bahasa Arab yaitu kata darasa yang artinya...',
+      options: ['Bekerja', 'Berjalan', 'Belajar'],
+      correctAnswer: '2',
+      explanation: 'Nama Nabi Idris A.S. berasal dari bahasa Arab "darasa" yang artinya belajar, karena beliau gemar belajar.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Sejak kecil, Nabi Idris A.S. dikenal pandai membaca karena diajarkan membaca oleh...',
+      options: ['Ayahnya', 'Gurunya di pasar', 'Malaikat Izrail'],
+      correctAnswer: '0',
+      explanation: 'Nabi Idris A.S. diajarkan membaca oleh ayahnya sejak kecil, serta pandai menulis dan ahli berbagai ilmu.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selain pandai membaca dan menulis, keahlian Nabi Idris A.S. yang saat itu hanya mampu dikuasai oleh beliau adalah...',
+      options: ['Membuat perahu', 'Menjahit', 'Berdagang'],
+      correctAnswer: '1',
+      explanation: 'Nabi Idris A.S. sangat pandai menjahit, dan pada saat itu hanya Nabi Idris A.S. yang mampu menjahit.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Nabi Idris A.S. juga pandai ... yang pada saat itu sedikit sekali orang yang mampu melakukannya.',
+      options: ['Membuat patung', 'Berlayar di laut', 'Menunggang kuda'],
+      correctAnswer: '2',
+      explanation: 'Selain menjahit, Nabi Idris A.S. juga pandai menunggang kuda ketika sedikit sekali orang yang bisa menunggang kuda.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Malaikat maut yang datang menyamar sebagai manusia untuk menemui Nabi Idris A.S. adalah...',
+      options: ['Malaikat Izrail', 'Malaikat Jibril', 'Malaikat Mikail'],
+      correctAnswer: '0',
+      explanation: 'Allah Swt. mempertemukan Nabi Idris A.S. dengan malaikat maut yaitu Malaikat Izrail.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat Malaikat Izrail tinggal di rumah Nabi Idris A.S., hal yang membuat Nabi Idris A.S. heran adalah tamunya...',
+      options: [
+        'Banyak tidur sepanjang hari',
+        'Menolak makan dan tidur serta terus-menerus beribadah',
+        'Tidak mau berbicara sama sekali'
+      ],
+      correctAnswer: '1',
+      explanation: 'Malaikat Izrail menolak untuk makan dan tidur serta terus-menerus beribadah hingga Nabi Idris A.S. heran kepadanya.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Ketika Nabi Idris A.S. penasaran ingin merasakan meninggal dunia, setelah Malaikat Izrail mencabut nyawanya maka Allah Swt...',
+      options: [
+        'Membiarkannya di alam kubur',
+        'Mengutus nabi pengganti saat itu juga',
+        'Menghidupkannya kembali'
+      ],
+      correctAnswer: '2',
+      explanation: 'Malaikat Izrail mencabut nyawa Nabi Idris A.S., kemudian Allah Swt. menghidupkannya kembali.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selain ingin mengetahui rasanya meninggal dunia, permohonan Nabi Idris A.S. yang dikabulkan Allah Swt. melalui Malaikat Izrail adalah melihat...',
+      options: ['Surga dan neraka', 'Dasar lautan', 'Semua bintang di langit'],
+      correctAnswer: '0',
+      explanation: 'Nabi Idris A.S. penasaran ingin melihat surga dan neraka, lalu Allah Swt. mengabulkannya melalui Malaikat Izrail.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Wahyu yang diterima Nabi Idris A.S. dari Allah Swt. berisi ajaran agar kaumnya...',
+      options: [
+        'Berperang melawan negara lain',
+        'Beriman kepada Allah Swt. dan berakhlak mulia',
+        'Tinggal di gurun pasir'
+      ],
+      correctAnswer: '1',
+      explanation: 'Wahyu dari Allah Swt. berisi ajaran agar kaum Nabi Idris A.S. beriman kepada Allah Swt. dan berakhlak mulia.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Nama kaum Nabi Idris A.S. yang ingkar kepada Allah Swt. adalah...',
+      options: ['Kaum Tsamud', 'Kaum Ad', 'Bani Qabil'],
+      correctAnswer: '2',
+      explanation: 'Kaum Nabi Idris A.S. bernama Bani Qabil yang ingkar kepada Allah Swt.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Benda yang disembah oleh kaum Bani Qabil pada masa dakwah Nabi Idris A.S. adalah...',
+      options: ['Api', 'Matahari', 'Batu besar'],
+      correctAnswer: '0',
+      explanation: 'Kaum Bani Qabil menyembah api, dan Nabi Idris A.S. sangat gigih berdakwah kepada mereka.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Karena kegigihan dan keberanian menghadapi kaumnya yang ingkar, Nabi Idris A.S. mendapat gelar...',
+      options: ['Khalilullah', 'Asadul Usud', 'Ulul Azmi'],
+      correctAnswer: '1',
+      explanation: 'Nabi Idris A.S. mendapat gelar Asadul Usud karena berani dan pantang menyerah berdakwah.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari gelar Asadul Usud yang diberikan kepada Nabi Idris A.S. adalah...',
+      options: [
+        'Bintang di waktu malam',
+        'Penjahit pakaian pertama',
+        'Singa dari segala singa'
+      ],
+      correctAnswer: '2',
+      explanation: 'Gelar Asadul Usud artinya singa dari segala singa.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Berikut ini sikap yang dapat diteladani dari kisah Nabi Idris A.S. sebagai seorang pelajar adalah...',
+      options: [
+        'Rajin belajar agar menjadi pandai dan tekun beribadah',
+        'Cepat menyerah jika tugas sekolah terasa sulit',
+        'Hanya belajar kalau mau ulangan saja'
+      ],
+      correctAnswer: '0',
+      explanation: 'Keteladanan Nabi Idris A.S. adalah rajin belajar agar menjadi pandai, tekun beribadah, dan tidak putus asa.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Meskipun diberkahi banyak kepandaian, Nabi Idris A.S. tetap mencontohkan kepada kita untuk bersikap...',
+      options: [
+        'Membanggakan kepandaian di depan teman',
+        'Tidak sombong dan tidak berputus asa mengerjakan tugas',
+        'Menjauhi teman yang belum pandai'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kita harus meneladani Nabi Idris A.S. dengan tidak sombong meski pandai dan tidak berputus asa dalam mengerjakan tugas.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Siapakah Nabi Idris A.S. dilihat dari urutan nabi, keturunan Nabi Adam A.S., dan tempat tinggalnya?',
+      options: [],
+      correctAnswer:
+        'Nabi Idris A.S. adalah nabi kedua setelah Nabi Adam A.S., keturunan Nabi Adam A.S. yang keenam, dan tinggal di Mesir.',
+      explanation: 'Nabi Idris A.S. merupakan salah satu dari 25 nabi, nabi kedua setelah Nabi Adam A.S., keturunan keenamnya, dan tinggal di Mesir.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa arti kata darasa yang menjadi asal nama Nabi Idris A.S., dan sebutkan 3 kepandaian Nabi Idris A.S.!',
+      options: [],
+      correctAnswer:
+        'Darasa artinya belajar. Nabi Idris A.S. pandai membaca, menulis, menjahit, dan menunggang kuda.',
+      explanation: 'Nama Idris berasal dari darasa (belajar), dan beliau ahli berbagai ilmu termasuk membaca, menulis, menjahit, dan menunggang kuda.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Siapakah malaikat yang datang menyamar sebagai manusia ke rumah Nabi Idris A.S., dan pengalaman apa yang dialami Nabi Idris A.S. bersamanya?',
+      options: [],
+      correctAnswer:
+        'Malaikat Izrail (malaikat maut). Nabi Idris A.S. merasakan dicabut nyawanya lalu dihidupkan kembali oleh Allah Swt., serta melihat surga dan neraka.',
+      explanation: 'Allah mempertemukan Nabi Idris A.S. dengan Malaikat Izrail sehingga beliau dapat merasakan meninggal dunia lalu dihidupkan lagi serta melihat surga dan neraka.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Siapa nama kaum Nabi Idris A.S., apa yang mereka sembah, dan apa gelar Nabi Idris A.S. beserta artinya?',
+      options: [],
+      correctAnswer:
+        'Kaumnya adalah Bani Qabil yang menyembah api, dan gelar Nabi Idris A.S. adalah Asadul Usud yang artinya singa dari segala singa.',
+      explanation: 'Nabi Idris A.S. berani berdakwah kepada kaum Bani Qabil yang menyembah api hingga mendapat gelar Asadul Usud.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 sikap dari kisah Nabi Idris A.S. yang dapat kita teladani sehari-hari!',
+      options: [],
+      correctAnswer:
+        'Rajin belajar agar menjadi pandai, tekun beribadah kepada Allah Swt., tidak sombong meskipun pandai, dan tidak berputus asa dalam mengerjakan tugas.',
+      explanation: 'Keempat sikap teladan Nabi Idris A.S. membantu anak SD rajin belajar, taat beribadah, rendah hati, dan pantang menyerah.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pai_bab6_sd2',
+  offsetMs: 15000,
+  title: 'Soal PAI Bab 6 — Penerapan Kebersihan',
+  subject: 'Pendidikan Agama Islam',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 6 Bagian 3 (20 Pilihan Ganda A-C & 5 Esai): Hadis tentang Kebersihan (H.R. Muslim) serta Penerapan Kebersihan Tubuh, Pakaian, dan Lingkungan.',
+  idPrefix: 'q_pai_b6',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 3 poin = 60 ---
+    {
+      type: 'mcq',
+      stem: 'Menurut pelajaran Bab 6, arti dari kata "bersih" adalah...',
+      options: ['Bebas dari kotoran', 'Memakai baju baru', 'Sudah selesai makan'],
+      correctAnswer: '0',
+      explanation: 'Bersih artinya bebas dari kotoran atau terbebas dari hal-hal yang kotor.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Menjaga kebersihan bagi umat Islam merupakan perintah dari...',
+      options: [
+        'Teman sebangku saja',
+        'Allah Swt. dan Nabi Muhammad Saw.',
+        'Penjaga sekolah saja'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menjaga kebersihan merupakan perintah dari Allah Swt. dan juga Nabi Muhammad Saw.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Sahabat yang meriwayatkan hadis tentang kebersihan pada Bab 6 (berkata: Rasulullah Saw. bersabda...) adalah...',
+      options: [
+        'Nabi Idris A.S.',
+        'Bani Qabil',
+        'Abu Malik Al Harits bin \'Ashim Al Asy\'ari R.A.'
+      ],
+      correctAnswer: '2',
+      explanation: 'Hadis pada Bab 6 diriwayatkan dari Abu Malik Al Harits bin \'Ashim Al Asy\'ari R.A.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Hadis tentang kebersihan yang berbunyi الطُّهُوْرُ شَطْرُ الْإِيْمَانِ diriwayatkan oleh...',
+      options: ['H.R. Muslim', 'H.R. Ahmad', 'H.R. Ibnu Majah'],
+      correctAnswer: '0',
+      explanation: 'Hadis "At-tuhuru syatrul iman" pada Bab 6 diriwayatkan oleh Imam Muslim (H.R. Muslim).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perhatikan sabda Rasulullah Saw.: الطُّهُوْرُ شَطْرُ الْإِيْمَانِ . Arti hadis tersebut adalah...',
+      options: [
+        'Membaca buku pangkal kepandaian',
+        'Kebersihan itu separuh dari iman',
+        'Menolong teman tanda persaudaraan'
+      ],
+      correctAnswer: '1',
+      explanation: 'Arti hadis الطُّهُوْرُ شَطْرُ الْإِيْمَانِ adalah "Kebersihan itu separuh dari iman" (atau sebagian dari iman).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam rangkuman Bab 6 dijelaskan bahwa orang yang beriman selalu...',
+      options: [
+        'Menunda pekerjaan rumah',
+        'Mengumpulkan mainan baru',
+        'Menjaga kebersihan'
+      ],
+      correctAnswer: '2',
+      explanation: 'Kebersihan merupakan sebagian dari iman, sehingga anak/orang yang beriman selalu menjaga kebersihan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tiga macam kebersihan yang harus dijaga oleh umat Islam adalah kebersihan...',
+      options: [
+        'Tubuh, pakaian, serta tempat tinggal dan lingkungan sekitar',
+        'Buku gambar, pensil warna, dan penggaris',
+        'Jalan raya, jembatan, dan gedung kantor'
+      ],
+      correctAnswer: '0',
+      explanation: 'Umat Islam harus menjaga kebersihan tubuh, kebersihan pakaian, serta kebersihan tempat tinggal dan lingkungan sekitar.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Membersihkan tubuh dari kotoran dan kuman dapat dilakukan dengan cara...',
+      options: [
+        'Tidur sepanjang siang',
+        'Mandi dan mencuci tangan',
+        'Bermain tanah tanpa alas kaki'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menjaga kebersihan tubuh dilakukan antara lain dengan mandi serta mencuci tangan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Mandi untuk menjaga kebersihan tubuh sebaiknya dilakukan sebanyak ... dalam sehari.',
+      options: ['Satu kali seminggu', 'Satu kali sehari', 'Dua kali sehari'],
+      correctAnswer: '2',
+      explanation: 'Pada materi Bab 6 disebutkan bahwa mandi sebaiknya dilakukan dua kali sehari.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Agar tubuh bersih dan wangi saat mandi, kita sebaiknya menggunakan...',
+      options: ['Sabun', 'Air kotor', 'Handuk basah saja'],
+      correctAnswer: '0',
+      explanation: 'Ketika mandi sebaiknya kita menggunakan sabun agar tubuh bersih bebas dari kotoran.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Selain memakai sabun, kegiatan membersihkan mulut yang dilakukan ketika mandi adalah...',
+      options: ['Minum sirup', 'Menggosok gigi', 'Mengunyah permen'],
+      correctAnswer: '1',
+      explanation: 'Lakukan juga gosok gigi ketika mandi agar kebersihan tubuh tetap terjaga.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Menjaga kebersihan dengan mencuci tangan dan mandi memiliki manfaat untuk...',
+      options: [
+        'Membuat pakaian cepat sobek',
+        'Membuat badan mudah lelah',
+        'Mencegah atau menghindari berbagai penyakit'
+      ],
+      correctAnswer: '2',
+      explanation: 'Mencuci tangan dan mandi dapat mencegah berbagai penyakit agar tubuh selalu sehat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Cara menjaga kebersihan pakaian setelah dipakai beraktivitas adalah dengan...',
+      options: ['Mencucinya', 'Menumpuknya di kursi', 'Melipatnya saat masih kotor'],
+      correctAnswer: '0',
+      explanation: 'Membersihkan pakaian dilakukan dengan mencucinya secara teratur.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Suci atau kebersihan pakaian sangat penting bagi umat Islam karena menjadi syarat sahnya...',
+      options: ['Tidur siang', 'Salat', 'Bermain bola'],
+      correctAnswer: '1',
+      explanation: 'Kebersihan atau sucinya pakaian menjadi syarat sahnya salat.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Tempat tinggal yang selalu dijaga kebersihannya akan membuat penghuninya...',
+      options: [
+        'Sering digigit nyamuk',
+        'Merasa tidak nyaman di rumah',
+        'Terhindar dari berbagai macam penyakit'
+      ],
+      correctAnswer: '2',
+      explanation: 'Tempat tinggal yang bersih akan terhindar dari berbagai macam penyakit.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Salah satu cara menjaga kebersihan lingkungan sekitar seperti pada gambar di Bab 6 adalah...',
+      options: [
+        'Membuang sampah di tempatnya',
+        'Membiarkan sampah di halaman',
+        'Membuang bungkus makanan di kelas'
+      ],
+      correctAnswer: '0',
+      explanation: 'Membuang sampah di tempatnya adalah salah satu cara mudah menjaga kebersihan lingkungan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kebersihan tempat tinggal termasuk cerminan ... seseorang.',
+      options: ['Kekayaan', 'Iman', 'Ketenaran'],
+      correctAnswer: '1',
+      explanation: 'Kebersihan tempat tinggal termasuk cerminan iman seseorang karena kebersihan adalah sebagian dari iman.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Orang yang rajin menjaga kebersihan berarti dirinya selalu terbebas dari...',
+      options: ['Kawan yang baik', 'Kesehatan tubuh', 'Hal-hal yang kotor'],
+      correctAnswer: '2',
+      explanation: 'Bersih artinya bebas dari kotoran, sehingga orang yang menjaga kebersihan terbebas dari hal-hal yang kotor.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika melihat sampah di halaman atau lingkungan tempat tinggal, sikap anak yang beriman adalah...',
+      options: [
+        'Mengambil dan membuangnya ke tempat sampah',
+        'Menendangnya ke halaman tetangga',
+        'Membiarkannya menumpuk'
+      ],
+      correctAnswer: '0',
+      explanation: 'Anak yang beriman selalu menjaga kebersihan lingkungan dengan membuang sampah pada tempatnya.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Menurut rangkuman Bab 6, manfaat utama bagi orang yang rajin menjaga kebersihan adalah...',
+      options: [
+        'Mudah terserang kuman',
+        'Terhindar dari penyakit',
+        'Tidak perlu mencuci pakaian'
+      ],
+      correctAnswer: '1',
+      explanation: 'Orang yang menjaga kebersihan tubuh, pakaian, dan lingkungan akan terhindar dari penyakit.',
+      points: 3
+    },
+
+    // --- 5 Soal Esai x 8 poin = 40 ---
+    {
+      type: 'essay',
+      stem: 'Apa arti dari kata "bersih" dalam materi Bab 6?',
+      options: [],
+      correctAnswer: 'Bebas dari kotoran.',
+      explanation: 'Bersih artinya bebas dari kotoran atau terbebas dari hal-hal yang kotor.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan arti dari hadis tentang kebersihan yang berbunyi الطُّهُوْرُ شَطْرُ الْإِيْمَانِ (H.R. Muslim)!',
+      options: [],
+      correctAnswer: 'Kebersihan itu separuh dari iman (atau kebersihan sebagian dari iman).',
+      explanation: 'Rasulullah Saw. bersabda dalam hadis riwayat Muslim bahwa kebersihan itu separuh dari iman.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 bagian kebersihan yang harus dijaga oleh umat Islam!',
+      options: [],
+      correctAnswer:
+        'Kebersihan tubuh, kebersihan pakaian, serta kebersihan tempat tinggal dan lingkungan sekitar.',
+      explanation: 'Ketiga kebersihan yang wajib dijaga adalah kebersihan tubuh, pakaian, dan tempat tinggal/lingkungan sekitar.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Bagaimana cara menjaga kebersihan tubuh dan pakaian sesuai pelajaran Bab 6?',
+      options: [],
+      correctAnswer:
+        'Menjaga kebersihan tubuh dengan mandi dua kali sehari memakai sabun, menggosok gigi, dan mencuci tangan; serta menjaga kebersihan pakaian dengan mencucinya karena menjadi syarat sah salat.',
+      explanation: 'Mandi dua kali sehari dengan sabun dan menggosok gigi menjaga kebersihan tubuh, sedangkan mencuci pakaian menjaga syarat sah salat.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Mengapa anak yang beriman harus menjaga kebersihan tempat tinggal dan lingkungan sekitar?',
+      options: [],
+      correctAnswer:
+        'Karena kebersihan sebagian dari iman (cerminan iman) dan agar terhindar dari berbagai macam penyakit.',
+      explanation: 'Kebersihan lingkungan mencerminkan iman seseorang dan mencegah timbulnya berbagai penyakit.',
       points: 8
     }
   ]
