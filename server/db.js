@@ -71,7 +71,10 @@ const BUILTIN_IDS = [
   'quiz_pai_bab2_sd2',
   'quiz_pai_bab5_sd2',
   'quiz_pai_bab6_sd2',
-  'quiz_pjok_bab3_sd2'
+  'quiz_pjok_bab3_sd2',
+  'quiz_mtk_bab1_sd2',
+  'quiz_mtk_bab2_sd2',
+  'quiz_mtk_bab4_5_sd2'
 ];
 
 const RETIRED_BUILTIN_IDS = ['quiz_pancasila_bab1_p3_sd2'];
@@ -6084,6 +6087,670 @@ seedBuiltinQuiz({
       ],
       correctAnswer: '1',
       explanation: 'Setelah mengambil jarak ancang-ancang, berlari kecil ke arah bola lalu ayunkan kaki mengenai bola ke arah sasaran.',
+      points: 5
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_mtk_bab1_sd2',
+  offsetMs: 17000,
+  title: 'Soal MTK Bagian 1 — Bilangan sampai 100',
+  subject: 'Matematika',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 1 (20 Pilihan Ganda A-C + Ilustrasi): Mengelompokkan & Membaca Bilangan, Membandingkan (> < =), Mengurutkan, Membilang Loncat, serta Genap & Ganjil.',
+  idPrefix: 'q_mtk_b1',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 5 poin = 100 ---
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b1_buku.png',
+      stem: 'Perhatikan pengelompokan buku pada gambar di bawah ini! Banyak seluruh buku dan cara membacanya yang benar adalah...',
+      options: [
+        '22, dibaca dua puluh dua',
+        '12, dibaca dua belas',
+        '20, dibaca dua puluh'
+      ],
+      correctAnswer: '0',
+      explanation: 'Terdapat 2 tumpukan 10 buku dan 2 buku = 22 buku, dibaca dua puluh dua.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b1_pensil.png',
+      stem: 'Perhatikan pengelompokan pensil warna di bawah ini! Banyak seluruh pensil warna dan cara membacanya adalah...',
+      options: [
+        '45, dibaca empat puluh lima',
+        '54, dibaca lima puluh empat',
+        '50, dibaca lima puluh'
+      ],
+      correctAnswer: '1',
+      explanation: 'Ada 5 wadah berisi 10 pensil warna dan 4 pensil warna = 54 pensil warna, dibaca lima puluh empat.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Lambang bilangan dari "tiga puluh dua" dan "tujuh puluh dua" secara berurutan adalah...',
+      options: ['23 dan 27', '30 dan 70', '32 dan 72'],
+      correctAnswer: '2',
+      explanation: 'Tiga puluh dua ditulis 32, sedangkan tujuh puluh dua ditulis 72.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Lambang bilangan 40 dibaca...',
+      options: ['Empat puluh', 'Empat belas', 'Empat puluh empat'],
+      correctAnswer: '0',
+      explanation: 'Bilangan 40 terdiri atas 4 puluhan dan 0 satuan, dibaca empat puluh.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Banyak benda lebih dari 10 lebih mudah dihitung dengan cara...',
+      options: [
+        'Memisahkan satu per satu tanpa dihitung',
+        'Pengelompokan (per 10 benda)',
+        'Menebak tanpa menghitung'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menghitung banyak benda lebih dari 10 lebih mudah dilakukan dengan pengelompokan per 10 benda.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Untuk membandingkan dua bilangan puluhan, kita mulai membandingkan dari nilai tempat yang...',
+      options: [
+        'Terkecil terlebih dahulu',
+        'Acak sesuai keinginan',
+        'Terbesar (puluhan terlebih dahulu)'
+      ],
+      correctAnswer: '2',
+      explanation: 'Saat membandingkan dua bilangan puluhan, bandingkan mulai dari nilai tempat terbesar yaitu puluhan lalu satuan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Antara bilangan 64 dan 68, angka puluhannya sama (6 = 6), sedangkan angka satuannya 4 < 8. Jadi pernyataan yang tepat adalah...',
+      options: [
+        '64 kurang dari 68 (64 < 68)',
+        '64 lebih dari 68 (64 > 68)',
+        '64 sama dengan 68 (64 = 68)'
+      ],
+      correctAnswer: '0',
+      explanation: 'Karena puluhannya sama (6 = 6) dan satuannya 4 < 8, maka 64 kurang dari 68 (64 < 68).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari tanda perbandingan > dan < secara berturut-turut adalah...',
+      options: [
+        'Sama dengan dan kurang dari',
+        'Lebih dari dan kurang dari',
+        'Kurang dari dan lebih dari'
+      ],
+      correctAnswer: '1',
+      explanation: 'Tanda > berarti lebih dari, tanda < berarti kurang dari, dan tanda = berarti sama dengan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Penulisan tanda perbandingan yang tepat sesuai contoh pada Bab 1 adalah...',
+      options: [
+        '75 > 84 dan 75 < 65',
+        '75 = 84 dan 75 = 65',
+        '75 < 84 dan 75 > 65'
+      ],
+      correctAnswer: '2',
+      explanation: '75 kurang dari 84 (75 < 84), sedangkan 75 lebih dari 65 (75 > 65).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Tanda perbandingan "=" pada dua bilangan berarti...',
+      options: ['Sama dengan', 'Lebih besar dari', 'Kurang dari'],
+      correctAnswer: '0',
+      explanation: 'Tanda = digunakan untuk menyatakan dua bilangan bernilai sama dengan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Sekelompok bilangan dapat diurutkan dari yang terbesar atau terkecil dengan cara...',
+      options: [
+        'Menjumlahkan semua bilangannya dulu',
+        'Membandingkan setiap angka pada nilai tempat yang bersesuaian',
+        'Melihat huruf depan namanya saja'
+      ],
+      correctAnswer: '1',
+      explanation: 'Mengurutkan bilangan dilakukan dengan membandingkan setiap angka pada nilai tempat yang bersesuaian.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Urutan bilangan 75, 64, 68 dari yang terkecil hingga terbesar adalah...',
+      options: ['75, 68, 64', '68, 64, 75', '64, 68, 75'],
+      correctAnswer: '2',
+      explanation: 'Membandingkan puluhan dan satuannya: 64 paling kecil, diikuti 68, lalu 75.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari "membilang loncat" menurut materi Bab 1 adalah...',
+      options: [
+        'Membilang urut dengan selisih sama',
+        'Membilang terbalik secara acak',
+        'Menghitung benda tanpa dikelompokkan'
+      ],
+      correctAnswer: '0',
+      explanation: 'Membilang loncat artinya membilang urut dengan selisih yang sama di setiap langkah.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b1_loncat.png',
+      stem: 'Perhatikan garis bilangan di bawah ini! Urutan 60, 62, 64, 66, 68, 70 merupakan contoh dari...',
+      options: [
+        'Membilang loncat 5',
+        'Membilang loncat 2',
+        'Membilang loncat 10'
+      ],
+      correctAnswer: '1',
+      explanation: 'Setiap langkah bertambah 2 (60 + 2 = 62, 62 + 2 = 64, dst.), sehingga disebut membilang loncat 2.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada urutan bilangan 50, 55, 60, 65, 70, 75, selisih antarbilangannya adalah...',
+      options: [
+        'Bertambah 2 (loncat 2)',
+        'Bertambah 3 (loncat 3)',
+        'Bertambah 5 (loncat 5)'
+      ],
+      correctAnswer: '2',
+      explanation: '50, 55, 60, 65, 70, 75 selalu bertambah 5 di setiap langkah, yaitu membilang loncat 5.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Bilangan genap adalah urutan bilangan hasil membilang loncat 2 mulai dari...',
+      options: [
+        '2 (yaitu 2, 4, 6, 8, 10, ...)',
+        '1 (yaitu 1, 3, 5, 7, 9, ...)',
+        '5 (yaitu 5, 10, 15, 20, ...)'
+      ],
+      correctAnswer: '0',
+      explanation: 'Urutan bilangan genap dimulai dari 2 dengan loncat 2: 2, 4, 6, 8, 10, 12, 14, 16, dan seterusnya.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Bilangan ganjil adalah urutan bilangan hasil membilang loncat 2 mulai dari...',
+      options: [
+        '0 (yaitu 0, 2, 4, 6, ...)',
+        '1 (yaitu 1, 3, 5, 7, 9, ...)',
+        '4 (yaitu 4, 6, 8, 10, ...)'
+      ],
+      correctAnswer: '1',
+      explanation: 'Urutan bilangan ganjil dimulai dari 1 dengan loncat 2: 1, 3, 5, 7, 9, 11, 13, 15, dan seterusnya.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Untuk menentukan bilangan besar, jika angka satuannya adalah 0, 2, 4, 6, atau 8 maka bilangan itu termasuk...',
+      options: ['Bilangan ganjil', 'Bilangan campuran', 'Bilangan genap'],
+      correctAnswer: '2',
+      explanation: 'Bilangan dengan angka satuan 0, 2, 4, 6, atau 8 adalah bilangan genap (contoh: 40, 52, 64, 76, 98).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Kelompok bilangan di bawah ini yang semuanya termasuk bilangan ganjil (satuannya 1, 3, 5, 7, atau 9) adalah...',
+      options: [
+        '31, 43, 65, 87, 99',
+        '40, 52, 64, 76, 98',
+        '22, 32, 40, 54, 72'
+      ],
+      correctAnswer: '0',
+      explanation: 'Bilangan 31, 43, 65, 87, 99 berakhiran angka satuan 1, 3, 5, 7, dan 9 sehingga semuanya ganjil.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b1_pasangan.png',
+      stem: 'Perhatikan gambar bunga berpasangan berikut! Benda berjumlah 3 mempunyai sisa 1 jika dibuat berpasangan karena 3 adalah bilangan...',
+      options: ['Genap', 'Ganjil', 'Puluhan'],
+      correctAnswer: '1',
+      explanation: 'Benda berjumlah ganjil (seperti 3) mempunyai sisa 1 jika dibuat berpasangan, sedangkan genap (seperti 4) habis berpasangan.',
+      points: 5
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_mtk_bab2_sd2',
+  offsetMs: 18000,
+  title: 'Soal MTK Bagian 2 — Penjumlahan dan Pengurangan',
+  subject: 'Matematika',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 2 (20 Pilihan Ganda A-C + Ilustrasi): Menghitung Maju/Mundur, Bersusun Panjang & Pendek, Menyimpan & Meminjam, Campuran, serta Soal Cerita.',
+  idPrefix: 'q_mtk_b2',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 5 poin = 100 ---
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b2_vas.png',
+      stem: 'Perhatikan gambar vas bunga di bawah ini! Ada 10 tangkai bunga di vas lalu ditambah 3 tangkai lagi, jumlah seluruhnya adalah...',
+      options: ['13', '7', '15'],
+      correctAnswer: '0',
+      explanation: '10 tangkai bunga ditambah 3 tangkai bunga menjadi 13 tangkai (10 + 3 = 13).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b2_loncat_maju.png',
+      stem: 'Perhatikan gambar menghitung maju di bawah ini! Dari bilangan 8 melompat maju 5 langkah menunjukkan penjumlahan...',
+      options: [
+        '8 + 4 = 12',
+        '8 + 5 = 13',
+        '7 + 5 = 12'
+      ],
+      correctAnswer: '1',
+      explanation: 'Melompat maju 5 langkah dari bilangan 8 berakhir di 13, sehingga kalimat penjumlahannya 8 + 5 = 13.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada penjumlahan cara bersusun panjang, langkah pertama yang harus dilakukan adalah...',
+      options: [
+        'Mengurangi angka satuannya',
+        'Menghitung mundur dari belakang',
+        'Menguraikan setiap bilangan sesuai nilai tempatnya'
+      ],
+      correctAnswer: '2',
+      explanation: 'Pada cara bersusun panjang, setiap bilangan diuraikan sesuai nilai tempatnya (puluhan dan satuan).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dengan cara bersusun pendek pada penjumlahan 12 + 7 (satuan 2 + 7 = 9 dan puluhan 1 + 0 = 1), hasilnya adalah...',
+      options: ['19', '17', '21'],
+      correctAnswer: '0',
+      explanation: 'Satuan 2 + 7 = 9 dan puluhan 1 + 0 = 1, jadi 12 + 7 = 19.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Hasil penjumlahan bersusun panjang dari 28 + 11 yaitu (20 + 8) + (10 + 1) = 30 + 9 adalah...',
+      options: ['29', '39', '49'],
+      correctAnswer: '1',
+      explanation: '28 + 11 = (20 + 10) + (8 + 1) = 30 + 9 = 39.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada penjumlahan teknik menyimpan 16 + 5 dengan cara bersusun pendek, angka satuan 6 + 5 = 11 ditulis...',
+      options: [
+        '2 satuan dan menyimpan 1 puluhan',
+        '11 langsung di kolom satuan',
+        '1 satuan dan menyimpan 1 puluhan'
+      ],
+      correctAnswer: '2',
+      explanation: 'Karena 6 + 5 = 11, tulis 1 pada tempat satuan dan simpan 1 puluhan untuk dijumlahkan dengan angka puluhan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Hasil akhir dari penjumlahan dengan teknik menyimpan 16 + 5 adalah...',
+      options: ['21', '20', '22'],
+      correctAnswer: '0',
+      explanation: 'Satuan 6 + 5 = 11 (tulis 1, simpan 1), lalu puluhan 1 + 1 = 2, sehingga 16 + 5 = 21.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b2_pot_layu.png',
+      stem: 'Perhatikan gambar bunga di bawah ini! Dari 12 bunga di pot mula-mula, ada 3 bunga yang layu. Banyak bunga yang masih segar adalah...',
+      options: ['15', '9', '8'],
+      correctAnswer: '1',
+      explanation: '12 bunga dikurangi 3 bunga yang layu menyisakan 9 bunga yang tidak layu (12 - 3 = 9).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b2_loncat_mundur.png',
+      stem: 'Perhatikan gambar menghitung mundur di bawah ini! Dari bilangan 11 melompat mundur 5 langkah berakhir di tanda tanya (?) yaitu bilangan...',
+      options: ['7', '5', '6'],
+      correctAnswer: '2',
+      explanation: 'Melompat mundur 5 langkah dari 11 (10, 9, 8, 7, 6) menghasilkan 6 (11 - 5 = 6).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Hasil pengurangan bersusun panjang tanpa meminjam dari 16 - 4 yaitu (10 + 6) - 4 adalah...',
+      options: ['12', '10', '20'],
+      correctAnswer: '0',
+      explanation: '(10 + 6) - 4 = 10 + (6 - 4) = 10 + 2 = 12.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Hasil pengurangan bersusun tanpa meminjam dari 35 - 12 adalah...',
+      options: ['25', '23', '13'],
+      correctAnswer: '1',
+      explanation: 'Satuan 5 - 2 = 3 dan puluhan 3 - 1 = 2, jadi 35 - 12 = 23.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada pengurangan bersusun dengan teknik meminjam 22 - 6, karena angka satuan 2 < 6 maka cara mengurangkannya adalah...',
+      options: [
+        'Langsung menghitung 6 - 2 = 4',
+        'Menjumlahkan 2 + 6 = 8',
+        'Meminjam 1 puluhan menjadi 12 - 6 = 6'
+      ],
+      correctAnswer: '2',
+      explanation: 'Karena 2 < 6, kita meminjam 1 puluhan sehingga menjadi 12 - 6 = 6 di tempat satuan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada pengurangan 22 - 6, setelah angka puluhan 2 dipinjam 1 puluhan tinggal (2 - 1) - 0 = 1 puluhan. Jadi 22 - 6 = ...',
+      options: ['16', '14', '26'],
+      correctAnswer: '0',
+      explanation: 'Satuannya 12 - 6 = 6 dan puluhannya sisa 1, sehingga 22 - 6 = 16.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Hubungan antara penjumlahan dan pengurangan yang benar menurut Bab 2 adalah...',
+      options: [
+        'Penjumlahan dan pengurangan tidak berhubungan',
+        'Pengurangan merupakan kebalikan dari penjumlahan, begitupun sebaliknya',
+        'Pengurangan selalu menghasilkan bilangan lebih besar'
+      ],
+      correctAnswer: '1',
+      explanation: 'Pengurangan merupakan kebalikan dari penjumlahan, begitupun sebaliknya.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Diketahui penjumlahan 12 + 4 = 16. Dua bentuk pengurangan kebalikannya yang benar adalah...',
+      options: [
+        '16 - 2 = 14 dan 16 - 10 = 6',
+        '12 - 4 = 8 dan 16 - 8 = 8',
+        '16 - 4 = 12 dan 16 - 12 = 4'
+      ],
+      correctAnswer: '2',
+      explanation: 'Dari 12 + 4 = 16, bentuk pengurangan kebalikannya adalah 16 - 4 = 12 dan 16 - 12 = 4.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Aturan mengerjakan operasi hitung campuran penjumlahan dan pengurangan adalah...',
+      options: [
+        'Dikerjakan urut dari depan',
+        'Dikerjakan dari belakang dahulu',
+        'Dikerjakan yang angkanya paling kecil'
+      ],
+      correctAnswer: '0',
+      explanation: 'Operasi hitung campuran penjumlahan dan pengurangan dikerjakan urut dari depan menggunakan cara bersusun pendek.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Hasil operasi hitung campuran 15 - 2 + 6 yang dikerjakan urut dari depan adalah...',
+      options: ['17', '19', '21'],
+      correctAnswer: '1',
+      explanation: 'Langkah 1: 15 - 2 = 13. Langkah 2: 13 + 6 = 19. Jadi 15 - 2 + 6 = 19.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Seorang pedagang memiliki persediaan 5 kilogram duku, lalu membeli lagi 14 kilogram duku. Banyak duku pedagang sekarang adalah...',
+      options: ['9 kilogram', '18 kilogram', '19 kilogram'],
+      correctAnswer: '2',
+      explanation: '5 + 14 = 19 kilogram duku.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Adit memiliki 15 buku cerita. Sebanyak 3 buku dipinjam oleh Hendra. Sisa buku cerita Adit yang tidak dipinjam adalah...',
+      options: ['12 buku', '18 buku', '10 buku'],
+      correctAnswer: '0',
+      explanation: '15 - 3 = 12 buku cerita.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam soal cerita, jika persediaan bertambah karena membeli lagi digunakan operasi ..., sedangkan jika mencari sisa setelah dipinjam digunakan operasi...',
+      options: [
+        'Pengurangan dan penjumlahan',
+        'Penjumlahan dan pengurangan',
+        'Membilang loncat dan perbandingan'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menambah persediaan memakai penjumlahan, sedangkan mencari sisa memakai pengurangan.',
+      points: 5
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_mtk_bab4_5_sd2',
+  offsetMs: 19000,
+  title: 'Soal MTK Bagian 3 — Posisi, Pola, dan Pecahan',
+  subject: 'Matematika',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 4 & Bab 5 (20 Pilihan Ganda A-C + Ilustrasi): Posisi Benda, Pola Bentuk/Warna/Gerakan/Suara, serta Pecahan 1/2 dan 1/4.',
+  idPrefix: 'q_mtk_b45',
+  questions: [
+    // --- 10 Soal Bab 4 (Posisi Benda & Pola) x 5 poin = 50 ---
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_ruang_tamu.png',
+      stem: 'Perhatikan gambar ruang berikut! Posisi vas bunga dan karpet terhadap meja secara berturut-turut adalah...',
+      options: [
+        'Vas bunga di atas meja dan karpet di bawah meja',
+        'Vas bunga di bawah meja dan karpet di atas meja',
+        'Vas bunga di belakang lemari dan karpet di atas kursi'
+      ],
+      correctAnswer: '0',
+      explanation: 'Vas bunga terletak di atas meja, sedangkan karpet terletak di bawah meja.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_ruang_tamu.png',
+      stem: 'Perhatikan kembali gambar ruang tersebut! Benda yang terletak di belakang kursi biru adalah...',
+      options: ['Karpet bulat', 'Lemari kaca', 'Meja cokelat'],
+      correctAnswer: '1',
+      explanation: 'Lemari terletak di belakang kursi, sedangkan meja terletak di depan kursi.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_ruang_tamu.png',
+      stem: 'Berdasarkan gambar ruang di bawah ini, meja cokelat terletak ... kursi biru.',
+      options: ['Di atas', 'Di belakang', 'Di depan'],
+      correctAnswer: '2',
+      explanation: 'Dari arah gambar, meja terletak di depan kursi.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_ruang_tamu.png',
+      stem: 'Posisi kanan dan kiri gambar ditentukan sesuai posisi pembaca. Dari sisi pembaca, kulkas berada di ... lemari, sedangkan akuarium berada di ... lemari.',
+      options: [
+        'Sebelah kiri dan sebelah kanan',
+        'Sebelah kanan dan sebelah kiri',
+        'Atas dan bawah'
+      ],
+      correctAnswer: '0',
+      explanation: 'Dari sisi pembaca, kulkas terletak di sebelah kiri lemari dan akuarium terletak di sebelah kanan lemari.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Sekelompok bangun datar yang disusun secara berulang dan menarik disebut...',
+      options: ['Pola suara', 'Pola bentuk', 'Pola gerakan'],
+      correctAnswer: '1',
+      explanation: 'Pola bentuk adalah susunan berulang sekelompok bangun datar.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_pola_bentuk1.png',
+      stem: 'Perhatikan gambar pola bentuk berikut! Bangun datar yang tepat untuk mengisi tanda tanya (?) adalah...',
+      options: [
+        'Lingkaran',
+        'Segitiga',
+        'Segi empat (belah ketupat)'
+      ],
+      correctAnswer: '2',
+      explanation: 'Polanya berulang: lingkaran - segi empat. Setelah lingkaran pada gambar adalah segi empat.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_pola_bentuk2.png',
+      stem: 'Perhatikan pola bentuk segitiga – lingkaran – persegi berikut! Bangun datar selanjutnya yang mengisi tanda tanya (?) adalah...',
+      options: ['Lingkaran', 'Segitiga', 'Persegi'],
+      correctAnswer: '0',
+      explanation: 'Polanya berulang setiap 3 bentuk: segitiga - lingkaran - persegi. Setelah segitiga berikutnya adalah lingkaran.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_pola_warna.png',
+      stem: 'Perhatikan pola warna segitiga (merah – kuning – hijau) berikut! Warna yang tepat mengisi tanda tanya (?) adalah...',
+      options: ['Merah', 'Hijau', 'Kuning'],
+      correctAnswer: '1',
+      explanation: 'Pola warnanya merah - kuning - hijau berulang, sehingga setelah kuning adalah hijau.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Gerakan yang dilakukan berulang dan teratur, seperti mengangkat kedua lengan lalu berdiri tegak, disebut...',
+      options: ['Pola warna', 'Pola bentuk', 'Pola gerakan'],
+      correctAnswer: '2',
+      explanation: 'Pola gerakan merupakan gerakan yang dilakukan berulang dan teratur.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b4_pola_suara.png',
+      stem: 'Perhatikan pola suara tepukan pada gambar di bawah ini! Bunyi tepukan berikutnya untuk mengisi kotak tanda tanya (?) adalah...',
+      options: [
+        'prok (tepukan satu kali)',
+        'prok-prok (tepukan dua kali)',
+        'prok-prok-prok (tepukan tiga kali)'
+      ],
+      correctAnswer: '0',
+      explanation: 'Pola suaranya berulang: prok, prok-prok, prok, prok-prok, sehingga berikutnya adalah prok.',
+      points: 5
+    },
+
+    // --- 10 Soal Bab 5 (Pecahan Sederhana 1/2 & 1/4) x 5 poin = 50 ---
+    {
+      type: 'mcq',
+      stem: 'Sebatang cokelat dipotong menjadi 2 bagian sama besar. Setiap potong cokelat menyatakan pecahan...',
+      options: [
+        'Seperempat (1/4)',
+        'Setengah (1/2)',
+        'Dua perdua (2/2)'
+      ],
+      correctAnswer: '1',
+      explanation: 'Benda yang dipotong menjadi 2 bagian sama besar menghasilkan setengah bagian (1/2) pada setiap potong.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Lambang pecahan 1/2 dapat dibaca...',
+      options: [
+        'Dua persatu atau dua',
+        'Satu perempat atau seperempat',
+        'Setengah, satu perdua, atau seperdua'
+      ],
+      correctAnswer: '2',
+      explanation: 'Pecahan 1/2 dibaca setengah, satu perdua, atau seperdua.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada pecahan 1/2, angka 1 di atas disebut ... dan angka 2 di bawah disebut ...',
+      options: [
+        'Pembilang dan penyebut',
+        'Penyebut dan pembilang',
+        'Puluhan dan satuan'
+      ],
+      correctAnswer: '0',
+      explanation: 'Pada suatu pecahan, angka di atas disebut pembilang dan angka di bawah disebut penyebut.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b5_setengah_bangun.png',
+      stem: 'Perhatikan ketiga bangun datar di bawah ini! Masing-masing dibagi 2 bagian sama besar dan 1 bagiannya diwarnai, sehingga menyatakan pecahan...',
+      options: ['1/4', '1/2', '2/4'],
+      correctAnswer: '1',
+      explanation: 'Satu bagian yang diwarnai dari 2 bagian sama besar menyatakan pecahan 1/2 (setengah).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b5_kue8.png',
+      stem: 'Fira memiliki 8 kue; sebanyak 1/2 bagian adalah kue cokelat (dilingkari kotak) dan sisanya stroberi. Banyak kue cokelat adalah...',
+      options: ['2 kue', '6 kue', '4 kue'],
+      correctAnswer: '2',
+      explanation: 'Setengah (1/2) bagian dari 8 kue adalah 4 kue.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Sebuah apel dipotong menjadi 4 bagian sama besar. Setiap potong apel menyatakan pecahan...',
+      options: [
+        'Seperempat (1/4)',
+        'Setengah (1/2)',
+        'Empat bagian (4/1)'
+      ],
+      correctAnswer: '0',
+      explanation: 'Benda dipotong menjadi 4 bagian sama besar menyatakan pecahan seperempat (1/4).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada lambang pecahan 1/4, angka yang disebut sebagai penyebut adalah angka...',
+      options: ['1', '4', '5'],
+      correctAnswer: '1',
+      explanation: 'Pada pecahan 1/4, angka 1 adalah pembilang dan angka 4 (di bawah) adalah penyebut.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b5_seperempat_bangun.png',
+      stem: 'Perhatikan ketiga bangun datar berikut yang dibagi menjadi 4 bagian sama besar! Bagian yang diwarnai pada setiap bangun menyatakan pecahan...',
+      options: ['1/2', '3/4', '1/4'],
+      correctAnswer: '2',
+      explanation: 'Satu bagian yang diwarnai dari 4 bagian sama besar menyatakan pecahan 1/4 (seperempat).',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada pecahan 1/4, angka 1 yang terletak di bagian atas disebut...',
+      options: ['Pembilang', 'Penyebut', 'Bilangan genap'],
+      correctAnswer: '0',
+      explanation: 'Angka 1 di bagian atas pecahan 1/4 disebut pembilang.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      imageUrl: '/soal-img/mtk_b5_buku12.png',
+      stem: 'Ibu guru memiliki 12 buku tulis, lalu 1/4 bagiannya (kelompok kotak biru di kiri) diberikan kepada siswa. Banyak buku yang diberikan adalah...',
+      options: ['4 buku', '3 buku', '6 buku'],
+      correctAnswer: '1',
+      explanation: 'Seperempat (1/4) dari 12 buku tulis adalah 3 buku.',
       points: 5
     }
   ]
