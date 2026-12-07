@@ -170,7 +170,7 @@ export function TeacherDashboard({ search }) {
 
   const openLaunchDialog = (quiz) => {
     setLaunchQuiz(quiz);
-    setLaunchMode('live');
+    setLaunchMode(localStorage.getItem('bq_launch_mode') || 'live');
     setShuffleQuestions(false);
     setShowReview(true);
     setLaunchError('');
