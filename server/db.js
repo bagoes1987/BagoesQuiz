@@ -70,7 +70,8 @@ const BUILTIN_IDS = [
   'quiz_pancasila_bab2_p2_sd2',
   'quiz_pai_bab2_sd2',
   'quiz_pai_bab5_sd2',
-  'quiz_pai_bab6_sd2'
+  'quiz_pai_bab6_sd2',
+  'quiz_pjok_bab3_sd2'
 ];
 
 const RETIRED_BUILTIN_IDS = ['quiz_pancasila_bab1_p3_sd2'];
@@ -5842,6 +5843,248 @@ seedBuiltinQuiz({
         'Karena kebersihan sebagian dari iman (cerminan iman) dan agar terhindar dari berbagai macam penyakit.',
       explanation: 'Kebersihan lingkungan mencerminkan iman seseorang dan mencegah timbulnya berbagai penyakit.',
       points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_pjok_bab3_sd2',
+  offsetMs: 16000,
+  title: 'Soal PJOK Bab 3 — Gerak Menggunakan Benda',
+  subject: 'PJOK',
+  grade: 'Kelas 2 SD',
+  description:
+    'Bab 3 (20 Pilihan Ganda A-C): Gerak Manipulatif serta Variasi Gerak Dasar Menangkap, Melempar, Memukul, dan Menendang.',
+  idPrefix: 'q_pjok_b3',
+  questions: [
+    // --- 20 Pilihan Ganda (A-C) x 5 poin = 100 ---
+    {
+      type: 'mcq',
+      stem: 'Gerak menggunakan benda dalam olahraga disebut juga dengan gerak...',
+      options: ['Lokomotor', 'Manipulatif', 'Statis'],
+      correctAnswer: '1',
+      explanation: 'Gerak menggunakan benda atau alat dalam olahraga disebut gerak manipulatif.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Berikut ini yang merupakan alat atau benda yang digunakan dalam gerak manipulatif adalah...',
+      options: [
+        'Bola, raket, bet, dan tongkat pemukul',
+        'Kursi, meja, dan papan tulis',
+        'Sepatu roda, helm, dan jas hujan'
+      ],
+      correctAnswer: '0',
+      explanation: 'Alat yang melibatkan gerak menggunakan benda antara lain bola, raket, bet, atau tongkat pemukul.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Di bawah ini yang merupakan empat contoh gerak dasar menggunakan benda adalah...',
+      options: [
+        'Tidur, duduk, berdiri, dan membungkuk',
+        'Berlari, melompat, merangkak, dan berguling',
+        'Menangkap, melempar, menendang, dan memukul'
+      ],
+      correctAnswer: '2',
+      explanation: 'Contoh gerak menggunakan benda adalah menangkap, melempar, menendang, dan memukul bola.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari gerak dasar menangkap adalah...',
+      options: [
+        'Memegang sesuatu yang bergerak',
+        'Melontarkan benda ke arah sasaran',
+        'Mengenakan benda dengan keras menggunakan kaki'
+      ],
+      correctAnswer: '0',
+      explanation: 'Menangkap adalah memegang sesuatu yang bergerak menggunakan satu atau dua tangan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Manfaat dari gerak dasar menangkap adalah melatih konsentrasi serta melatih koordinasi antara...',
+      options: [
+        'Telinga, leher, dan punggung',
+        'Mata, tangan, dan kaki',
+        'Bahu, lutut, dan pinggang'
+      ],
+      correctAnswer: '1',
+      explanation: 'Gerak dasar menangkap bermanfaat melatih konsentrasi serta koordinasi antara mata, tangan, dan kaki.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari "koordinasi" menurut materi PJOK Bab 3 adalah...',
+      options: [
+        'Melompat setinggi mungkin',
+        'Mengayunkan kaki ke belakang',
+        'Mengatur atau menyelaraskan aktivitas'
+      ],
+      correctAnswer: '2',
+      explanation: 'Koordinasi adalah mengatur atau menyelaraskan aktivitas.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat menangkap bola yang dilempar atau ditendang, posisi badan dan kedua tangan kita harus...',
+      options: [
+        'Menghadap ke arah pelempar atau penendang dan menjulurkan kedua tangan ke arah bola',
+        'Membelakangi datangnya bola sambil menutup mata',
+        'Duduk diam di pinggir lapangan'
+      ],
+      correctAnswer: '0',
+      explanation: 'Saat menangkap bola yang dilempar atau ditendang, badan menghadap ke arah bola datang dan kedua tangan dijulurkan ke arah bola.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Ketika menirukan gerakan kiper menangkap bola di tengah gawang, posisi kedua kaki sebaiknya...',
+      options: [
+        'Dirapatkan erat',
+        'Dibuka lebar',
+        'Disilangkan ke belakang'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kiper berdiri siap di tengah gawang dengan kedua kaki dibuka lebar dan kedua tangan dibuka di depan badan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat menirukan gerakan pemain kasti menangkap bola, posisi kedua kaki ditekuk sedikit dan kedua tangan bersiap di...',
+      options: [
+        'Atas kepala',
+        'Belakang punggung',
+        'Depan dada'
+      ],
+      correctAnswer: '2',
+      explanation: 'Pemain kasti berdiri menghadap pemukul dengan kedua kaki ditekuk sedikit dan kedua tangan bersiap di depan dada.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari gerak dasar melempar adalah...',
+      options: [
+        'Melontarkan benda ke arah sasaran',
+        'Memegang sesuatu yang bergerak',
+        'Menahan bola menggunakan telapak kaki'
+      ],
+      correctAnswer: '0',
+      explanation: 'Melempar adalah melontarkan benda ke arah sasaran dengan satu atau dua tangan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Manfaat dari gerak dasar melempar adalah melatih konsentrasi dan...',
+      options: [
+        'Melemaskan otot leher',
+        'Memperkuat otot tangan',
+        'Menambah tinggi lompatan'
+      ],
+      correctAnswer: '1',
+      explanation: 'Gerak dasar melempar bermanfaat memperkuat otot tangan dan melatih konsentrasi.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam latihan melempar bola berpasangan, jarak antarteman diatur sejauh...',
+      options: ['1–2 meter', '10–15 meter', '3–5 meter'],
+      correctAnswer: '2',
+      explanation: 'Saat berlatih melempar bola berpasangan, jarak antarteman diatur sekitar 3–5 meter.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada latihan melempar bola ke keranjang, jarak keranjang sasaran diletakkan ... dari pelempar, dan saat menirukan atlet basket dilakukan awalan dengan...',
+      options: [
+        '3 meter dan melakukan awalan dengan meloncat',
+        '8 meter dan melakukan awalan dengan duduk',
+        '1 meter dan tanpa memegang bola'
+      ],
+      correctAnswer: '0',
+      explanation: 'Keranjang diletakkan 3 meter dari pelempar, dan saat menirukan atlet bola basket dilakukan awalan dengan meloncat.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam kegiatan variasi gerak dasar memukul, contoh alat yang dapat digunakan antara lain...',
+      options: [
+        'Gawang, net, dan peluit',
+        'Raket, bet, atau tongkat pemukul',
+        'Keranjang, cone, dan matras'
+      ],
+      correctAnswer: '1',
+      explanation: 'Alat yang dapat digunakan untuk memukul misalnya raket, bet, atau tongkat pemukul.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat berlatih memukul menggunakan raket, tangan kanan memegang raket sedangkan tangan kiri memegang...',
+      options: [
+        'Bet pingpong',
+        'Tongkat pemukul',
+        'Kok atau bola kecil'
+      ],
+      correctAnswer: '2',
+      explanation: 'Pegang raket dengan tangan kanan dan pegang kok atau bola kecil dengan tangan kiri.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat berlatih memukul bola menggunakan bet pingpong, bola dilepaskan dari tangan kiri lalu dipukul ke arah...',
+      options: [
+        'Kanan, kiri, atas, dan bawah',
+        'Belakang kepala saja',
+        'Bawah kaki dengan tendangan'
+      ],
+      correctAnswer: '0',
+      explanation: 'Pada latihan memukul bola pingpong, bola dipukul ke berbagai arah seperti kanan, kiri, atas, dan bawah.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Ketika menirukan gerakan atlet tenis lapangan menggunakan raket plastik, cara melakukannya adalah memegang raket dengan...',
+      options: [
+        'Satu tangan saja di belakang',
+        'Kedua tangan dan memukul tanpa bola',
+        'Kedua kaki sambil melompat'
+      ],
+      correctAnswer: '1',
+      explanation: 'Menirukan atlet tenis lapangan dilakukan dengan memegang raket plastik memakai kedua tangan dan memukul tanpa bola ke kanan, kiri, depan, dan atas.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari gerak dasar menendang adalah...',
+      options: [
+        'Memegang bola dengan kedua tangan di depan dada',
+        'Melontarkan kok ke atas kepala',
+        'Mengenakan sesuatu dengan keras menggunakan kaki'
+      ],
+      correctAnswer: '2',
+      explanation: 'Menendang adalah mengenakan sesuatu dengan keras menggunakan kaki dengan cara mengayunkannya.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada latihan menendang bola ke kanan dan kiri secara bergantian, saat menendang bola ke arah kanan maka kita menggunakan...',
+      options: ['Kaki kiri', 'Kedua tangan', 'Kaki kanan terus-menerus'],
+      correctAnswer: '0',
+      explanation: 'Saat menendang bola ke arah kanan gunakan kaki kiri, sedangkan saat menendang ke arah kiri gunakan kaki kanan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat menirukan tendangan pemain bola, setelah bola diletakkan agak jauh dan mengambil jarak ancang-ancang, langkah berikutnya sebelum mengayunkan kaki adalah...',
+      options: [
+        'Berjalan mundur menjauhi bola',
+        'Berlari kecil ke arah bola',
+        'Melompat dengan kedua kaki rapat'
+      ],
+      correctAnswer: '1',
+      explanation: 'Setelah mengambil jarak ancang-ancang, berlari kecil ke arah bola lalu ayunkan kaki mengenai bola ke arah sasaran.',
+      points: 5
     }
   ]
 });
