@@ -43,7 +43,9 @@ export function TeacherDashboard({ search }) {
   // Launch session modal state
   const dialogRef = useRef(null);
   const [launchQuiz, setLaunchQuiz] = useState(null);
-  const [launchMode, setLaunchMode] = useState('live');
+  const [launchMode, setLaunchMode] = useState(
+    () => localStorage.getItem('bq_launch_mode') || 'live'
+  );
   const [shuffleQuestions, setShuffleQuestions] = useState(false);
   const [showReview, setShowReview] = useState(true);
   const [launching, setLaunching] = useState(false);
@@ -577,7 +579,14 @@ export function TeacherDashboard({ search }) {
               name="mode"
               className="select"
               value={launchMode}
-              onChange={(e) => setLaunchMode(e.target.value)}
+              onChange={(e) => {
+                setLaunchMode(e.target.value);
+                try {
+                  localStorage.setItem('bq_launch_mode', e.target.value);
+                } catch {
+                  // ignore
+                }
+              }}
             >
               <option value="live">
                 Mode Live Kelas (Siswa kumpul di Lobby, mulai serentak saat Guru klik Mulai)

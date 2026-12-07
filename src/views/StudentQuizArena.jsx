@@ -98,7 +98,17 @@ export function StudentQuizArena({ token }) {
   const loadSession = useCallback(async () => {
     try {
       const res = await apiRequest(`/api/student/session/${token}`);
-      setData(res);
+      setData((prev) => {
+        if (
+          prev &&
+          prev.session?.code === res.session?.code &&
+          prev.session?.status === 'active' &&
+          res.session?.status === 'waiting'
+        ) {
+          return prev;
+        }
+        return res;
+      });
       setAnswers((prev) => ({ ...(res.answers || {}), ...prev }));
       const restoredFeedback = extractFeedbackFromQuestions(res.questions);
       if (Object.keys(restoredFeedback).length > 0) {
@@ -106,20 +116,47 @@ export function StudentQuizArena({ token }) {
       }
       setError('');
     } catch (err) {
-      if (!dataRef.current) {
+      let cachedParsed = null;
+      try {
+        const cached = localStorage.getItem(`bq_arena_${token}`);
+        if (cached) cachedParsed = JSON.parse(cached);
+      } catch {
+        // ignore parse failure
+      }
+
+      if (cachedParsed) {
         try {
-          const cached = localStorage.getItem(`bq_arena_${token}`);
-          if (cached) {
-            const parsed = JSON.parse(cached);
-            setData(parsed);
-            setAnswers(parsed.answers || {});
-            setFeedbackMap(extractFeedbackFromQuestions(parsed.questions));
-            setError('');
-            return;
+          const recovered = await apiRequest(`/api/student/session/${token}/recover`, {
+            method: 'POST',
+            body: {
+              fallback: {
+                session: cachedParsed.session,
+                participant: cachedParsed.participant,
+                questionOrder: (cachedParsed.questions || []).map((q) => q.id),
+                answers: answersRef.current || cachedParsed.answers || {}
+              }
+            }
+          });
+          setData(recovered);
+          setAnswers((prev) => ({ ...(recovered.answers || {}), ...prev }));
+          const restoredFeedback = extractFeedbackFromQuestions(recovered.questions);
+          if (Object.keys(restoredFeedback).length > 0) {
+            setFeedbackMap((prev) => ({ ...restoredFeedback, ...prev }));
           }
+          setError('');
+          return;
         } catch {
-          // ignore parse failure
+          // fall back to cached read-only state if server unreachable temporarily
         }
+        if (!dataRef.current) {
+          setData(cachedParsed);
+          setAnswers(cachedParsed.answers || {});
+          setFeedbackMap(extractFeedbackFromQuestions(cachedParsed.questions));
+          setError('');
+          return;
+        }
+      }
+      if (!dataRef.current) {
         setError(err.message);
       }
     } finally {
@@ -365,10 +402,19 @@ export function StudentQuizArena({ token }) {
             <span className="text-sm">
               Kelas / absen terdaftar: <strong>{participant.studentClass || '-'}</strong>
             </span>
-            <span className="row-tight text-xs text-muted">
-              <Clock size={14} aria-hidden="true" />
-              <span>Terhubung langsung ke ruang kelas</span>
-            </span>
+            <div className="row-wrap">
+              <span className="row-tight text-xs text-muted">
+                <Clock size={14} aria-hidden="true" />
+                <span>Terhubung langsung ke ruang kelas</span>
+              </span>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => loadSession()}
+              >
+                <span>Cek Status Mulai</span>
+              </button>
+            </div>
           </div>
         </section>
       </main>

@@ -93,6 +93,110 @@ let lastHydratedAt = 0;
 let activeHydrationPromise = null;
 let lastSyncPromise = Promise.resolve();
 
+const SESSION_STATUS_RANK = { waiting: 0, active: 1, ended: 2 };
+
+function mergeSessionRecord(localSes, remoteSes) {
+  if (!localSes) return remoteSes;
+  if (!remoteSes) return localSes;
+  const localTs = Number(localSes.statusUpdatedAt) || 0;
+  const remoteTs = Number(remoteSes.statusUpdatedAt) || 0;
+  const localRank = SESSION_STATUS_RANK[localSes.status] ?? 0;
+  const remoteRank = SESSION_STATUS_RANK[remoteSes.status] ?? 0;
+
+  // Pick whichever has explicit newer statusUpdatedAt, while never letting 'waiting' regress 'active'/'ended'
+  let winner = remoteSes;
+  if (localRank > 0 && remoteRank === 0) {
+    winner = localSes;
+  } else if (remoteRank > 0 && localRank === 0) {
+    winner = remoteSes;
+  } else if (localTs > remoteTs) {
+    winner = localSes;
+  } else if (remoteTs > localTs) {
+    winner = remoteSes;
+  } else if (localRank > remoteRank) {
+    winner = localSes;
+  }
+
+  return {
+    ...remoteSes,
+    ...localSes,
+    status: winner.status,
+    startedAt: winner.startedAt || localSes.startedAt || remoteSes.startedAt || null,
+    endedAt: winner.status === 'ended' ? (winner.endedAt || localSes.endedAt || remoteSes.endedAt || null) : null,
+    statusUpdatedAt: Math.max(localTs, remoteTs)
+  };
+}
+
+function mergeById(localArr, remoteArr, mergeItem) {
+  const map = new Map();
+  for (const item of Array.isArray(remoteArr) ? remoteArr : []) {
+    if (item?.id) map.set(item.id, item);
+  }
+  for (const item of Array.isArray(localArr) ? localArr : []) {
+    if (!item?.id) continue;
+    const existing = map.get(item.id);
+    map.set(item.id, existing ? mergeItem(item, existing) : item);
+  }
+  return Array.from(map.values());
+}
+
+function mergeParticipantRecord(localP, remoteP) {
+  const pRank = { joined: 0, working: 1, finished: 2 };
+  const lRank = pRank[localP.status] ?? 0;
+  const rRank = pRank[remoteP.status] ?? 0;
+  const useLocal =
+    lRank > rRank ||
+    (lRank === rRank && (Number(localP.answeredCount) || 0) >= (Number(remoteP.answeredCount) || 0));
+  return useLocal ? { ...remoteP, ...localP } : { ...localP, ...remoteP };
+}
+
+function mergeResponseRecord(localR, remoteR) {
+  return String(localR.answeredAt || '') >= String(remoteR.answeredAt || '')
+    ? { ...remoteR, ...localR }
+    : { ...localR, ...remoteR };
+}
+
+function applyRemoteStoreMerge(remote, { preferRemoteCore = true } = {}) {
+  if (!remote || typeof remote !== 'object') return;
+
+  const builtinQuizzes =
+    builtinQuizzesSnapshot.length > 0
+      ? builtinQuizzesSnapshot
+      : store.quizzes.filter((q) => BUILTIN_IDS.includes(q.id));
+  const builtinQuestions =
+    builtinQuestionsSnapshot.length > 0
+      ? builtinQuestionsSnapshot
+      : store.questions.filter((q) => BUILTIN_IDS.includes(q.quizId));
+
+  store.settings = { ...store.settings, ...(remote.settings || {}) };
+  if (preferRemoteCore) {
+    if (Array.isArray(remote.quizzes)) store.quizzes = remote.quizzes;
+    if (Array.isArray(remote.quizScans)) store.quizScans = remote.quizScans;
+    if (Array.isArray(remote.questions)) store.questions = remote.questions;
+    if (remote.media) store.media = remote.media;
+  } else {
+    store.quizzes = mergeById(store.quizzes, remote.quizzes, (l, r) =>
+      String(l.updatedAt || '') >= String(r.updatedAt || '') ? l : r
+    );
+    store.quizScans = mergeById(store.quizScans, remote.quizScans, (l) => l);
+    store.questions = mergeById(store.questions, remote.questions, (l) => l);
+    store.media = { ...(remote.media || {}), ...(store.media || {}) };
+  }
+
+  store.sessions = mergeById(store.sessions, remote.sessions, mergeSessionRecord);
+  store.participants = mergeById(store.participants, remote.participants, mergeParticipantRecord);
+  store.responses = mergeById(store.responses, remote.responses, mergeResponseRecord);
+
+  // Keep newly deployed built-in quizzes & remove retired ones
+  pruneRetiredBuiltins();
+  for (const bq of builtinQuizzes) {
+    if (!store.quizzes.some((q) => q.id === bq.id)) store.quizzes.unshift(bq);
+  }
+  for (const bques of builtinQuestions) {
+    if (!store.questions.some((q) => q.id === bques.id)) store.questions.push(bques);
+  }
+}
+
 export async function ensureRemoteHydrated({ force = false } = {}) {
   if (!REDIS_URL || !REDIS_TOKEN) return;
   if (!force && lastHydratedAt > 0 && Date.now() - lastHydratedAt < 400) return;
@@ -110,35 +214,8 @@ export async function ensureRemoteHydrated({ force = false } = {}) {
       const json = await res.json();
       if (!json?.result) return;
       const remote = JSON.parse(json.result);
-      if (remote && typeof remote === 'object') {
-        const builtinQuizzes =
-          builtinQuizzesSnapshot.length > 0
-            ? builtinQuizzesSnapshot
-            : store.quizzes.filter((q) => BUILTIN_IDS.includes(q.id));
-        const builtinQuestions =
-          builtinQuestionsSnapshot.length > 0
-            ? builtinQuestionsSnapshot
-            : store.questions.filter((q) => BUILTIN_IDS.includes(q.quizId));
-
-        store.settings = { ...store.settings, ...(remote.settings || {}) };
-        store.quizzes = Array.isArray(remote.quizzes) ? remote.quizzes : store.quizzes;
-        store.quizScans = Array.isArray(remote.quizScans) ? remote.quizScans : store.quizScans;
-        store.questions = Array.isArray(remote.questions) ? remote.questions : store.questions;
-        store.sessions = Array.isArray(remote.sessions) ? remote.sessions : store.sessions;
-        store.participants = Array.isArray(remote.participants) ? remote.participants : store.participants;
-        store.responses = Array.isArray(remote.responses) ? remote.responses : store.responses;
-        store.media = remote.media || store.media;
-
-        // Keep newly deployed built-in quizzes even if remote store was created earlier
-        pruneRetiredBuiltins();
-        for (const bq of builtinQuizzes) {
-          if (!store.quizzes.some((q) => q.id === bq.id)) store.quizzes.unshift(bq);
-        }
-        for (const bques of builtinQuestions) {
-          if (!store.questions.some((q) => q.id === bques.id)) store.questions.push(bques);
-        }
-        lastHydratedAt = Date.now();
-      }
+      applyRemoteStoreMerge(remote, { preferRemoteCore: true });
+      lastHydratedAt = Date.now();
     } catch {
       // ignore remote hydration failure and continue with local store
     } finally {
@@ -158,14 +235,14 @@ export async function flushRemoteStore() {
 }
 
 export function saveStore() {
-  const serialized = JSON.stringify(store);
+  const localSnapshotStr = JSON.stringify(store);
   try {
     const tmpFile = `${STORE_FILE}.tmp`;
-    fs.writeFileSync(tmpFile, serialized, 'utf8');
+    fs.writeFileSync(tmpFile, localSnapshotStr, 'utf8');
     fs.renameSync(tmpFile, STORE_FILE);
   } catch {
     try {
-      fs.writeFileSync(STORE_FILE, serialized, 'utf8');
+      fs.writeFileSync(STORE_FILE, localSnapshotStr, 'utf8');
     } catch {
       // ignore write errors on ephemeral edge environments
     }
@@ -174,16 +251,34 @@ export function saveStore() {
   if (REDIS_URL && REDIS_TOKEN) {
     lastSyncPromise = lastSyncPromise
       .catch(() => {})
-      .then(() =>
-        fetch(`${REDIS_URL}/set/${encodeURIComponent(REDIS_STORE_KEY)}`, {
+      .then(async () => {
+        // Merge remote concurrent writes (e.g. teacher clicking Mulai while student joins) before writing
+        let payloadToSave = localSnapshotStr;
+        try {
+          const getRes = await fetch(`${REDIS_URL}/get/${encodeURIComponent(REDIS_STORE_KEY)}`, {
+            headers: { Authorization: `Bearer ${REDIS_TOKEN}` }
+          });
+          if (getRes.ok) {
+            const j = await getRes.json();
+            if (j?.result) {
+              const remote = JSON.parse(j.result);
+              applyRemoteStoreMerge(remote, { preferRemoteCore: false });
+              payloadToSave = JSON.stringify(store);
+            }
+          }
+        } catch {
+          // fall back to local snapshot if GET fails
+        }
+
+        await fetch(`${REDIS_URL}/set/${encodeURIComponent(REDIS_STORE_KEY)}`, {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${REDIS_TOKEN}`,
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify(serialized)
-        })
-      )
+          body: JSON.stringify(payloadToSave)
+        });
+      })
       .then(() => {
         lastHydratedAt = Date.now();
       })

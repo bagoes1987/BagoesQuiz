@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 
 const GEMINI_LOCAL_KEY = 'bq_teacher_gemini_key';
 const QUIZ_BACKUP_KEY = 'bq_quizzes_backup_v1';
@@ -116,19 +116,28 @@ export function saveSessionBackupLocally(sessionSummary) {
   if (!sessionSummary || !sessionSummary.code) return;
   try {
     const cleanCode = String(sessionSummary.code).replace(/\s+/g, '');
+    const prev = getSessionBackupLocally(cleanCode);
+    let nextStatus = sessionSummary.status;
+    let nextStartedAt = sessionSummary.startedAt;
+    // Never let a stale 'waiting' snapshot overwrite an already started/ended local backup
+    if (prev && (prev.status === 'active' || prev.status === 'ended') && nextStatus === 'waiting') {
+      nextStatus = prev.status;
+      nextStartedAt = prev.startedAt || nextStartedAt;
+    }
     const compact = {
       id: sessionSummary.id,
       code: cleanCode,
       quizId: sessionSummary.quizId,
       title: sessionSummary.title,
       mode: sessionSummary.mode,
-      status: sessionSummary.status,
+      status: nextStatus,
       shuffleQuestions: Boolean(sessionSummary.shuffleQuestions),
       shuffleOptions: Boolean(sessionSummary.shuffleOptions),
       showReview: sessionSummary.showReview !== false,
       createdAt: sessionSummary.createdAt,
-      startedAt: sessionSummary.startedAt,
-      endedAt: sessionSummary.endedAt
+      startedAt: nextStartedAt,
+      endedAt: sessionSummary.endedAt,
+      statusUpdatedAt: sessionSummary.statusUpdatedAt || prev?.statusUpdatedAt || 0
     };
     localStorage.setItem(`${SESSION_BACKUP_PREFIX}${cleanCode}`, JSON.stringify(compact));
   } catch {
@@ -224,6 +233,11 @@ export function useLocationState() {
 }
 
 export function useSessionSocket(code, onMessage) {
+  const onMessageRef = useRef(onMessage);
+  useEffect(() => {
+    onMessageRef.current = onMessage;
+  }, [onMessage]);
+
   useEffect(() => {
     const cleanCode = String(code || '').replace(/\s+/g, '');
     if (!cleanCode) return undefined;
@@ -232,50 +246,67 @@ export function useSessionSocket(code, onMessage) {
       window.location.hostname.endsWith('.vercel.app') ||
       window.location.protocol === 'https:';
 
-    let ws;
-    let pollTimer;
+    let ws = null;
+    let pollTimer = null;
+    let reconnectTimer = null;
     let closedByUnmount = false;
 
-    const startPolling = () => {
-      if (pollTimer || closedByUnmount) return;
-      pollTimer = setInterval(() => {
-        if (document.visibilityState === 'visible') {
-          onMessage?.({ type: 'session_status', code: cleanCode });
-        }
-      }, 2500);
+    const notifyPoll = () => {
+      if (closedByUnmount) return;
+      if (document.visibilityState === 'visible') {
+        onMessageRef.current?.({ type: 'session_status', code: cleanCode });
+      }
     };
 
-    if (isServerlessHost) {
-      startPolling();
-    } else {
+    // Always keep steady polling active alongside WebSocket so half-open mobile Wi-Fi never stalls
+    pollTimer = setInterval(notifyPoll, 2500);
+
+    const onWake = () => {
+      if (document.visibilityState === 'visible') {
+        notifyPoll();
+      }
+    };
+    document.addEventListener('visibilitychange', onWake);
+    window.addEventListener('focus', onWake);
+    window.addEventListener('online', onWake);
+
+    const connectWs = () => {
+      if (isServerlessHost || closedByUnmount) return;
       try {
         const wsUrl = `ws://${window.location.host}/ws?code=${encodeURIComponent(cleanCode)}`;
         ws = new WebSocket(wsUrl);
         ws.onmessage = (ev) => {
           try {
             const data = JSON.parse(ev.data);
-            onMessage?.(data);
+            onMessageRef.current?.(data);
           } catch {
             // ignore
           }
         };
-        ws.onerror = () => startPolling();
         ws.onclose = () => {
-          if (!closedByUnmount) startPolling();
+          if (!closedByUnmount) {
+            reconnectTimer = setTimeout(connectWs, 3000);
+          }
         };
       } catch {
-        startPolling();
+        // polling already covers fallback
       }
-    }
+    };
+
+    connectWs();
 
     return () => {
       closedByUnmount = true;
       clearInterval(pollTimer);
+      clearTimeout(reconnectTimer);
+      document.removeEventListener('visibilitychange', onWake);
+      window.removeEventListener('focus', onWake);
+      window.removeEventListener('online', onWake);
       if (ws && ws.readyState <= 1) {
         ws.close();
       }
     };
-  }, [code, onMessage]);
+  }, [code]);
 }
 
 export function formatJoinCode(code) {

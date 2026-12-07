@@ -814,7 +814,8 @@ app.post('/api/sessions', async (req, res) => {
     showReview: Boolean(showReview),
     createdAt: now,
     startedAt: cleanMode === 'homework' ? now : null,
-    endedAt: null
+    endedAt: null,
+    statusUpdatedAt: Date.now()
   };
 
   store.sessions.push(session);
@@ -886,7 +887,8 @@ app.post('/api/sessions/recover', async (req, res) => {
     showReview: savedSes?.showReview !== false,
     createdAt: savedSes?.createdAt || now,
     startedAt: savedSes?.startedAt || (cleanMode === 'homework' ? now : null),
-    endedAt: savedSes?.endedAt || null
+    endedAt: savedSes?.endedAt || null,
+    statusUpdatedAt: Number(savedSes?.statusUpdatedAt) || Date.now()
   };
 
   store.sessions.push(session);
@@ -922,12 +924,15 @@ app.patch('/api/sessions/:code/status', async (req, res) => {
     session.status = 'active';
     session.startedAt = session.startedAt || now;
     session.endedAt = null;
+    session.statusUpdatedAt = Date.now();
   } else if (action === 'end') {
     session.status = 'ended';
     session.endedAt = now;
+    session.statusUpdatedAt = Date.now();
   } else if (action === 'reopen') {
     session.status = 'active';
     session.endedAt = null;
+    session.statusUpdatedAt = Date.now();
   } else {
     return res.status(400).json({ error: 'Aksi perubahan status sesi tidak dikenali.' });
   }
@@ -1172,19 +1177,23 @@ function recoverParticipantAndSession(token, fallback) {
   let session = store.sessions.find((s) => s.code === cleanCode);
   if (!session) {
     const now = new Date().toISOString();
+    const restoredStatus = ['waiting', 'active', 'ended'].includes(fbSession.status)
+      ? fbSession.status
+      : 'active';
     session = {
       id: uid('ses'),
       code: cleanCode,
       quizId,
       titleSnapshot: fbSession.title || 'Kuis Kelas',
       mode: fbSession.mode || 'homework',
-      status: 'active',
+      status: restoredStatus,
       shuffleQuestions: false,
       shuffleOptions: false,
       showReview: fbSession.showReview !== false,
       createdAt: now,
-      startedAt: now,
-      endedAt: null
+      startedAt: restoredStatus === 'waiting' ? null : now,
+      endedAt: restoredStatus === 'ended' ? now : null,
+      statusUpdatedAt: Date.now()
     };
     store.sessions.push(session);
   }
@@ -1331,6 +1340,18 @@ app.get('/api/student/session/:token', async (req, res) => {
       error: 'Sesi pengerjaan siswa tidak ditemukan. Silakan masuk ulang menggunakan kode kuis.'
     });
   }
+  res.json(buildStudentSessionPayload(participant));
+});
+
+app.post('/api/student/session/:token/recover', async (req, res) => {
+  const { fallback } = req.body || {};
+  const participant = recoverParticipantAndSession(req.params.token, fallback);
+  if (!participant) {
+    return res.status(404).json({
+      error: 'Sesi pengerjaan siswa tidak ditemukan. Silakan masuk ulang menggunakan kode kuis.'
+    });
+  }
+  await flushRemoteStore();
   res.json(buildStudentSessionPayload(participant));
 });
 

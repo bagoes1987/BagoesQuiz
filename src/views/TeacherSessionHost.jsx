@@ -40,7 +40,12 @@ export function TeacherSessionHost({ code }) {
     try {
       const data = await apiRequest(`/api/sessions/by-code/${code}`);
       saveSessionBackupLocally(data);
-      setSession(data);
+      setSession((prev) => {
+        if (prev && prev.status === 'active' && data.status === 'waiting') {
+          return prev;
+        }
+        return data;
+      });
       setError('');
     } catch (err) {
       const backup = getSessionBackupLocally(code);
