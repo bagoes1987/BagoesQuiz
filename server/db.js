@@ -76,7 +76,9 @@ const BUILTIN_IDS = [
   'quiz_mtk_bab2_sd2',
   'quiz_mtk_bab4_5_sd2',
   'quiz_komering_sd2',
-  'quiz_prakib_sd2'
+  'quiz_prakib_sd2',
+  'quiz_inggris_p1_sd2',
+  'quiz_inggris_p2_sd2'
 ];
 
 const RETIRED_BUILTIN_IDS = ['quiz_pancasila_bab1_p3_sd2'];
@@ -7287,6 +7289,440 @@ seedBuiltinQuiz({
       options: [],
       correctAnswer: '1. Sudah masuk waktu shalat, 2. Suci hadats besar dan kecil, 3. Suci badan, pakaian, dan tempat shalat, 4. Menutup aurat, 5. Menghadap ke arah kiblat.',
       explanation: 'Kelima syarat sah shalat harus dipenuhi agar shalat menjadi sah.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_inggris_p1_sd2',
+  offsetMs: 22000,
+  title: 'Soal Bahasa Inggris Part 1 — Shapes, Colors & Classroom Objects',
+  subject: 'Bahasa Inggris',
+  grade: 'Kelas 2 SD',
+  description: 'Part 1 (20 soal PG A–C + 5 soal Esai): Bentuk (Shapes), Warna (Colors), ungkapan dasar, dan benda di ruang kelas sesuai buku catatan Kelas 2 SD.',
+  idPrefix: 'q_inggris_p1_sd2',
+  questions: [
+    // --- Bagian A: 20 Soal Pilihan Ganda (1-20) ---
+    {
+      type: 'mcq',
+      stem: 'Arti dari "A green heart" adalah...',
+      options: ['Sebuah hati hijau', 'Sebuah persegi coklat', 'Sebuah segitiga merah'],
+      correctAnswer: '0',
+      explanation: '"Green" berarti hijau dan "heart" berarti hati, jadi artinya Sebuah hati hijau.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "sebuah persegi coklat" adalah...',
+      options: ['a white circle', 'a brown square', 'a yellow oval'],
+      correctAnswer: '1',
+      explanation: '"Brown" berarti coklat dan "square" berarti persegi.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari "a red triangle" adalah...',
+      options: ['Sebuah persegi panjang biru', 'Sebuah lingkaran kuning', 'Sebuah segitiga merah'],
+      correctAnswer: '2',
+      explanation: '"Red" berarti merah dan "triangle" berarti segitiga.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam bahasa Inggris, "sebuah lingkaran putih" disebut...',
+      options: ['a white circle', 'a green square', 'a red heart'],
+      correctAnswer: '0',
+      explanation: '"White" berarti putih dan "circle" berarti lingkaran.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti dari "a blue rectangle" adalah...',
+      options: ['Sebuah oval kuning', 'Sebuah persegi panjang biru', 'Sebuah hati hijau'],
+      correctAnswer: '1',
+      explanation: '"Blue" berarti biru dan "rectangle" berarti persegi panjang.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "sebuah oval kuning" adalah...',
+      options: ['a brown oval', 'a blue triangle', 'a yellow oval'],
+      correctAnswer: '2',
+      explanation: '"Yellow" berarti kuning dan "oval" berarti oval.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Ungkapan "make a rectangle" artinya...',
+      options: ['Membuat sebuah persegi panjang', 'Senang bertemu dengan mu', 'Membaca sebuah buku'],
+      correctAnswer: '0',
+      explanation: 'Sesuai catatan materi, "make a rectangle" berarti Membuat sebuah persegi panjang.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti ungkapan "Nice to meet you" adalah...',
+      options: ['Pergi ke sekolah', 'Senang bertemu dengan mu', 'Bangun tidur'],
+      correctAnswer: '1',
+      explanation: 'Sesuai catatan materi, "Nice to meet you" artinya Senang bertemu dengan mu.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "sebuah lingkaran kuning" adalah...',
+      options: ['a white circle', 'a green heart', 'a yellow circle'],
+      correctAnswer: '2',
+      explanation: 'Kuning = yellow, lingkaran = circle -> a yellow circle.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "sebuah hati merah" adalah...',
+      options: ['a red heart', 'a red triangle', 'a brown square'],
+      correctAnswer: '0',
+      explanation: 'Merah = red, hati = heart -> a red heart.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "sebuah persegi hijau" adalah...',
+      options: ['a green heart', 'a green square', 'a blue rectangle'],
+      correctAnswer: '1',
+      explanation: 'Hijau = green, persegi = square -> a green square.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "sebuah segitiga biru" adalah...',
+      options: ['a red triangle', 'a yellow rectangle', 'a blue triangle'],
+      correctAnswer: '2',
+      explanation: 'Biru = blue, segitiga = triangle -> a blue triangle.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "sebuah oval coklat" dan "sebuah persegi panjang kuning" berturut-turut adalah...',
+      options: [
+        'a brown oval dan a yellow rectangle',
+        'a yellow oval dan a blue rectangle',
+        'a brown square dan a white circle'
+      ],
+      correctAnswer: '0',
+      explanation: 'Oval coklat = a brown oval, dan persegi panjang kuning = a yellow rectangle.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam bahasa Inggris, kata "Door" dan "Window" adalah benda di kelas yang berarti...',
+      options: ['Kursi dan meja', 'Pintu dan jendela', 'Buku dan pensil'],
+      correctAnswer: '1',
+      explanation: 'Dalam catatan benda di ruang kelas, "Door" = pintu dan "Window" = jendela.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "kursi" dan "meja" berturut-turut adalah...',
+      options: ['Bag dan Fan', 'Pen dan Pencil', 'Chair dan Table'],
+      correctAnswer: '2',
+      explanation: 'Kursi = Chair, dan meja = Table.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "Book" dalam bahasa Indonesia adalah...',
+      options: ['Buku', 'Spidol', 'Tas'],
+      correctAnswer: '0',
+      explanation: 'Book berarti buku.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari benda kelas "Spidol" adalah...',
+      options: ['Pencil', 'Marker', 'Door'],
+      correctAnswer: '1',
+      explanation: 'Spidol dalam bahasa Inggris adalah Marker.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Perbedaan arti antara "Pencil" dan "Pen" adalah...',
+      options: ['Pencil = meja, Pen = kursi', 'Pencil = tas, Pen = pintu', 'Pencil = pensil, Pen = pena'],
+      correctAnswer: '2',
+      explanation: 'Pencil berarti pensil, sedangkan Pen berarti pena.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Benda di kelas bernama "Fan" artinya...',
+      options: ['Kipas angin', 'Jendela', 'Meja'],
+      correctAnswer: '0',
+      explanation: 'Sesuai catatan kosakata, Kipas angin = Fan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "Tas" adalah...',
+      options: ['Table', 'Bag', 'Book'],
+      correctAnswer: '1',
+      explanation: 'Tas dalam bahasa Inggris adalah Bag.',
+      points: 3
+    },
+
+    // --- Bagian B: 5 Soal Esai (21-25) ---
+    {
+      type: 'essay',
+      stem: 'Terjemahkan ke dalam bahasa Inggris: "sebuah persegi hijau" dan "sebuah segitiga biru"!',
+      options: [],
+      correctAnswer: 'a green square dan a blue triangle.',
+      explanation: 'Sebuah persegi hijau = a green square, sebuah segitiga biru = a blue triangle.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa arti ungkapan bahasa Inggris "make a rectangle" dan "Nice to meet you"?',
+      options: [],
+      correctAnswer: 'make a rectangle = Membuat sebuah persegi panjang; Nice to meet you = Senang bertemu dengan mu.',
+      explanation: 'Kedua ungkapan tersebut ada pada catatan halaman pertama.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bahasa Inggris dari 4 bentuk berikut: hati, persegi, segitiga, dan lingkaran!',
+      options: [],
+      correctAnswer: 'hati = heart, persegi = square, segitiga = triangle, lingkaran = circle.',
+      explanation: 'Kosakata bentuk (shapes): heart, square, triangle, circle.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bahasa Inggris dari benda di ruang kelas berikut: pintu, jendela, kursi, meja, dan buku!',
+      options: [],
+      correctAnswer: 'pintu = Door, jendela = Window, kursi = Chair, meja = Table, buku = Book.',
+      explanation: 'Kosakata benda kelas nomor 1–5 sesuai catatan materi.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan arti bahasa Indonesia dari: Marker, Pencil, Pen, Fan, dan Bag!',
+      options: [],
+      correctAnswer: 'Marker = spidol, Pencil = pensil, Pen = pena, Fan = kipas angin, Bag = tas.',
+      explanation: 'Kosakata benda kelas nomor 6–10 sesuai catatan materi.',
+      points: 8
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_inggris_p2_sd2',
+  offsetMs: 23000,
+  title: 'Soal Bahasa Inggris Part 2 — Days, Daily Activities & Months',
+  subject: 'Bahasa Inggris',
+  grade: 'Kelas 2 SD',
+  description: 'Part 2 (20 soal PG A–C + 5 soal Esai): Nama-nama hari (Days), kegiatan sehari-hari (Daily Activities), dan nama-nama bulan (Months of the Year) sesuai catatan Kelas 2 SD.',
+  idPrefix: 'q_inggris_p2_sd2',
+  questions: [
+    // --- Bagian A: 20 Soal Pilihan Ganda (1-20) ---
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari hari "Senin" adalah...',
+      options: ['Monday', 'Tuesday', 'Sunday'],
+      correctAnswer: '0',
+      explanation: 'Hari Senin dalam bahasa Inggris adalah Monday.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari hari "Selasa" dan "Rabu" berturut-turut adalah...',
+      options: ['Thursday dan Friday', 'Tuesday dan Wednesday', 'Saturday dan Sunday'],
+      correctAnswer: '1',
+      explanation: 'Selasa = Tuesday dan Rabu = Wednesday.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Hari "Kamis" dalam bahasa Inggris disebut...',
+      options: ['Tuesday', 'Friday', 'Thursday'],
+      correctAnswer: '2',
+      explanation: 'Hari Kamis = Thursday.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam bahasa Inggris, hari "Jumat" adalah...',
+      options: ['Friday', 'Saturday', 'Monday'],
+      correctAnswer: '0',
+      explanation: 'Hari Jumat = Friday.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Pasangan nama hari "Sabtu - Minggu" dalam bahasa Inggris adalah...',
+      options: ['Monday - Tuesday', 'Saturday - Sunday', 'Wednesday - Thursday'],
+      correctAnswer: '1',
+      explanation: 'Sabtu = Saturday dan Minggu = Sunday.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Urutan hari tepat setelah "Wednesday" adalah...',
+      options: ['Tuesday', 'Saturday', 'Thursday'],
+      correctAnswer: '2',
+      explanation: 'Setelah Wednesday (Rabu) adalah Thursday (Kamis).',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kegiatan sehari-hari "wake up" adalah...',
+      options: ['Bangun tidur', 'Sarapan', 'Pergi tidur'],
+      correctAnswer: '0',
+      explanation: 'Sesuai catatan, wake up artinya Bangun tidur.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kegiatan sehari-hari "Breakfast" berarti...',
+      options: ['Membaca buku', 'Sarapan', 'Kerja'],
+      correctAnswer: '1',
+      explanation: 'Breakfast artinya Sarapan.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari "Pergi ke sekolah" adalah...',
+      options: ['Go to sleep', 'Read a book', 'Go to school'],
+      correctAnswer: '2',
+      explanation: 'Pergi ke sekolah dalam bahasa Inggris adalah Go to school.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "work" dalam catatan kegiatan sehari-hari adalah...',
+      options: ['Kerja', 'Sarapan', 'Bangun tidur'],
+      correctAnswer: '0',
+      explanation: 'Dalam catatan kegiatan sehari-hari, work artinya Kerja.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Jika anak melakukan kegiatan "Read a book", artinya dia sedang...',
+      options: ['Pergi tidur', 'Membaca buku', 'Pergi ke sekolah'],
+      correctAnswer: '1',
+      explanation: 'Read a book artinya Membaca buku.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Kegiatan pada malam hari "Go to sleep" artinya...',
+      options: ['Bangun tidur', 'Kerja', 'Pergi tidur'],
+      correctAnswer: '2',
+      explanation: 'Go to sleep artinya Pergi tidur.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bulan pertama dan kedua ("Januari - Februari") dalam bahasa Inggris adalah...',
+      options: ['January - February', 'March - April', 'June - July'],
+      correctAnswer: '0',
+      explanation: 'Januari = January dan Februari = February.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bahasa Inggris dari bulan "Maret" dan "Mei" berturut-turut adalah...',
+      options: ['April dan June', 'March dan May', 'July dan August'],
+      correctAnswer: '1',
+      explanation: 'Maret = March dan Mei = May.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bulan ke-6 dan ke-7 ("Juni - Juli") dalam bahasa Inggris ditulis...',
+      options: ['January - February', 'March - May', 'June - July'],
+      correctAnswer: '2',
+      explanation: 'Juni = June dan Juli = July.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bulan "Agustus" dalam bahasa Inggris ditulis...',
+      options: ['August', 'October', 'April'],
+      correctAnswer: '0',
+      explanation: 'Agustus dalam bahasa Inggris adalah August.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Nama bulan tepat setelah "August" adalah...',
+      options: ['October', 'September', 'July'],
+      correctAnswer: '1',
+      explanation: 'Setelah August (Agustus) adalah September.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bulan ke-10 ("Oktober") dalam bahasa Inggris ditulis...',
+      options: ['November', 'December', 'October'],
+      correctAnswer: '2',
+      explanation: 'Oktober dalam bahasa Inggris ditulis dengan huruf c menjadi October.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bulan sebelum "December" adalah...',
+      options: ['November', 'September', 'May'],
+      correctAnswer: '0',
+      explanation: 'Urutan bulan sebelum December (Desember) adalah November.',
+      points: 3
+    },
+    {
+      type: 'mcq',
+      stem: 'Bulan terakhir dalam setahun ("Desember") dalam bahasa Inggris adalah...',
+      options: ['October', 'December', 'November'],
+      correctAnswer: '1',
+      explanation: 'Desember dalam bahasa Inggris ditulis December.',
+      points: 3
+    },
+
+    // --- Bagian B: 5 Soal Esai (21-25) ---
+    {
+      type: 'essay',
+      stem: 'Tuliskan 7 nama hari dari Senin sampai Minggu dalam bahasa Inggris secara berurutan!',
+      options: [],
+      correctAnswer: 'Monday (Senin), Tuesday (Selasa), Wednesday (Rabu), Thursday (Kamis), Friday (Jumat), Saturday (Sabtu), Sunday (Minggu).',
+      explanation: 'Urutan hari: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan arti bahasa Indonesia dari kegiatan sehari-hari berikut: wake up, Breakfast, dan Go to school!',
+      options: [],
+      correctAnswer: 'wake up = Bangun tidur, Breakfast = Sarapan, Go to school = Pergi ke sekolah.',
+      explanation: 'Ketiga kegiatan tersebut ada pada catatan Daily Activities nomor 1–3.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bahasa Inggris dari kegiatan sehari-hari berikut: kerja, membaca buku, dan pergi tidur!',
+      options: [],
+      correctAnswer: 'kerja = work, membaca buku = Read a book, pergi tidur = Go to sleep.',
+      explanation: 'Ketiga kegiatan tersebut ada pada catatan Daily Activities nomor 4–6.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan 6 bulan pertama dalam setahun (Januari sampai Juni) dalam bahasa Inggris!',
+      options: [],
+      correctAnswer: 'January, February, March, April, May, June.',
+      explanation: 'Enam bulan pertama dalam Months of the Year: January–June.',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan 6 bulan kedua dalam setahun (Juli sampai Desember) dalam bahasa Inggris!',
+      options: [],
+      correctAnswer: 'July, August, September, October, November, December.',
+      explanation: 'Enam bulan kedua dalam Months of the Year: July–December.',
       points: 8
     }
   ]
