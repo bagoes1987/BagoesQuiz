@@ -11,3 +11,5 @@ data/uploads/*
 .env
 .env.*
 *.log
+scan-soal/**/foto/
+scan-soal/**/arsip/
