@@ -7063,16 +7063,17 @@ seedBuiltinQuiz({
   title: 'Soal PRAKIB — Niat, Rakaat, Syarat Wajib & Sah Shalat',
   subject: 'PRAKIB',
   grade: 'Kelas 2 SD',
-  description: '20 soal Pilihan Ganda (A–C) PRAKIB (Praktik Ibadah) Kelas 2 SD tentang niat shalat wajib 5 waktu beserta artinya, jumlah rakaat, syarat wajib sholat, dan syarat sah shalat sesuai catatan.',
+  description: '20 soal Pilihan Ganda (A–C) dan 5 soal Esai PRAKIB (Praktik Ibadah) Kelas 2 SD tentang niat shalat wajib 5 waktu beserta artinya, jumlah rakaat, syarat wajib sholat, dan syarat sah shalat sesuai catatan.',
   idPrefix: 'q_prakib_sd2',
   questions: [
+    // --- Bagian A: 20 Soal Pilihan Ganda (1-20) ---
     {
       type: 'mcq',
       stem: 'Jumlah rakaat pada sholat Shubuh adalah...',
       options: ['2 rakaat', '3 rakaat', '4 rakaat'],
       correctAnswer: '0',
       explanation: 'Sesuai catatan jumlah rakaat shalat wajib, sholat Shubuh terdiri dari 2 rakaat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7080,7 +7081,7 @@ seedBuiltinQuiz({
       options: ['2 rakaat', '4 rakaat', '3 rakaat'],
       correctAnswer: '1',
       explanation: 'Sholat Dzuhur berjumlah 4 rakaat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7088,7 +7089,7 @@ seedBuiltinQuiz({
       options: ['Shubuh dan Maghrib', 'Maghrib dan Isya', 'Ashar dan Isya'],
       correctAnswer: '2',
       explanation: 'Shalat wajib yang berjumlah 4 rakaat adalah Dzuhur (4), Ashar (4), dan Isya (4).',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7096,7 +7097,7 @@ seedBuiltinQuiz({
       options: ['Maghrib', 'Ashar', 'Shubuh'],
       correctAnswer: '0',
       explanation: 'Sholat Maghrib berjumlah 3 rakaat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7104,7 +7105,7 @@ seedBuiltinQuiz({
       options: ['15 rakaat', '17 rakaat', '20 rakaat'],
       correctAnswer: '1',
       explanation: '2 + 4 + 4 + 3 + 4 = 17 rakaat dalam sehari semalam.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7112,7 +7113,7 @@ seedBuiltinQuiz({
       options: ["arba'a roka'aati", "tsalasa roka'aati", "rok'ataini"],
       correctAnswer: '2',
       explanation: 'Sholat Shubuh berjumlah 2 rakaat sehingga lafal niatnya memakai "rok\'ataini".',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7120,7 +7121,7 @@ seedBuiltinQuiz({
       options: ['Dua rakaat', 'Tiga rakaat', 'Empat rakaat'],
       correctAnswer: '0',
       explanation: 'Lafal "rok\'ataini" dalam niat shalat Shubuh berarti dua rakaat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7132,7 +7133,7 @@ seedBuiltinQuiz({
       ],
       correctAnswer: '1',
       explanation: 'Niat shalat Dzuhur berbunyi "Usholli fardhol zuhri arba\'a roka\'aati mustaqbilal qiblati adaa an / Ma\'muuman / imaaman Lillaahi Ta\'aalaa".',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7140,7 +7141,7 @@ seedBuiltinQuiz({
       options: ['Isya', 'Maghrib', 'Ashar'],
       correctAnswer: '2',
       explanation: 'Kata "ashri" menunjukkan niat untuk sholat fardu Ashar (Asar) empat rakaat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7148,7 +7149,7 @@ seedBuiltinQuiz({
       options: ['Tiga rakaat', 'Empat rakaat', 'Dua rakaat'],
       correctAnswer: '0',
       explanation: '"Tsalasa roka\'aati" berarti tiga rakaat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7160,7 +7161,7 @@ seedBuiltinQuiz({
       ],
       correctAnswer: '1',
       explanation: 'Niat sholat Isya memakai kata "isya\'i" dan "arba\'a roka\'aati" (empat rakaat).',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7168,7 +7169,7 @@ seedBuiltinQuiz({
       options: ['Imaaman', 'Adaa an', "Ma'muuman"],
       correctAnswer: '2',
       explanation: 'Jika menjadi makmum dibaca "Ma\'muuman" (Ma\'mum karena Allah Ta\'ala).',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7176,7 +7177,7 @@ seedBuiltinQuiz({
       options: ['Imaaman', "Ma'muuman", 'Mustaqbilal'],
       correctAnswer: '0',
       explanation: 'Jika menjadi imam dibaca "imaaman" (imam karena Allah Ta\'ala).',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7184,7 +7185,7 @@ seedBuiltinQuiz({
       options: ["Karena Allah Ta'ala", 'Menghadap kiblat', 'Empat rakaat'],
       correctAnswer: '1',
       explanation: '"Mustaqbilal qiblati" artinya menghadap kiblat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7196,7 +7197,7 @@ seedBuiltinQuiz({
       ],
       correctAnswer: '2',
       explanation: 'Syarat wajib sholat ada 3: (1) Muslim, (2) Berakal, dan (3) Baligh (dewasa).',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7204,7 +7205,7 @@ seedBuiltinQuiz({
       options: ['Dewasa', 'Suci pakaian', 'Menghadap kiblat'],
       correctAnswer: '0',
       explanation: 'Pada catatan Syarat Wajib Sholat tertulis: "3. Baligh (dewasa)".',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7212,7 +7213,7 @@ seedBuiltinQuiz({
       options: ['Berakal', 'Suci badan dari hadats', 'Muslim'],
       correctAnswer: '1',
       explanation: 'Suci dari hadats serta suci badan, pakaian, dan tempat termasuk syarat sah shalat, bukan syarat wajib sholat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7224,7 +7225,7 @@ seedBuiltinQuiz({
       ],
       correctAnswer: '2',
       explanation: 'Dua di antara syarat sah shalat adalah sudah masuk waktu shalat dan menghadap ke arah kiblat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7236,7 +7237,7 @@ seedBuiltinQuiz({
       ],
       correctAnswer: '0',
       explanation: 'Syarat sah shalat mencakup suci hadats besar dan kecil serta suci badan, pakaian, dan tempat shalat.',
-      points: 5
+      points: 3
     },
     {
       type: 'mcq',
@@ -7244,7 +7245,49 @@ seedBuiltinQuiz({
       options: ['Baligh (dewasa)', 'Menutup aurat', 'Berakal sehat'],
       correctAnswer: '1',
       explanation: '5 syarat sah shalat adalah: sudah masuk waktu shalat, suci hadats besar dan kecil, suci badan/pakaian/tempat shalat, menutup aurat, dan menghadap ke arah kiblat.',
-      points: 5
+      points: 3
+    },
+
+    // --- Bagian B: 5 Soal Esai (21-25) ---
+    {
+      type: 'essay',
+      stem: 'Sebutkan jumlah rakaat dari kelima shalat wajib: Shubuh, Dzuhur, Ashar, Maghrib, dan Isya!',
+      options: [],
+      correctAnswer: 'Shubuh 2 rakaat, Dzuhur 4 rakaat, Ashar 4 rakaat, Maghrib 3 rakaat, dan Isya 4 rakaat.',
+      explanation: 'Jumlah rakaat shalat wajib: Shubuh = 2, Dzuhur = 4, Ashar = 4, Maghrib = 3, Isya = 4 (total 17 rakaat).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Tuliskan bacaan latin niat sholat Shubuh beserta artinya (saat shalat sendiri / adaa an)!',
+      options: [],
+      correctAnswer: "Usholli fardhol subhi rok'ataini mustaqbilal qiblati adaa an Lillaahi Ta'aalaa. Artinya: Saya berniat sholat fardu subuh dua rakaat menghadap kiblat karena Allah Ta'ala.",
+      explanation: 'Bacaan niat sholat Shubuh memakai "subhi" dan "rok\'ataini" (dua rakaat).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Apa perbedaan lafal bacaan niat shalat wajib saat menjadi makmum dan saat menjadi imam?',
+      options: [],
+      correctAnswer: "Saat menjadi makmum dibaca Ma'muuman (Ma'mum karena Allah Ta'ala), sedangkan saat menjadi imam dibaca imaaman (imam karena Allah Ta'ala).",
+      explanation: 'Posisi shalat dalam niat: adaa an (sendiri), Ma\'muuman (makmum), dan imaaman (imam).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 3 syarat wajib sholat sesuai catatan materi!',
+      options: [],
+      correctAnswer: '1. Muslim, 2. Berakal, 3. Baligh (dewasa).',
+      explanation: 'Tiga syarat wajib sholat yaitu Muslim, Berakal, dan Baligh (dewasa).',
+      points: 8
+    },
+    {
+      type: 'essay',
+      stem: 'Sebutkan 5 syarat sah shalat sesuai catatan materi!',
+      options: [],
+      correctAnswer: '1. Sudah masuk waktu shalat, 2. Suci hadats besar dan kecil, 3. Suci badan, pakaian, dan tempat shalat, 4. Menutup aurat, 5. Menghadap ke arah kiblat.',
+      explanation: 'Kelima syarat sah shalat harus dipenuhi agar shalat menjadi sah.',
+      points: 8
     }
   ]
 });
