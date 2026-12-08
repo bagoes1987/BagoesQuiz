@@ -74,7 +74,8 @@ const BUILTIN_IDS = [
   'quiz_pjok_bab3_sd2',
   'quiz_mtk_bab1_sd2',
   'quiz_mtk_bab2_sd2',
-  'quiz_mtk_bab4_5_sd2'
+  'quiz_mtk_bab4_5_sd2',
+  'quiz_komering_sd2'
 ];
 
 const RETIRED_BUILTIN_IDS = ['quiz_pancasila_bab1_p3_sd2'];
@@ -6846,6 +6847,210 @@ seedBuiltinQuiz({
       options: ['4 buku', '3 buku', '6 buku'],
       correctAnswer: '1',
       explanation: 'Seperempat (1/4) dari 12 buku tulis adalah 3 buku.',
+      points: 5
+    }
+  ]
+});
+
+seedBuiltinQuiz({
+  id: 'quiz_komering_sd2',
+  offsetMs: 20000,
+  title: 'Soal Bahasa Komering — Ungkapan Tolong & Terima Kasih',
+  subject: 'Bahasa Komering',
+  grade: 'Kelas 2 SD',
+  description: '20 soal Pilihan Ganda (A–C) Bahasa / Budaya Komering Kelas 2 SD tentang ungkapan permintaan tolong di keluarga & sekolah serta ungkapan terima kasih sesuai catatan materi.',
+  idPrefix: 'q_komering_sd2',
+  questions: [
+    {
+      type: 'mcq',
+      stem: 'Dalam catatan Kisi-Kisi Budaya Komering, salah satu materi yang dipelajari adalah ungkapan permintaan tolong di lingkungan...',
+      options: ['Keluarga', 'Stasiun kereta', 'Pasar malam'],
+      correctAnswer: '0',
+      explanation: 'Kisi-kisi Budaya Komering meliputi ungkapan permintaan tolong di lingkungan keluarga serta lingkungan sekitar rumah / sekolah.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kalimat bahasa Komering "Pak, dapok mak wat nyak nginjam kuncina sarobok." adalah...',
+      options: [
+        'Pak, tolong ambilkan tanah yang ada di meja itu.',
+        'Pak, bisa tidak saya meminjam kuncinya sebentar.',
+        'Pak, boleh tidak saya mau pinjam sapunya?'
+      ],
+      correctAnswer: '1',
+      explanation: '"Pak, dapok mak wat nyak nginjam kuncina sarobok." berarti "Pak, bisa tidak saya meminjam kuncinya sebentar."',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam kalimat "Udin, dapok mak wat nyak kilu tulung sarobok.", arti kata "sarobok" adalah...',
+      options: ['Besok', 'Lama sekali', 'Sebentar'],
+      correctAnswer: '2',
+      explanation: 'Kata "sarobok" dalam bahasa Komering berarti sebentar.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Ungkapan bahasa Komering "kilu tulung" memiliki arti...',
+      options: ['Minta tolong', 'Terima kasih', 'Sudah berbagi'],
+      correctAnswer: '0',
+      explanation: '"Kilu tulung" dalam bahasa Komering berarti minta tolong.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kalimat "Eli, tulung akuk ko tanoh sai wat di mija sina." adalah...',
+      options: [
+        'Eli, tolong bawakan ember ini di kelas.',
+        'Eli, tolong ambilkan tanah yang ada di meja itu.',
+        'Eli, tolong ambilkan makanan yang digantung di atas.'
+      ],
+      correctAnswer: '1',
+      explanation: '"Eli, tulung akuk ko tanoh sai wat di mija sina." berarti "Eli, tolong ambilkan tanah yang ada di meja itu."',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam bahasa Komering, kata "akuk ko" berarti...',
+      options: ['Ambillah', 'Bawakan', 'Ambilkan'],
+      correctAnswer: '2',
+      explanation: '"Akuk ko" berarti ambilkan, sedangkan "akuk da" berarti ambillah.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada kalimat "Eli, tulung akuk ko tanoh sai wat di mija sina.", arti kata "tanoh" dan "mija" berturut-turut adalah...',
+      options: ['Tanah dan meja', 'Uang dan sapu', 'Ember dan kunci'],
+      correctAnswer: '0',
+      explanation: 'Dalam daftar kosakata Komering, "tanoh" berarti tanah dan "mija" berarti meja.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kalimat "Bu guru, nyak ga kilu tulung, cak umak..., nyak mak kung angka duwit ga ambayar." adalah...',
+      options: [
+        'Bu guru, boleh tidak saya mau pinjam sapunya sebentar?',
+        'Bu guru, saya mau minta tolong, kata ibu..., saya belum punya uang untuk membayar.',
+        'Bu guru, tolong bantu bagaimana menyelesaikan vas bunga ini.'
+      ],
+      correctAnswer: '1',
+      explanation: 'Kalimat tersebut artinya "Bu guru, saya mau minta tolong, kata ibu..., saya belum punya uang untuk membayar."',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam bahasa Komering, arti ungkapan "mak kung angka duwit" adalah...',
+      options: ['Sudah punya makanan', 'Sedang meminjam kunci', 'Belum punya uang'],
+      correctAnswer: '2',
+      explanation: '"Mak kung" berarti belum, "angka" berarti punya, dan "duwit" berarti uang.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Pada ungkapan di sekolah, frasa "cak umak" memiliki arti...',
+      options: ['Kata ibu', 'Terima kasih', 'Di dalam kelas'],
+      correctAnswer: '0',
+      explanation: 'Dalam catatan kosakata Komering, "cak umak" berarti kata ibu.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kalimat "Pak, dapok mak wat nyak ga nginjam panyapuna?" dalam bahasa Indonesia adalah...',
+      options: [
+        'Pak, bisa tidak saya meminjam kuncinya sebentar.',
+        'Pak, boleh tidak saya mau pinjam sapunya?',
+        'Pak, tolong bawakan ember ini di kelas.'
+      ],
+      correctAnswer: '1',
+      explanation: '"Pak, dapok mak wat nyak ga nginjam panyapuna?" berarti "Pak, boleh tidak saya mau pinjam sapunya?"',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Kata "nginjam" dan "panyapuna" pada kalimat permintaan tolong kepada Pak Guru berarti...',
+      options: ['Membayar dan uangnya', 'Berbagi dan makanannya', 'Pinjam / meminjam dan sapunya'],
+      correctAnswer: '2',
+      explanation: '"Nginjam" berarti meminjam atau pinjam, dan "panyapuna" berarti sapunya.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Kalimat bahasa Komering "Udin, tulung tunda ko imbir sa di kelas." berarti...',
+      options: [
+        'Udin, tolong bawakan ember ini di kelas.',
+        'Udin, bisa tidak saya minta tolong sebentar.',
+        'Udin, tolong ambilkan tanah yang ada di meja itu.'
+      ],
+      correctAnswer: '0',
+      explanation: '"Udin, tulung tunda ko imbir sa di kelas." artinya "Udin, tolong bawakan ember ini di kelas."',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kata "tunda ko" dan "imbir" dalam bahasa Komering berturut-turut adalah...',
+      options: ['Ambilkan dan kunci', 'Bawakan dan ember', 'Pinjamkan dan sapu'],
+      correctAnswer: '1',
+      explanation: '"Tunda ko" berarti bawakan dan "imbir" berarti ember.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kalimat "Bu guru, tulung pai juk si pa ngaraduko vas bunga sija." adalah...',
+      options: [
+        'Bu guru, tolong bantu ambilkan makanan yang digantung di atas.',
+        'Bu guru, saya belum punya uang untuk membayar.',
+        'Bu guru, tolong bantu bagaimana menyelesaikan vas bunga ini.'
+      ],
+      correctAnswer: '2',
+      explanation: 'Kalimat tersebut berarti "Bu guru, tolong bantu bagaimana menyelesaikan vas bunga ini."',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam ungkapan "Bu guru, tulung pai juk si pa ngaraduko vas bunga sija.", arti kata "ngaraduko" adalah...',
+      options: ['Menyelesaikan', 'Menggantung', 'Meminjam'],
+      correctAnswer: '0',
+      explanation: '"Ngaraduko" berarti menyelesaikan dan "juk si pa" berarti bagaimana.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Arti kalimat "Bu Atik, tulung pai akuk ko kanian sei tigantung disan." adalah...',
+      options: [
+        'Bu Atik, tolong bawakan ember ini di kelas.',
+        'Bu Atik, tolong bantu ambilkan makanan yang digantung di atas.',
+        'Bu Atik, tolong bantu bagaimana menyelesaikan vas bunga ini.'
+      ],
+      correctAnswer: '1',
+      explanation: '"Bu Atik, tulung pai akuk ko kanian sei tigantung disan." berarti "Bu Atik, tolong bantu ambilkan makanan yang digantung di atas."',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Dalam bahasa Komering, kata "kanian" artinya...',
+      options: ['Kuncinya', 'Sapunya', 'Makanan'],
+      correctAnswer: '2',
+      explanation: 'Dalam daftar kosakata catatan Komering, "kanian" berarti makanan.',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Saat Udin memberikan makanan kepada Iman, Udin berkata "Iman sija kanian akuk da". Arti ucapan Udin adalah...',
+      options: [
+        'Iman, ini makanan ambillah',
+        'Iman, tolong ambilkan makanan di atas',
+        'Iman, boleh tidak saya pinjam makanan'
+      ],
+      correctAnswer: '0',
+      explanation: '"Iman sija kanian akuk da" berarti "Iman, ini makanan ambillah".',
+      points: 5
+    },
+    {
+      type: 'mcq',
+      stem: 'Iman menjawab "Mokasih Din, niku kok bubagi kanian rik nyak". Arti kata "mokasih" dan "bubagi" dalam kalimat Iman adalah...',
+      options: ['Minta tolong dan membayar', 'Terima kasih dan berbagi', 'Boleh tidak dan meminjam'],
+      correctAnswer: '1',
+      explanation: '"Mokasih" berarti terima kasih dan "bubagi" berarti berbagi ("niku kok bubagi kanian rik nyak" = kamu sudah berbagi makanan denganku).',
       points: 5
     }
   ]
